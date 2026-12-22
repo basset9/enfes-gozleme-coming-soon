@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 
 import { MENU_SECTION } from "@/config/content";
@@ -61,14 +61,32 @@ export function GozlemeSplit() {
         const end = FIRST + last * STEP;
         // A slow push in while the plate empties, then a short hold on the empty plate.
         tl.fromTo("[data-plate]", { scale: 1 }, { scale: 1.05, duration: end, ease: "none" }, 0);
-        if (plate.endLine)
-          tl.fromTo(
-            "[data-end-line]",
-            { y: 40, opacity: 0, scale: 0.85 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" },
-            end - 0.2,
+        if (plate.endLine) {
+          // The words drop onto the empty plate one by one, landing like pieces being put
+          // down, then the last word gets a little nibble: a wobble and a squash.
+          const words = gsap.utils.toArray<HTMLElement>("[data-end-word]", el);
+          const lastWord = words[words.length - 1];
+          tl.set("[data-end-line]", { opacity: 1 }, end - 0.25).fromTo(
+            words,
+            { y: -70, opacity: 0, rotate: (i: number) => [-14, 10, -8, 12, -10][i % 5] ?? 0 },
+            { y: 0, opacity: 1, rotate: 0, duration: 0.35, ease: "bounce.out", stagger: 0.09 },
+            end - 0.25,
           );
-        tl.to({}, { duration: 0.4 }, end + 0.1);
+          if (lastWord)
+            tl.to(
+              lastWord,
+              {
+                keyframes: [
+                  { rotate: -8, scaleX: 0.9, scaleY: 1.08, duration: 0.08 },
+                  { rotate: 7, scaleX: 1.06, scaleY: 0.94, duration: 0.08 },
+                  { rotate: 0, scaleX: 1, scaleY: 1, duration: 0.12 },
+                ],
+                transformOrigin: "50% 80%",
+              },
+              ">0.05",
+            );
+        }
+        tl.to({}, { duration: 0.4 });
       },
       el,
     );
@@ -116,7 +134,14 @@ export function GozlemeSplit() {
             className="font-display pointer-events-none absolute inset-x-0 top-[42%] px-4 text-center text-4xl leading-tight text-coral md:text-6xl"
             style={{ opacity: 0 }}
           >
-            {plate.endLine}
+            {plate.endLine.split(" ").map((word, i) => (
+              <Fragment key={i}>
+                {i > 0 && " "}
+                <span data-end-word className="inline-block">
+                  {word}
+                </span>
+              </Fragment>
+            ))}
           </p>
         )}
       </div>
