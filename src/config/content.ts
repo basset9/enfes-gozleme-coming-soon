@@ -30,41 +30,27 @@ export const MENU_SECTION = {
   heading: "WHAT'S COOKING",
   intro: "Pick your filling, we roll it out and cook it while you watch.",
   /**
-   * Cut-out photo pieces for the scroll scene, from Mert's 2020 photo of cheese and spinach
-   * gözleme on a plate. Positions are % of the group, so the pieces start together as they
-   * sat on the plate, then slide apart by `apart`. Empty the list to use the drawing instead.
+   * The menu's scroll scene. It opens on Mert's whole photo (gözleme on the plate, with the
+   * festival behind), then the pieces and the lemon break apart along their real seams while
+   * the background fades, and the words appear. Made with scripts/cut-gozleme-plate.py from
+   * 2020-10-22_gozleme-2020-08.jpeg. Positions are % of the photo; cx/cy is each piece's centre.
+   * Empty `pieces` to use the drawn gözleme instead.
    */
-  splitPieces: [
-    {
-      src: "gozleme-piece-1.webp",
-      left: 0,
-      top: 13.9,
-      width: 59.2,
-      apart: { xPercent: -32, yPercent: -48, rotate: -9 },
-    },
-    {
-      src: "gozleme-piece-2.webp",
-      left: 0,
-      top: 43.3,
-      width: 65.3,
-      apart: { xPercent: -18, yPercent: 58, rotate: 7 },
-    },
-    {
-      src: "gozleme-piece-3.webp",
-      left: 53,
-      top: 0,
-      width: 47,
-      apart: { xPercent: 48, yPercent: -6, rotate: 11 },
-    },
-  ] as {
-    src: string;
-    left: number;
-    top: number;
-    width: number;
-    apart: { xPercent: number; yPercent: number; rotate: number };
-  }[],
-  /** Width:height of the group of photo pieces. */
-  splitPiecesRatio: "1020 / 575",
+  plate: {
+    background: "plate-bg.webp",
+    ratio: "960 / 1280",
+    words: ["Sharing", "Caring", "Enfes"],
+    pieces: [
+      { src: "plate-back-left.webp", left: 20.52, top: 17.58, width: 51.77, cx: 45.7, cy: 27.0 },
+      { src: "plate-back-right.webp", left: 68.96, top: 17.19, width: 31.04, cx: 85.0, cy: 23.3 },
+      { src: "plate-middle.webp", left: 0.0, top: 34.14, width: 64.48, cx: 34.9, cy: 44.1 },
+      { src: "plate-under.webp", left: 0.0, top: 50.39, width: 58.75, cx: 30.7, cy: 56.9 },
+      { src: "plate-front-left.webp", left: 0.0, top: 54.45, width: 62.92, cx: 31.9, cy: 74.3 },
+      { src: "plate-right.webp", left: 51.25, top: 49.77, width: 48.75, cx: 71.6, cy: 60.4 },
+      { src: "plate-front-right.webp", left: 53.85, top: 64.77, width: 46.15, cx: 76.6, cy: 79.2 },
+      { src: "plate-lemon.webp", left: 52.81, top: 25.94, width: 47.19, cx: 72.4, cy: 36.8 },
+    ] as { src: string; left: number; top: number; width: number; cx: number; cy: number }[],
+  },
 };
 
 export const CATERING_SECTION = {

@@ -136,8 +136,8 @@ function GozlemeArt() {
  */
 export function GozlemeSplit() {
   const ref = useRef<HTMLDivElement>(null);
-  const photoPieces = MENU_SECTION.splitPieces;
-  const usePhotos = photoPieces.length > 0;
+  const plate = MENU_SECTION.plate;
+  const usePhotos = plate.pieces.length > 0;
 
   useEffect(() => {
     registerGsap();
@@ -152,23 +152,64 @@ export function GozlemeSplit() {
       y: (i: number) => (i % 2 === 0 ? 85 : -85) + (i === 3 ? -20 : 0),
       rotate: (i: number) => [-28, 18, -12, 8, 14, -20, 30][i] ?? 0,
     };
-    const photoApart = {
-      xPercent: (i: number) => photoPieces[i]?.apart.xPercent ?? 0,
-      yPercent: (i: number) => photoPieces[i]?.apart.yPercent ?? 0,
-      rotate: (i: number) => photoPieces[i]?.apart.rotate ?? 0,
-    };
+    // Each piece moves straight out from the middle of the photo, sized to the box on screen.
+    const photoApart = (box: HTMLElement) => ({
+      x: (i: number) => {
+        const p = plate.pieces[i];
+        if (!p) return 0;
+        const dx = p.cx - 50;
+        const n = Math.hypot(dx, p.cy - 50) || 1;
+        return (dx / n) * box.offsetWidth * 0.46;
+      },
+      y: (i: number) => {
+        const p = plate.pieces[i];
+        if (!p) return 0;
+        const dy = p.cy - 50;
+        const n = Math.hypot(p.cx - 50, dy) || 1;
+        return (dy / n) * box.offsetHeight * 0.22;
+      },
+      rotate: (i: number) => [7, -9, -6, 5, -4, 8, 6, 22][i % 8] ?? 0,
+    });
     mm.add(
       FULL_MOTION,
       () => {
         if (usePhotos) {
+          const box = el.querySelector<HTMLElement>("[data-plate]");
+          if (!box) return;
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: el, start: "top top", end: "+=140%", scrub: 0.6, pin: true },
+            scrollTrigger: {
+              trigger: el,
+              start: "top top",
+              end: "+=160%",
+              scrub: 0.6,
+              pin: true,
+              invalidateOnRefresh: true,
+            },
           });
-          tl.to(gsap.utils.toArray<HTMLElement>("[data-photo-piece]", el), {
-            ...photoApart,
-            duration: 1,
-            ease: "power2.inOut",
-          }).from("[data-split-line]", { y: 80, opacity: 0, duration: 0.5 }, "-=0.3");
+          tl.to("[data-plate-bg]", { opacity: 0, duration: 0.45, ease: "power1.in" }, 0.1)
+            .to(
+              gsap.utils.toArray<HTMLElement>("[data-photo-piece]", el),
+              {
+                ...photoApart(box),
+                filter: "drop-shadow(6px 10px 12px rgba(40,25,10,0.35))",
+                duration: 1,
+                ease: "power2.inOut",
+                stagger: 0.03,
+              },
+              0.1,
+            )
+            .from(
+              "[data-plate-word]",
+              {
+                y: 60,
+                opacity: 0,
+                scale: 0.8,
+                duration: 0.35,
+                stagger: 0.18,
+                ease: "back.out(1.6)",
+              },
+              ">-0.2",
+            );
           return;
         }
         const pieces = gsap.utils.toArray<SVGGElement>("[data-piece]", el);
@@ -186,8 +227,10 @@ export function GozlemeSplit() {
     mm.add(
       REDUCED_MOTION,
       () => {
-        if (usePhotos) {
-          gsap.set(gsap.utils.toArray<HTMLElement>("[data-photo-piece]", el), photoApart);
+        const box = el.querySelector<HTMLElement>("[data-plate]");
+        if (usePhotos && box) {
+          gsap.set("[data-plate-bg]", { opacity: 0 });
+          gsap.set(gsap.utils.toArray<HTMLElement>("[data-photo-piece]", el), photoApart(box));
         } else {
           gsap.set(gsap.utils.toArray<SVGGElement>("[data-piece]", el), apart);
         }
@@ -195,28 +238,48 @@ export function GozlemeSplit() {
       el,
     );
     return () => mm.revert();
-  }, [photoPieces, usePhotos]);
+  }, [plate, usePhotos]);
 
   return (
     <div ref={ref} className="relative flex h-[100svh] items-center justify-center overflow-hidden">
       {usePhotos ? (
         <div
-          className="relative w-[min(86vw,820px)]"
-          style={{ aspectRatio: MENU_SECTION.splitPiecesRatio }}
-          aria-hidden="true"
+          data-plate
+          className="relative h-auto w-[min(78vw,60svh)]"
+          style={{ aspectRatio: plate.ratio }}
         >
-          {photoPieces.map((p) => (
+          <img
+            data-plate-bg
+            src={`/images/${plate.background}`}
+            alt="Cheese and spinach gözleme cut into pieces on a plate, with lemon, at a festival"
+            loading="lazy"
+            decoding="async"
+            className="card-24 absolute inset-0 h-full w-full object-cover"
+          />
+          {plate.pieces.map((p) => (
             <img
               key={p.src}
               data-photo-piece
               src={`/images/${p.src}`}
               alt=""
+              aria-hidden="true"
               loading="lazy"
               decoding="async"
               className="absolute h-auto"
               style={{ left: `${p.left}%`, top: `${p.top}%`, width: `${p.width}%` }}
             />
           ))}
+          <p className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 text-center">
+            {plate.words.map((w) => (
+              <span
+                key={w}
+                data-plate-word
+                className="font-display text-5xl text-coral drop-shadow-[3px_3px_0_var(--ink)] md:text-7xl"
+              >
+                {w}
+              </span>
+            ))}
+          </p>
         </div>
       ) : (
         <svg
@@ -273,12 +336,14 @@ export function GozlemeSplit() {
           </g>
         </svg>
       )}
-      <p
-        data-split-line
-        className="font-display absolute left-1/2 top-1/2 w-[min(80vw,560px)] -translate-x-1/2 -translate-y-1/2 text-center text-2xl text-ink md:text-4xl"
-      >
-        {MENU_INTRO}
-      </p>
+      {!usePhotos && (
+        <p
+          data-split-line
+          className="font-display absolute left-1/2 top-1/2 w-[min(80vw,560px)] -translate-x-1/2 -translate-y-1/2 text-center text-2xl text-ink md:text-4xl"
+        >
+          {MENU_INTRO}
+        </p>
+      )}
     </div>
   );
 }
