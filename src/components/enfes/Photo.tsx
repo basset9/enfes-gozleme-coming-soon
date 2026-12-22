@@ -1,4 +1,4 @@
-import { useState, type ImgHTMLAttributes } from "react";
+import { useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,14 @@ type PhotoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
  */
 export function Photo({ slot, className, alt = "", showLabel = true, ...rest }: PhotoProps) {
   const [missing, setMissing] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // The server-rendered <img> can fail before React hydrates, so its onError never
+  // reaches us. Check once on mount and switch to the placeholder if it already failed.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setMissing(true);
+  }, []);
 
   if (missing) {
     return (
@@ -34,6 +42,7 @@ export function Photo({ slot, className, alt = "", showLabel = true, ...rest }: 
 
   return (
     <img
+      ref={imgRef}
       src={`/images/${slot}`}
       alt={alt}
       loading="lazy"

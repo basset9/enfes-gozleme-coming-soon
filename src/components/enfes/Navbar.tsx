@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { QUOTE_URL, SITE } from "@/config/site";
@@ -11,11 +11,17 @@ const LINKS = [
 
 function Logo({ className }: { className?: string }) {
   const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
   if (failed) {
     return <span className={`font-display text-lg text-coral ${className ?? ""}`}>Enfes</span>;
   }
   return (
     <img
+      ref={ref}
       src={SITE.logo}
       alt="Enfes Gözleme"
       className={className}
