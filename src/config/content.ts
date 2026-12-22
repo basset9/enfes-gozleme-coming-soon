@@ -31,7 +31,7 @@ export const MENU_SECTION = {
   intro: "Pick your filling, we roll it out and cook it while you watch.",
   /**
    * The menu's scroll scene: the gözleme gets eaten as you scroll. It opens on the full plate,
-   * juice drops fly from the lemon, then each photo replaces the one before until one piece is
+   * then each photo replaces the one before until one piece is
    * left and then an empty plate. No text, just the photos. The photos are
    * Zine's edits on a transparent background, made with scripts/prepare-plate-frames.py, and
    * play in this order.
@@ -39,8 +39,6 @@ export const MENU_SECTION = {
   plate: {
     ratio: "1100 / 1169",
     alt: "A plate of cheese and spinach gözleme with a lemon wedge, eaten piece by piece",
-    /** Where the juice bursts from, in % of the photo. */
-    lemon: { x: 78, y: 89 },
     frames: [
       { src: "plate-eat-1.webp" },
       { src: "plate-eat-2.webp" },

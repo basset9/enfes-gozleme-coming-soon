@@ -4,24 +4,11 @@ import gsap from "gsap";
 import { MENU_SECTION } from "@/config/content";
 import { FULL_MOTION, REDUCED_MOTION, registerGsap } from "@/hooks/use-enfes-motion";
 
-// Juice drops: where each flies (in % of its own box) before falling, and its size.
-const JUICE = [
-  { x: -260, y: -140, size: 0.9 },
-  { x: -180, y: -220, size: 0.6 },
-  { x: -320, y: -60, size: 0.7 },
-  { x: -120, y: -260, size: 0.5 },
-  { x: -380, y: -180, size: 0.55 },
-  { x: -220, y: -40, size: 0.8 },
-  { x: -60, y: -200, size: 0.45 },
-  { x: -300, y: -260, size: 0.5 },
-  { x: -140, y: -120, size: 0.65 },
-];
-
 /** Time between one photo and the next, in timeline seconds; most of it is a hold. */
 const STEP = 0.8;
 /** How long a photo takes to come in over the one before. */
 const FADE = 0.35;
-/** When the first change of photo starts, after the juice has burst. */
+/** When the first change of photo starts. */
 const FIRST = 0.45;
 
 // The photos stop in straight lines at the sides and bottom; fade those edges into the page.
@@ -35,7 +22,7 @@ const SOFT_EDGES = {
 } as const;
 
 /**
- * Pinned scroll moment: the gözleme gets eaten. The full plate, juice from the lemon, then each
+ * Pinned scroll moment: the gözleme gets eaten. The full plate, then each
  * photo replaces the one before until the plate is empty. No text, just the photos.
  */
 export function GozlemeSplit() {
@@ -62,23 +49,6 @@ export function GozlemeSplit() {
             invalidateOnRefresh: true,
           },
         });
-        // Juice bursts out of the lemon and falls over the gözleme.
-        tl.to(
-          "[data-juice]",
-          {
-            opacity: 1,
-            xPercent: (i: number) => JUICE[i]?.x ?? 0,
-            yPercent: (i: number) => JUICE[i]?.y ?? 0,
-            duration: 0.2,
-            ease: "power2.out",
-            stagger: 0.01,
-          },
-          0,
-        ).to(
-          "[data-juice]",
-          { yPercent: "+=520", opacity: 0, duration: 0.35, ease: "power2.in", stagger: 0.015 },
-          0.2,
-        );
         // Each photo fades in on top of the one before, so the pieces that go simply vanish
         // off the plate; the one underneath is hidden once it's covered.
         frames.forEach((frame, i) => {
@@ -133,35 +103,6 @@ export function GozlemeSplit() {
             style={{ opacity: i === 0 ? 1 : 0 }}
           />
         ))}
-        {/* Lemon juice: drops burst from the lemon and fall over the gözleme */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute h-[10%] w-[10%] overflow-visible"
-          style={{ left: `${plate.lemon.x - 5}%`, top: `${plate.lemon.y - 5}%` }}
-          viewBox="0 0 100 100"
-        >
-          {JUICE.map((d, i) => (
-            <g key={i} data-juice style={{ opacity: 0 }}>
-              <path
-                d="M50 20 C60 38 68 50 68 62 A18 18 0 0 1 32 62 C32 50 40 38 50 20 Z"
-                fill="oklch(0.92 0.15 100 / 0.85)"
-                stroke="oklch(0.78 0.15 90)"
-                strokeWidth="2"
-                transform={`scale(${d.size})`}
-                style={{ transformOrigin: "50px 50px" }}
-              />
-              <circle
-                cx="44"
-                cy="58"
-                r="4"
-                fill="white"
-                opacity="0.8"
-                transform={`scale(${d.size})`}
-                style={{ transformOrigin: "50px 50px" }}
-              />
-            </g>
-          ))}
-        </svg>
       </div>
     </div>
   );
