@@ -42,6 +42,7 @@ export function GozlemeSplit() {
   const ref = useRef<HTMLDivElement>(null);
   const plate = MENU_SECTION.plate;
   const last = plate.frames.length - 1;
+  const lines = plate.frames.flatMap((f) => (f.line ? [f.line] : []));
 
   useEffect(() => {
     registerGsap();
@@ -52,12 +53,13 @@ export function GozlemeSplit() {
       FULL_MOTION,
       () => {
         const frames = gsap.utils.toArray<HTMLElement>("[data-frame]", el);
-        const lines = gsap.utils.toArray<HTMLElement>("[data-plate-line]", el);
+        const lineEls = gsap.utils.toArray<HTMLElement>("[data-plate-line]", el);
+        let shown = 0;
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
             start: "top top",
-            end: "+=260%",
+            end: "+=320%",
             scrub: 0.6,
             pin: true,
             invalidateOnRefresh: true,
@@ -81,15 +83,17 @@ export function GozlemeSplit() {
           0.2,
         );
         // Each photo fades in on top of the one before, so the pieces that go simply vanish
-        // off the plate; the one underneath is hidden once it's covered. Its line swaps with it.
+        // off the plate; the one underneath is hidden once it's covered. A photo with a line brings it in.
         frames.forEach((frame, i) => {
           if (i === 0) return;
           const at = FIRST + (i - 1) * STEP;
           tl.to(frame, { opacity: 1, duration: FADE, ease: "power1.inOut" }, at);
           const prev = frames[i - 1];
           if (prev) tl.set(prev, { opacity: 0 }, at + FADE);
-          const out = lines[i - 1];
-          const next = lines[i];
+          if (!plate.frames[i]?.line) return;
+          const out = lineEls[shown];
+          const next = lineEls[shown + 1];
+          shown += 1;
           if (out) tl.to(out, { y: -30, opacity: 0, duration: 0.2, ease: "power1.in" }, at);
           if (next)
             tl.fromTo(
@@ -100,7 +104,7 @@ export function GozlemeSplit() {
             );
         });
         const end = FIRST + last * STEP;
-        // A slow push in while the plate empties, then a short hold on the last piece.
+        // A slow push in while the plate empties, then a short hold on the empty plate.
         tl.fromTo("[data-plate]", { scale: 1 }, { scale: 1.05, duration: end, ease: "none" }, 0);
         tl.to({}, { duration: 0.4 }, end);
       },
@@ -117,7 +121,7 @@ export function GozlemeSplit() {
       el,
     );
     return () => mm.revert();
-  }, [last]);
+  }, [last, plate.frames]);
 
   if (last < 0) return null;
 
@@ -174,21 +178,21 @@ export function GozlemeSplit() {
           ))}
         </svg>
       </div>
-      {/* A soft cream card; all lines share one spot in it and only the current photo's shows. */}
+      {/* A soft cream card; all lines share one spot in it and only the current one shows. */}
       <div className="pointer-events-none w-full max-w-md rounded-[2rem] bg-cream px-8 py-6 text-center shadow-[0_20px_50px_-30px_rgba(120,40,30,0.45)] md:w-[30rem] md:max-w-none md:px-10 md:py-9 md:text-left">
         <p className="grid">
-          {plate.frames.map((f, i) => (
+          {lines.map((line, i) => (
             <span
-              key={f.src}
+              key={line}
               data-plate-line
               className="block [grid-area:1/1]"
               style={{ opacity: i === 0 ? 1 : 0 }}
             >
               <span className="block text-xs font-semibold uppercase tracking-[0.3em] text-coral/70">
-                {String(i + 1).padStart(2, "0")} / {String(last + 1).padStart(2, "0")}
+                {String(i + 1).padStart(2, "0")} / {String(lines.length).padStart(2, "0")}
               </span>
               <span className="font-serif mt-2 block text-4xl font-medium italic leading-tight text-coral md:text-6xl">
-                {f.line}
+                {line}
               </span>
             </span>
           ))}
