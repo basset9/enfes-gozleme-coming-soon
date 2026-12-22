@@ -47,7 +47,7 @@ export const MENU_SECTION = {
       { src: "plate-eat-5.webp" },
     ] as { src: string }[],
     /** Shown over the empty plate at the end. Leave empty for no words. */
-    endLine: "Nobody stops at one.",
+    endLine: "Oops. That took 5 seconds.",
   },
 };
 
