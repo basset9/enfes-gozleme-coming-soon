@@ -248,14 +248,10 @@ export function GozlemeSplit() {
           className="relative h-auto w-[min(78vw,60svh)]"
           style={{ aspectRatio: plate.ratio }}
         >
-          <img
-            data-plate-bg
-            src={`/images/${plate.background}`}
-            alt="Cheese and spinach gözleme cut into pieces on a plate, with lemon, at a festival"
-            loading="lazy"
-            decoding="async"
-            className="card-24 absolute inset-0 h-full w-full object-cover"
-          />
+          <div data-plate-bg className="absolute -inset-4 rounded-[32px] bg-white" />
+          <span className="sr-only">
+            Cheese and spinach gözleme cut into pieces, with a lemon wedge
+          </span>
           {plate.pieces.map((p) => (
             <img
               key={p.src}
@@ -269,14 +265,23 @@ export function GozlemeSplit() {
               style={{ left: `${p.left}%`, top: `${p.top}%`, width: `${p.width}%` }}
             />
           ))}
-          <p className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 text-center">
+          <p className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
             {plate.words.map((w) => (
-              <span
-                key={w}
-                data-plate-word
-                className="font-display text-5xl text-coral drop-shadow-[3px_3px_0_var(--ink)] md:text-7xl"
-              >
-                {w}
+              <span key={w.text} data-plate-word className="block">
+                <span
+                  className={
+                    w.style === "script"
+                      ? "font-script block text-6xl text-coral md:text-8xl"
+                      : "font-display block whitespace-nowrap text-4xl text-ink md:text-6xl"
+                  }
+                >
+                  {w.text}
+                </span>
+                {w.note && (
+                  <span className="mt-1 block text-sm font-semibold uppercase tracking-[0.2em] text-ink/60">
+                    {w.note}
+                  </span>
+                )}
               </span>
             ))}
           </p>
