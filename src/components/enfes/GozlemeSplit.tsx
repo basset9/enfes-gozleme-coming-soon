@@ -23,7 +23,7 @@ const SOFT_EDGES = {
 
 /**
  * Pinned scroll moment: the gözleme gets eaten. The full plate, then each
- * photo replaces the one before until the plate is empty. No text, just the photos.
+ * photo replaces the one before until the plate is empty, and the end line appears on it.
  */
 export function GozlemeSplit() {
   const ref = useRef<HTMLDivElement>(null);
@@ -61,7 +61,14 @@ export function GozlemeSplit() {
         const end = FIRST + last * STEP;
         // A slow push in while the plate empties, then a short hold on the empty plate.
         tl.fromTo("[data-plate]", { scale: 1 }, { scale: 1.05, duration: end, ease: "none" }, 0);
-        tl.to({}, { duration: 0.4 }, end);
+        if (plate.endLine)
+          tl.fromTo(
+            "[data-end-line]",
+            { y: 40, opacity: 0, scale: 0.85 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" },
+            end - 0.2,
+          );
+        tl.to({}, { duration: 0.4 }, end + 0.1);
       },
       el,
     );
@@ -76,7 +83,7 @@ export function GozlemeSplit() {
       el,
     );
     return () => mm.revert();
-  }, [last]);
+  }, [last, plate.endLine]);
 
   if (last < 0) return null;
 
@@ -103,6 +110,15 @@ export function GozlemeSplit() {
             style={{ opacity: i === 0 ? 1 : 0 }}
           />
         ))}
+        {plate.endLine && (
+          <p
+            data-end-line
+            className="font-display pointer-events-none absolute inset-x-0 top-[44%] text-center text-5xl text-coral md:text-7xl"
+            style={{ opacity: 0 }}
+          >
+            {plate.endLine}
+          </p>
+        )}
       </div>
     </div>
   );
