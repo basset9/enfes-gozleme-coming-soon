@@ -32,7 +32,7 @@ export const MENU_SECTION = {
   /**
    * The menu's scroll scene: the gözleme gets eaten as you scroll. It opens on the full plate,
    * juice drops fly from the lemon, then each photo replaces the one before until one piece is
-   * left and then an empty plate. The lines change along the way. The photos are
+   * left and then an empty plate. No text, just the photos. The photos are
    * Zine's edits on a transparent background, made with scripts/prepare-plate-frames.py, and
    * play in this order.
    */
@@ -41,17 +41,13 @@ export const MENU_SECTION = {
     alt: "A plate of cheese and spinach gözleme with a lemon wedge, eaten piece by piece",
     /** Where the juice bursts from, in % of the photo. */
     lemon: { x: 78, y: 89 },
-    /**
-     * `line` is the words that come in with that photo. A photo with no `line` keeps the line
-     * before it on screen.
-     */
     frames: [
-      { src: "plate-eat-1.webp", line: "Bring a plate." },
-      { src: "plate-eat-2.webp", line: "Grab a piece." },
+      { src: "plate-eat-1.webp" },
+      { src: "plate-eat-2.webp" },
       { src: "plate-eat-3.webp" },
-      { src: "plate-eat-4.webp", line: "Oi, that one's mine." },
-      { src: "plate-eat-5.webp", line: "Told ya. Enfes." },
-    ] as { src: string; line?: string }[],
+      { src: "plate-eat-4.webp" },
+      { src: "plate-eat-5.webp" },
+    ] as { src: string }[],
   },
 };
 

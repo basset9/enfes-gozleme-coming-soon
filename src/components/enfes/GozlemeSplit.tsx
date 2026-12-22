@@ -36,13 +36,12 @@ const SOFT_EDGES = {
 
 /**
  * Pinned scroll moment: the gözleme gets eaten. The full plate, juice from the lemon, then each
- * photo replaces the one before until one piece is left, each with its own line of words.
+ * photo replaces the one before until the plate is empty. No text, just the photos.
  */
 export function GozlemeSplit() {
   const ref = useRef<HTMLDivElement>(null);
   const plate = MENU_SECTION.plate;
   const last = plate.frames.length - 1;
-  const lines = plate.frames.flatMap((f) => (f.line ? [f.line] : []));
 
   useEffect(() => {
     registerGsap();
@@ -53,8 +52,6 @@ export function GozlemeSplit() {
       FULL_MOTION,
       () => {
         const frames = gsap.utils.toArray<HTMLElement>("[data-frame]", el);
-        const lineEls = gsap.utils.toArray<HTMLElement>("[data-plate-line]", el);
-        let shown = 0;
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
@@ -83,25 +80,13 @@ export function GozlemeSplit() {
           0.2,
         );
         // Each photo fades in on top of the one before, so the pieces that go simply vanish
-        // off the plate; the one underneath is hidden once it's covered. A photo with a line brings it in.
+        // off the plate; the one underneath is hidden once it's covered.
         frames.forEach((frame, i) => {
           if (i === 0) return;
           const at = FIRST + (i - 1) * STEP;
           tl.to(frame, { opacity: 1, duration: FADE, ease: "power1.inOut" }, at);
           const prev = frames[i - 1];
           if (prev) tl.set(prev, { opacity: 0 }, at + FADE);
-          if (!plate.frames[i]?.line) return;
-          const out = lineEls[shown];
-          const next = lineEls[shown + 1];
-          shown += 1;
-          if (out) tl.to(out, { y: -30, opacity: 0, duration: 0.2, ease: "power1.in" }, at);
-          if (next)
-            tl.fromTo(
-              next,
-              { y: 40, opacity: 0, scale: 0.9 },
-              { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" },
-              at + 0.15,
-            );
         });
         const end = FIRST + last * STEP;
         // A slow push in while the plate empties, then a short hold on the empty plate.
@@ -110,7 +95,7 @@ export function GozlemeSplit() {
       },
       el,
     );
-    // Reduced motion: no pin, just the full plate and its line.
+    // Reduced motion: no pin, just the full plate.
     mm.add(
       REDUCED_MOTION,
       () => {
@@ -121,18 +106,18 @@ export function GozlemeSplit() {
       el,
     );
     return () => mm.revert();
-  }, [last, plate.frames]);
+  }, [last]);
 
   if (last < 0) return null;
 
   return (
     <div
       ref={ref}
-      className="relative flex h-[100svh] flex-col items-center justify-center gap-6 overflow-hidden px-6 md:flex-row md:gap-12"
+      className="relative flex h-[100svh] items-center justify-center overflow-hidden px-6"
     >
       <div
         data-plate
-        className="relative h-auto w-[min(88vw,58svh)] flex-none md:w-[min(52vw,72svh)]"
+        className="relative h-auto w-[min(92vw,80svh)] flex-none md:w-[min(70vw,82svh)]"
         style={{ aspectRatio: plate.ratio, ...SOFT_EDGES }}
       >
         <span className="sr-only">{plate.alt}</span>
@@ -177,27 +162,6 @@ export function GozlemeSplit() {
             </g>
           ))}
         </svg>
-      </div>
-      {/* A soft cream card; all lines share one spot in it and only the current one shows. */}
-      <div className="pointer-events-none w-full max-w-md rounded-[2rem] bg-cream px-8 py-6 text-center shadow-[0_20px_50px_-30px_rgba(120,40,30,0.45)] md:w-[30rem] md:max-w-none md:px-10 md:py-9 md:text-left">
-        <p className="grid">
-          {lines.map((line, i) => (
-            <span
-              key={line}
-              data-plate-line
-              className="block [grid-area:1/1]"
-              style={{ opacity: i === 0 ? 1 : 0 }}
-            >
-              <span className="block text-xs font-semibold uppercase tracking-[0.3em] text-coral/70">
-                {String(i + 1).padStart(2, "0")} / {String(lines.length).padStart(2, "0")}
-              </span>
-              <span className="font-serif mt-2 block text-4xl font-medium italic leading-tight text-coral md:text-6xl">
-                {line}
-              </span>
-            </span>
-          ))}
-        </p>
-        <span aria-hidden="true" className="mx-auto mt-5 block h-px w-16 bg-coral/40 md:mx-0" />
       </div>
     </div>
   );
