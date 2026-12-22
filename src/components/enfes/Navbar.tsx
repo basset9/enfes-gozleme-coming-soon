@@ -1,0 +1,87 @@
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+
+import { QUOTE_URL, SITE } from "@/config/site";
+
+const LINKS = [
+  { href: "#story", label: "Our story" },
+  { href: "#menu", label: "Menu" },
+  { href: "#next-stops", label: "Next stops" },
+];
+
+function Logo({ className }: { className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return <span className={`font-display text-lg text-coral ${className ?? ""}`}>Enfes</span>;
+  }
+  return (
+    <img
+      src={SITE.logo}
+      alt="Enfes Gözleme"
+      className={className}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export { Logo };
+
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-3 md:top-5">
+      <nav
+        aria-label="Main"
+        className="hard-shadow flex w-full max-w-3xl items-center justify-between gap-4 rounded-full border-2 border-ink bg-cream py-2 pl-4 pr-2"
+      >
+        <a href="#top" className="flex items-center" aria-label="Enfes Gözleme, back to top">
+          <Logo className="h-9 w-auto" />
+        </a>
+        <ul className="hidden items-center gap-6 md:flex">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="text-sm font-semibold uppercase tracking-wide text-ink hover:text-coral">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center gap-2">
+          <a href={QUOTE_URL} className="pill bg-ink px-4 py-2 text-xs text-cream md:px-5 md:text-sm">
+            Get a quote
+          </a>
+          <button
+            type="button"
+            className="round-btn h-10 w-10 bg-white md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </nav>
+      {open && (
+        <div
+          id="mobile-menu"
+          className="hard-shadow absolute inset-x-3 top-[4.5rem] rounded-3xl border-2 border-ink bg-cream p-4 md:hidden"
+        >
+          <ul className="flex flex-col gap-1">
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-2xl px-4 py-3 text-base font-bold uppercase text-ink hover:bg-white"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+  );
+}

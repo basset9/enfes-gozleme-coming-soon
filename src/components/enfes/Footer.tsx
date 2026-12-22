@@ -1,0 +1,42 @@
+import { Facebook, Instagram } from "lucide-react";
+
+import { SITE } from "@/config/site";
+
+import { DoodleField } from "./Doodle";
+import { Logo } from "./Navbar";
+
+export function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-ink pb-28 pt-12 text-cream">
+      <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 px-6">
+        <Logo className="h-24 w-auto rounded-2xl" />
+        <div className="flex items-center gap-3">
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="round-btn h-11 w-11 border-cream bg-coral text-white">
+            <Instagram size={20} />
+          </a>
+          <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="round-btn h-11 w-11 border-cream bg-coral text-white">
+            <Facebook size={20} />
+          </a>
+        </div>
+        <a href={SITE.privacyUrl} className="text-sm underline-offset-4 hover:underline">
+          Privacy
+        </a>
+        <div className="flex w-full flex-col items-center justify-between gap-2 border-t border-cream/20 pt-6 text-sm text-cream/70 md:flex-row">
+          <p>© 2026 Enfes Gözleme. All rights reserved.</p>
+          <p>Website by FoodTrucker</p>
+        </div>
+      </div>
+      <DoodleField
+        className="top-auto h-24 text-cream/30"
+        items={[
+          { name: "tea", className: "bottom-2 left-[6%] h-14 w-14", speed: 0 },
+          { name: "gozleme", className: "bottom-1 left-[22%] h-16 w-16", speed: 0, rotate: 12 },
+          { name: "spinach", className: "bottom-2 left-[40%] h-14 w-14", speed: 0, rotate: -20 },
+          { name: "rollingPin", className: "bottom-0 left-[58%] h-16 w-16", speed: 0, rotate: 15 },
+          { name: "lemon", className: "bottom-2 left-[76%] h-12 w-12", speed: 0 },
+          { name: "sac", className: "bottom-1 left-[90%] h-14 w-14", speed: 0 },
+        ]}
+      />
+    </footer>
+  );
+}

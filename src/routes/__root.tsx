@@ -84,17 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Enfes Gözleme" },
       {
         name: "description",
-        content: "Enfes Gözleme — new website coming soon",
+        content: "Hand-rolled Turkish gözleme in Adelaide, at festivals, markets and your events.",
       },
       { name: "author", content: "Enfes Gözleme" },
+      { name: "theme-color", content: "#E84F4F" },
       { property: "og:title", content: "Enfes Gözleme" },
       {
         property: "og:description",
-        content: "Enfes Gözleme — new website coming soon",
+        content: "Hand-rolled Turkish gözleme in Adelaide, at festivals, markets and your events.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -102,6 +102,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -112,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <head>
         <HeadContent />
       </head>

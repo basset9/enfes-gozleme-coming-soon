@@ -72,17 +72,34 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Enfes brand */
+  --color-coral: var(--coral);
+  --color-coral-dark: var(--coral-dark);
+  --color-cream: var(--cream);
+  --color-cream-light: var(--cream-light);
+  --color-ink: var(--ink);
+  --color-sun: var(--sun);
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", "Comic Sans MS", cursive;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.625rem;
+  --coral: oklch(0.638 0.189 24.2);
+  --coral-dark: oklch(0.56 0.18 24.2);
+  --cream: oklch(0.889 0.053 69.8);
+  --cream-light: oklch(0.954 0.023 65.5);
+  --ink: oklch(0.235 0 0);
+  --sun: oklch(0.787 0.145 69.3);
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.235 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.638 0.189 24.2);
   --primary-foreground: oklch(0.984 0.003 247.858);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
@@ -155,4 +172,202 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+/* ---------- Enfes site ---------- */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 700;
+}
+.hard-shadow {
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+.hard-shadow-lg {
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 2px solid var(--ink);
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.9rem;
+  box-shadow: 4px 4px 0 0 var(--ink);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.pill:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+.pill:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 var(--ink);
+}
+.pill:focus-visible,
+.round-btn:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+.round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 0 var(--ink);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.round-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+.card-24 {
+  border-radius: 24px;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 0 var(--ink);
+  overflow: hidden;
+}
+
+/* Huge faint word behind a section heading */
+.big-word {
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(7rem, 22vw, 22rem);
+  line-height: 0.8;
+  pointer-events: none;
+  user-select: none;
+  transform: translateX(-50%);
+}
+
+/* Marquees */
+@keyframes enfes-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes enfes-marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: enfes-marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee.reverse {
+  animation-name: enfes-marquee-rev;
+}
+.marquee-wrap:hover .marquee.pausable {
+  animation-play-state: paused;
+}
+@keyframes enfes-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: enfes-spin 18s linear infinite;
+}
+.spin-slower {
+  animation: enfes-spin 40s linear infinite;
+}
+@keyframes enfes-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+.mouse-wheel {
+  animation: enfes-bob 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .spin-slow,
+  .spin-slower,
+  .mouse-wheel {
+    animation: none !important;
+  }
+}
+
+/* Custom cursor (desktop only) */
+.enfes-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 100;
+  mix-blend-mode: difference;
+  border-color: white;
+  transition:
+    width 0.2s ease,
+    height 0.2s ease,
+    margin 0.2s ease,
+    opacity 0.2s ease;
+}
+.enfes-cursor.is-hover {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+}
+@media (pointer: coarse) {
+  .enfes-cursor {
+    display: none;
+  }
+}
+
+/* Placeholder look for photo slots that aren't uploaded yet */
+.photo-slot {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in oklch, var(--cream) 70%, white) 0 14px,
+      var(--cream) 14px 28px
+    );
 }
