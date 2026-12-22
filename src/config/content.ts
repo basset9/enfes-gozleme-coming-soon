@@ -30,8 +30,9 @@ export const MENU_SECTION = {
   heading: "WHAT'S COOKING",
   intro: "Pick your filling, we roll it out and cook it while you watch.",
   /**
-   * The menu's scroll scene. It opens on Mert's photo of gözleme on a plate, set on white,
-   * then the pieces and the lemon break apart along their real seams and the words appear. Made with scripts/cut-gozleme-plate.py from
+   * The menu's scroll scene. It opens on Mert's photo of gözleme with a lemon wedge, cut out
+   * on a transparent background. On scroll the lemon is squeezed, juice drops fall, the pieces
+   * break apart along natural edges, and the words appear. Made with scripts/cut-gozleme-plate.py from
    * 2020-10-22_gozleme-2020-08.jpeg. Positions are % of the photo; cx/cy is each piece's centre.
    * Empty `pieces` to use the drawn gözleme instead.
    */
@@ -43,15 +44,17 @@ export const MENU_SECTION = {
       { text: "Made for sharing.", style: "display" },
       { text: "Afiyet olsun!", style: "script", note: "Turkish for “enjoy your meal”" },
     ] as { text: string; style: "display" | "script"; note?: string }[],
+    /** The whole food area, under the pieces: fills the cracks at the start, then fades. */
+    base: { src: "plate-base.webp", left: 1.04, top: 17.81, width: 98.96 },
     pieces: [
-      { src: "plate-back-left.webp", left: 16.35, top: 17.73, width: 55.83, cx: 42.9, cy: 28.2 },
-      { src: "plate-back-right.webp", left: 69.06, top: 17.19, width: 30.94, cx: 85.0, cy: 23.3 },
-      { src: "plate-middle.webp", left: 0.0, top: 34.22, width: 64.48, cx: 34.9, cy: 44.1 },
-      { src: "plate-under.webp", left: 0.0, top: 50.39, width: 58.65, cx: 30.7, cy: 56.9 },
-      { src: "plate-front-left.webp", left: 0.0, top: 54.45, width: 62.92, cx: 35.9, cy: 72.4 },
-      { src: "plate-right.webp", left: 51.25, top: 49.77, width: 48.75, cx: 71.6, cy: 60.4 },
-      { src: "plate-front-right.webp", left: 53.85, top: 64.84, width: 46.15, cx: 76.6, cy: 79.2 },
-      { src: "plate-lemon.webp", left: 52.81, top: 26.02, width: 47.19, cx: 72.4, cy: 36.8 },
+      { src: "plate-back-left.webp", left: 16.35, top: 17.73, width: 55.73, cx: 42.9, cy: 28.2 },
+      { src: "plate-back-right.webp", left: 69.17, top: 18.05, width: 29.06, cx: 85.0, cy: 23.3 },
+      { src: "plate-middle.webp", left: 2.19, top: 34.14, width: 62.19, cx: 34.9, cy: 44.1 },
+      { src: "plate-under.webp", left: 1.56, top: 50.31, width: 56.88, cx: 30.7, cy: 56.9 },
+      { src: "plate-front-left.webp", left: 0.94, top: 54.61, width: 61.77, cx: 35.9, cy: 72.4 },
+      { src: "plate-right.webp", left: 51.25, top: 49.45, width: 46.56, cx: 71.6, cy: 60.4 },
+      { src: "plate-front-right.webp", left: 53.96, top: 64.77, width: 44.48, cx: 76.6, cy: 79.2 },
+      { src: "plate-lemon.webp", left: 52.81, top: 25.86, width: 46.46, cx: 77.1, cy: 37.3 },
     ] as { src: string; left: number; top: number; width: number; cx: number; cy: number }[],
   },
 };

@@ -130,6 +130,19 @@ function GozlemeArt() {
   );
 }
 
+// Juice drops: where each flies (in % of the lemon box) before falling, and its size.
+const JUICE = [
+  { x: -260, y: -140, size: 0.9 },
+  { x: -180, y: -220, size: 0.6 },
+  { x: -320, y: -60, size: 0.7 },
+  { x: -120, y: -260, size: 0.5 },
+  { x: -380, y: -180, size: 0.55 },
+  { x: -220, y: -40, size: 0.8 },
+  { x: -60, y: -200, size: 0.45 },
+  { x: -300, y: -260, size: 0.5 },
+  { x: -140, y: -120, size: 0.65 },
+];
+
 /**
  * Pinned scroll moment: the gözleme is cut into triangle pieces that slide apart,
  * then the menu line rises up between them.
@@ -138,6 +151,7 @@ export function GozlemeSplit() {
   const ref = useRef<HTMLDivElement>(null);
   const plate = MENU_SECTION.plate;
   const usePhotos = plate.pieces.length > 0;
+  const lemon = plate.pieces.find((p) => p.src.includes("lemon"));
 
   useEffect(() => {
     registerGsap();
@@ -186,7 +200,48 @@ export function GozlemeSplit() {
               invalidateOnRefresh: true,
             },
           });
-          tl.to("[data-plate-bg]", { opacity: 0, duration: 0.45, ease: "power1.in" }, 0.1)
+          // The lemon is squeezed and juice bursts out, before anything moves.
+          tl.to(
+            "[data-lemon]",
+            {
+              scaleX: 0.78,
+              scaleY: 1.1,
+              rotate: -6,
+              transformOrigin: "60% 60%",
+              duration: 0.18,
+              ease: "power2.in",
+            },
+            0,
+          )
+            .to(
+              "[data-lemon]",
+              { scaleX: 1, scaleY: 1, duration: 0.2, ease: "elastic.out(1, 0.5)" },
+              0.2,
+            )
+            .to(
+              "[data-juice]",
+              {
+                opacity: 1,
+                xPercent: (i: number) => JUICE[i]?.x ?? 0,
+                yPercent: (i: number) => JUICE[i]?.y ?? 0,
+                duration: 0.2,
+                ease: "power2.out",
+                stagger: 0.01,
+              },
+              0.1,
+            )
+            .to(
+              "[data-juice]",
+              {
+                yPercent: "+=520",
+                opacity: 0,
+                duration: 0.35,
+                ease: "power2.in",
+                stagger: 0.015,
+              },
+              0.3,
+            );
+          tl.to("[data-plate-bg]", { opacity: 0, duration: 0.3, ease: "power1.in" }, 0.32)
             .to(
               gsap.utils.toArray<HTMLElement>("[data-photo-piece]", el),
               {
@@ -196,7 +251,7 @@ export function GozlemeSplit() {
                 ease: "power2.inOut",
                 stagger: 0.03,
               },
-              0.1,
+              0.32,
             )
             .from(
               "[data-plate-word]",
@@ -248,7 +303,20 @@ export function GozlemeSplit() {
           className="relative h-auto w-[min(78vw,60svh)]"
           style={{ aspectRatio: plate.ratio }}
         >
-          <div data-plate-bg className="absolute -inset-4 rounded-[32px] bg-white" />
+          <img
+            data-plate-bg
+            src={`/images/${plate.base.src}`}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute h-auto"
+            style={{
+              left: `${plate.base.left}%`,
+              top: `${plate.base.top}%`,
+              width: `${plate.base.width}%`,
+            }}
+          />
           <span className="sr-only">
             Cheese and spinach gözleme cut into pieces, with a lemon wedge
           </span>
@@ -256,6 +324,7 @@ export function GozlemeSplit() {
             <img
               key={p.src}
               data-photo-piece
+              data-lemon={p.src.includes("lemon") ? "" : undefined}
               src={`/images/${p.src}`}
               alt=""
               aria-hidden="true"
@@ -265,6 +334,35 @@ export function GozlemeSplit() {
               style={{ left: `${p.left}%`, top: `${p.top}%`, width: `${p.width}%` }}
             />
           ))}
+          {/* Lemon juice: drops burst from the squeezed lemon and fall over the gözleme */}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute h-[10%] w-[10%] overflow-visible"
+            style={{ left: `${lemon ? lemon.cx - 5 : 70}%`, top: `${lemon ? lemon.cy - 5 : 35}%` }}
+            viewBox="0 0 100 100"
+          >
+            {JUICE.map((d, i) => (
+              <g key={i} data-juice style={{ opacity: 0 }}>
+                <path
+                  d="M50 20 C60 38 68 50 68 62 A18 18 0 0 1 32 62 C32 50 40 38 50 20 Z"
+                  fill="oklch(0.92 0.15 100 / 0.85)"
+                  stroke="oklch(0.78 0.15 90)"
+                  strokeWidth="2"
+                  transform={`scale(${d.size})`}
+                  style={{ transformOrigin: "50px 50px" }}
+                />
+                <circle
+                  cx="44"
+                  cy="58"
+                  r="4"
+                  fill="white"
+                  opacity="0.8"
+                  transform={`scale(${d.size})`}
+                  style={{ transformOrigin: "50px 50px" }}
+                />
+              </g>
+            ))}
+          </svg>
           <p className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
             {plate.words.map((w) => (
               <span key={w.text} data-plate-word className="block">
