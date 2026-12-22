@@ -10,11 +10,27 @@ import { GozlemeSplit } from "./GozlemeSplit";
 import { Heading } from "./Heading";
 import { Lightbox } from "./Lightbox";
 
-const THEME: Record<MenuTab["theme"], { panel: string; text: string; sub: string; badge: string }> = {
-  dark: { panel: "bg-ink", text: "text-white", sub: "text-cream/80", badge: "bg-coral text-white" },
-  coral: { panel: "bg-coral", text: "text-white", sub: "text-white/85", badge: "bg-ink text-cream" },
-  cream: { panel: "bg-cream", text: "text-ink", sub: "text-ink/75", badge: "bg-coral text-white" },
-};
+const THEME: Record<MenuTab["theme"], { panel: string; text: string; sub: string; badge: string }> =
+  {
+    dark: {
+      panel: "bg-ink",
+      text: "text-white",
+      sub: "text-cream/80",
+      badge: "bg-coral text-white",
+    },
+    coral: {
+      panel: "bg-coral",
+      text: "text-white",
+      sub: "text-white/85",
+      badge: "bg-ink text-cream",
+    },
+    cream: {
+      panel: "bg-cream",
+      text: "text-ink",
+      sub: "text-ink/75",
+      badge: "bg-coral text-white",
+    },
+  };
 
 function Items({ tab }: { tab: MenuTab }) {
   const t = THEME[tab.theme];
@@ -25,12 +41,18 @@ function Items({ tab }: { tab: MenuTab }) {
           <p className={cn("flex flex-wrap items-center gap-2 text-lg font-bold", t.text)}>
             {item.name}
             {item.badges?.map((b) => (
-              <span key={b} className={cn("rounded-full px-2 py-0.5 text-[11px] font-bold", t.badge)} title={b === "V" ? "Vegetarian" : "Vegan"}>
+              <span
+                key={b}
+                className={cn("rounded-full px-2 py-0.5 text-[11px] font-bold", t.badge)}
+                title={b === "V" ? "Vegetarian" : "Vegan"}
+              >
                 {b}
               </span>
             ))}
           </p>
-          {item.description && <p className={cn("mt-1 text-sm leading-relaxed", t.sub)}>{item.description}</p>}
+          {item.description && (
+            <p className={cn("mt-1 text-sm leading-relaxed", t.sub)}>{item.description}</p>
+          )}
         </li>
       ))}
     </ul>
@@ -65,10 +87,15 @@ function MenuTabs() {
                 aria-selected={open}
                 aria-controls={`menu-panel-${tab.id}`}
                 onClick={() => setActive(i)}
-                className={cn("flex w-24 flex-none flex-col items-center justify-between py-6", t.text)}
+                className={cn(
+                  "flex w-24 flex-none flex-col items-center justify-between py-6",
+                  t.text,
+                )}
               >
                 <span className="font-display text-2xl">{tab.number}</span>
-                <span className="font-display text-3xl [writing-mode:vertical-rl] rotate-180">{tab.title}</span>
+                <span className="font-display text-3xl [writing-mode:vertical-rl] rotate-180">
+                  {tab.title}
+                </span>
               </button>
               <div
                 id={`menu-panel-${tab.id}`}
@@ -119,7 +146,15 @@ function MenuTabs() {
 
 function HandArrow({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 80" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+    <svg
+      viewBox="0 0 120 80"
+      className={className}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+    >
       <path d="M8 10 C40 6 80 20 96 58" />
       <path d="M80 50 L97 60 L104 40" />
     </svg>
@@ -130,8 +165,16 @@ export { HandArrow };
 
 export function Menu() {
   return (
-    <section id="menu" aria-labelledby="menu-heading" className="relative overflow-hidden bg-cream-light pt-20 md:pt-28">
-      <BigWord word="MENU" className="top-6" color="color-mix(in oklch, var(--cream) 70%, transparent)" />
+    <section
+      id="menu"
+      aria-labelledby="menu-heading"
+      className="relative overflow-hidden bg-cream-light pt-20 md:pt-28"
+    >
+      <BigWord
+        word="MENU"
+        className="top-6"
+        color="color-mix(in oklch, var(--cream) 70%, transparent)"
+      />
       <div className="relative mx-auto max-w-6xl px-6">
         <Heading id="menu-heading" kicker={MENU_SECTION.kicker} text={MENU_SECTION.heading} />
         <div data-reveal className="mx-auto mt-6 flex max-w-xl items-start justify-center gap-3">

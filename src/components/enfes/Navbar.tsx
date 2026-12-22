@@ -40,14 +40,20 @@ export function Navbar() {
         <ul className="hidden items-center gap-6 md:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-sm font-semibold uppercase tracking-wide text-ink hover:text-coral">
+              <a
+                href={l.href}
+                className="text-sm font-semibold uppercase tracking-wide text-ink hover:text-coral"
+              >
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <a href={QUOTE_URL} className="pill bg-ink px-4 py-2 text-xs text-cream md:px-5 md:text-sm">
+          <a
+            href={QUOTE_URL}
+            className="pill bg-ink px-4 py-2 text-xs text-cream md:px-5 md:text-sm"
+          >
             Get a quote
           </a>
           <button

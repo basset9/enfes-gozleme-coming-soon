@@ -11,10 +11,22 @@ export function Footer() {
       <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 px-6">
         <Logo className="h-24 w-auto rounded-2xl" />
         <div className="flex items-center gap-3">
-          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="round-btn h-11 w-11 border-cream bg-coral text-white">
+          <a
+            href={SITE.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="round-btn h-11 w-11 border-cream bg-coral text-white"
+          >
             <Instagram size={20} />
           </a>
-          <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="round-btn h-11 w-11 border-cream bg-coral text-white">
+          <a
+            href={SITE.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            className="round-btn h-11 w-11 border-cream bg-coral text-white"
+          >
             <Facebook size={20} />
           </a>
         </div>

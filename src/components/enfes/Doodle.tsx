@@ -76,9 +76,18 @@ export type DoodlePlacement = {
 };
 
 /** A scatter of floating doodles. Parallax is applied by useEnfesMotion via data-speed. */
-export function DoodleField({ items, className }: { items: DoodlePlacement[]; className?: string }) {
+export function DoodleField({
+  items,
+  className,
+}: {
+  items: DoodlePlacement[];
+  className?: string;
+}) {
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className ?? ""}`}>
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${className ?? ""}`}
+    >
       {items.map((d, i) => (
         <div
           key={i}

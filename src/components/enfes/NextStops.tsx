@@ -118,7 +118,11 @@ function StopRow({ e }: { e: EventStop }) {
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <a href={icsFor(e)} download={`enfes-${e.id}.ics`} className="pill bg-cream px-4 py-2 text-xs text-ink">
+        <a
+          href={icsFor(e)}
+          download={`enfes-${e.id}.ics`}
+          className="pill bg-cream px-4 py-2 text-xs text-ink"
+        >
           <CalendarPlus size={16} /> Add to calendar
         </a>
         <button
@@ -145,10 +149,21 @@ function PhotoRow({ photos, reverse }: { photos: string[]; reverse?: boolean }) 
   const loop = [...photos, ...photos];
   return (
     <div className="marquee-wrap overflow-hidden">
-      <ul className={`marquee pausable gap-4 py-2 ${reverse ? "reverse" : ""}`} style={{ ["--marquee-duration" as string]: "55s" }}>
+      <ul
+        className={`marquee pausable gap-4 py-2 ${reverse ? "reverse" : ""}`}
+        style={{ ["--marquee-duration" as string]: "55s" }}
+      >
         {loop.map((p, i) => (
-          <li key={`${p}-${i}`} aria-hidden={i >= photos.length} className="card-24 h-44 w-64 flex-none bg-cream md:h-56 md:w-80">
-            <Photo slot={p} alt={i < photos.length ? "Enfes at a past festival" : ""} className="h-full w-full object-cover" />
+          <li
+            key={`${p}-${i}`}
+            aria-hidden={i >= photos.length}
+            className="card-24 h-44 w-64 flex-none bg-cream md:h-56 md:w-80"
+          >
+            <Photo
+              slot={p}
+              alt={i < photos.length ? "Enfes at a past festival" : ""}
+              className="h-full w-full object-cover"
+            />
           </li>
         ))}
       </ul>
@@ -166,13 +181,22 @@ export function NextStops() {
   const half = Math.ceil(EVENT_PHOTOS.length / 2);
 
   return (
-    <section id="next-stops" aria-labelledby="events-heading" className="relative overflow-hidden bg-cream-light py-20 md:py-28">
-      <BigWord word="EVENTS" className="top-6" color="color-mix(in oklch, var(--cream) 70%, transparent)" />
+    <section
+      id="next-stops"
+      aria-labelledby="events-heading"
+      className="relative overflow-hidden bg-cream-light py-20 md:py-28"
+    >
+      <BigWord
+        word="EVENTS"
+        className="top-6"
+        color="color-mix(in oklch, var(--cream) 70%, transparent)"
+      />
       <div className="relative mx-auto max-w-5xl px-6">
         {live && (
           <div className="mb-6 flex justify-center">
             <span className="pill bg-coral text-white">
-              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-white" /> We're live now at {live.name}
+              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-white" /> We're live now at{" "}
+              {live.name}
             </span>
           </div>
         )}
@@ -195,10 +219,22 @@ export function NextStops() {
           )}
           {pages > 1 && (
             <div className="mt-6 flex justify-center gap-3">
-              <button type="button" disabled={page === 0} onClick={() => setPage((p) => p - 1)} aria-label="Earlier stops" className="round-btn h-12 w-12 bg-cream text-ink disabled:opacity-40">
+              <button
+                type="button"
+                disabled={page === 0}
+                onClick={() => setPage((p) => p - 1)}
+                aria-label="Earlier stops"
+                className="round-btn h-12 w-12 bg-cream text-ink disabled:opacity-40"
+              >
                 <ChevronLeft size={20} />
               </button>
-              <button type="button" disabled={page >= pages - 1} onClick={() => setPage((p) => p + 1)} aria-label="Later stops" className="round-btn h-12 w-12 bg-cream text-ink disabled:opacity-40">
+              <button
+                type="button"
+                disabled={page >= pages - 1}
+                onClick={() => setPage((p) => p + 1)}
+                aria-label="Later stops"
+                className="round-btn h-12 w-12 bg-cream text-ink disabled:opacity-40"
+              >
                 <ChevronRight size={20} />
               </button>
             </div>
@@ -211,15 +247,24 @@ export function NextStops() {
           As seen at
         </p>
         <div className="marquee-wrap overflow-hidden">
-          <ul className="marquee pausable gap-4 py-2" style={{ ["--marquee-duration" as string]: "38s" }}>
+          <ul
+            className="marquee pausable gap-4 py-2"
+            style={{ ["--marquee-duration" as string]: "38s" }}
+          >
             {loop.map((ev, i) => (
-              <li key={`${ev.name}-${i}`} aria-hidden={i >= PAST_EVENTS.length} className="flex-none">
+              <li
+                key={`${ev.name}-${i}`}
+                aria-hidden={i >= PAST_EVENTS.length}
+                className="flex-none"
+              >
                 {ev.logo ? (
                   <img src={ev.logo} alt={ev.name} className="h-14 w-auto" loading="lazy" />
                 ) : (
                   <span className="pill whitespace-nowrap bg-white text-ink">
                     {ev.name}
-                    {ev.years && <span className="font-medium normal-case text-ink/60">{ev.years}</span>}
+                    {ev.years && (
+                      <span className="font-medium normal-case text-ink/60">{ev.years}</span>
+                    )}
                   </span>
                 )}
               </li>

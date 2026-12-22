@@ -9,7 +9,10 @@ import { Photo } from "./Photo";
 export function Lightbox() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  const go = useCallback((d: number) => setIndex((i) => (i + d + GALLERY.length) % GALLERY.length), []);
+  const go = useCallback(
+    (d: number) => setIndex((i) => (i + d + GALLERY.length) % GALLERY.length),
+    [],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -39,9 +42,16 @@ export function Lightbox() {
         className="relative flex h-36 w-36 items-center justify-center text-ink"
         aria-haspopup="dialog"
       >
-        <svg viewBox="0 0 100 100" className="spin-slower absolute inset-0 h-full w-full" aria-hidden="true">
+        <svg
+          viewBox="0 0 100 100"
+          className="spin-slower absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        >
           <defs>
-            <path id="enfes-pictures-circle" d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" />
+            <path
+              id="enfes-pictures-circle"
+              d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"
+            />
           </defs>
           <text className="fill-current text-[9.5px] font-bold tracking-[0.18em]">
             <textPath href="#enfes-pictures-circle">{ring}</textPath>
@@ -63,20 +73,35 @@ export function Lightbox() {
         >
           <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             <Photo
-              slot={GALLERY[index]}
+              slot={GALLERY[index] ?? GALLERY[0] ?? ""}
               alt={`Gallery photo ${index + 1} of ${GALLERY.length}`}
               className="card-24 aspect-[4/3] w-full bg-cream object-cover"
             />
             <p className="mt-3 text-center text-sm text-cream">
               {index + 1} / {GALLERY.length}
             </p>
-            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="round-btn absolute left-2 top-1/2 h-12 w-12 -translate-y-1/2 bg-cream text-ink">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous photo"
+              className="round-btn absolute left-2 top-1/2 h-12 w-12 -translate-y-1/2 bg-cream text-ink"
+            >
               <ChevronLeft size={20} />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next photo" className="round-btn absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 bg-cream text-ink">
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next photo"
+              className="round-btn absolute right-2 top-1/2 h-12 w-12 -translate-y-1/2 bg-cream text-ink"
+            >
               <ChevronRight size={20} />
             </button>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close gallery" className="round-btn absolute -top-5 right-0 h-11 w-11 bg-coral text-white">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close gallery"
+              className="round-btn absolute -top-5 right-0 h-11 w-11 bg-coral text-white"
+            >
               <X size={20} />
             </button>
           </div>

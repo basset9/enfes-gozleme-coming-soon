@@ -52,7 +52,7 @@ export function useEnfesMotion(root: RefObject<HTMLElement | null>) {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-speed]", el).forEach((node) => {
-        const speed = parseFloat(node.dataset.speed || "0.3");
+        const speed = parseFloat(node.dataset["speed"] || "0.3");
         const section = node.closest("section") ?? node;
         gsap.fromTo(
           node,
@@ -60,7 +60,12 @@ export function useEnfesMotion(root: RefObject<HTMLElement | null>) {
           {
             yPercent: 40 * speed,
             ease: "none",
-            scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true },
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
           },
         );
       });
@@ -84,7 +89,12 @@ export function useEnfesMotion(root: RefObject<HTMLElement | null>) {
           {
             xPercent: i % 2 ? -58 : -42,
             ease: "none",
-            scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true },
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
           },
         );
       });

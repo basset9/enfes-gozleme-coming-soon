@@ -10,10 +10,19 @@ import { HandArrow } from "./Menu";
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="relative overflow-hidden bg-cream py-20 md:py-28">
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="relative overflow-hidden bg-cream py-20 md:py-28"
+    >
       <BigWord word="FAQ" className="top-6" color="color-mix(in oklch, white 35%, transparent)" />
       <div className="relative mx-auto max-w-6xl px-6">
-        <Heading id="faq-heading" kicker="faqs" text={"YOU HAVE QUESTIONS\nWE HAVE ANSWERS"} highlight="coral" />
+        <Heading
+          id="faq-heading"
+          kicker="faqs"
+          text={"YOU HAVE QUESTIONS\nWE HAVE ANSWERS"}
+          highlight="coral"
+        />
         <ul className="mt-14 grid items-start gap-5 md:grid-cols-2">
           {FAQS.map((f, i) => {
             const isOpen = open === i;
@@ -27,11 +36,18 @@ export function Faq() {
                   className="flex w-full items-center justify-between gap-4 p-5 text-left"
                 >
                   <span className="text-lg font-bold text-ink">{f.q}</span>
-                  <span className="round-btn h-10 w-10 flex-none bg-coral text-white" aria-hidden="true">
+                  <span
+                    className="round-btn h-10 w-10 flex-none bg-coral text-white"
+                    aria-hidden="true"
+                  >
                     {isOpen ? <Minus size={18} /> : <Plus size={18} />}
                   </span>
                 </button>
-                <div id={`faq-${i}`} hidden={!isOpen} className="px-5 pb-5 text-base leading-relaxed text-ink/80">
+                <div
+                  id={`faq-${i}`}
+                  hidden={!isOpen}
+                  className="px-5 pb-5 text-base leading-relaxed text-ink/80"
+                >
                   {f.a}
                 </div>
               </li>

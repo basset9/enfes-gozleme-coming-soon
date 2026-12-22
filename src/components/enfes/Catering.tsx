@@ -16,8 +16,16 @@ const ICONS = { truck: Truck, shield: ShieldCheck, leaf: Leaf, flame: Flame };
 export function Catering() {
   return (
     <>
-      <section id="catering" aria-labelledby="catering-heading" className="relative overflow-hidden bg-coral pt-20 text-white md:pt-28">
-        <BigWord word="CATERING" className="top-6" color="color-mix(in oklch, white 14%, transparent)" />
+      <section
+        id="catering"
+        aria-labelledby="catering-heading"
+        className="relative overflow-hidden bg-coral pt-20 text-white md:pt-28"
+      >
+        <BigWord
+          word="CATERING"
+          className="top-6"
+          color="color-mix(in oklch, white 14%, transparent)"
+        />
         <div className="relative mx-auto max-w-6xl px-6">
           <div className="relative">
             <Heading
@@ -34,7 +42,11 @@ export function Catering() {
           <ul data-stagger className="mt-16 grid gap-8 md:grid-cols-2">
             {CATERING_CARDS.map((card) => (
               <li key={card.title} className="card-24 flex flex-col bg-cream text-ink">
-                <Photo slot={card.image} alt={card.title} className="aspect-[16/10] w-full border-b-2 border-ink object-cover" />
+                <Photo
+                  slot={card.image}
+                  alt={card.title}
+                  className="aspect-[16/10] w-full border-b-2 border-ink object-cover"
+                />
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-3xl">{card.title}</h3>
                   <p className="mt-3 flex-1 text-base leading-relaxed text-ink/80">{card.text}</p>

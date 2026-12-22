@@ -26,27 +26,49 @@ export function SacScene() {
     const el = ref.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add(FULL_MOTION, () => {
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: "+=220%", scrub: 0.6, pin: true },
-      });
-      tl.set("[data-dough]", { scale: 0.18, transformOrigin: "200px 200px" })
-        .set("[data-filling] circle", { opacity: 0, scale: 0, transformOrigin: "center" })
-        .fromTo("[data-pin]", { x: -260, rotate: -8 }, { x: 260, rotate: 8, duration: 1, ease: "none" })
-        .to("[data-dough]", { scale: 1, duration: 1, ease: "power1.out" }, "<")
-        .to("[data-pin]", { x: 420, opacity: 0, duration: 0.4 })
-        .to("[data-filling] circle", { opacity: 1, scale: 1, stagger: 0.03, duration: 0.3 }, "<")
-        .to("[data-dough-top]", { scaleY: 0, duration: 0.35, ease: "power2.in" })
-        .to("[data-fold]", { scaleY: 1, duration: 0.35, ease: "power2.out" })
-        .to("[data-filling]", { opacity: 0, duration: 0.3 }, "<0.3")
-        .to("[data-drawing]", { opacity: 0, scale: 0.9, duration: 0.5 })
-        .fromTo("[data-sac-photo]", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5 }, "<")
-        .fromTo("[data-sac-label]", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4 }, "-=0.2");
-    }, el);
-    mm.add(REDUCED_MOTION, () => {
-      gsap.set("[data-drawing]", { opacity: 0 });
-      gsap.set("[data-sac-photo], [data-sac-label]", { opacity: 1 });
-    }, el);
+    mm.add(
+      FULL_MOTION,
+      () => {
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: el, start: "top top", end: "+=220%", scrub: 0.6, pin: true },
+        });
+        tl.set("[data-dough]", { scale: 0.18, transformOrigin: "200px 200px" })
+          .set("[data-filling] circle", { opacity: 0, scale: 0, transformOrigin: "center" })
+          .fromTo(
+            "[data-pin]",
+            { x: -260, rotate: -8 },
+            { x: 260, rotate: 8, duration: 1, ease: "none" },
+          )
+          .to("[data-dough]", { scale: 1, duration: 1, ease: "power1.out" }, "<")
+          .to("[data-pin]", { x: 420, opacity: 0, duration: 0.4 })
+          .to("[data-filling] circle", { opacity: 1, scale: 1, stagger: 0.03, duration: 0.3 }, "<")
+          .to("[data-dough-top]", { scaleY: 0, duration: 0.35, ease: "power2.in" })
+          .to("[data-fold]", { scaleY: 1, duration: 0.35, ease: "power2.out" })
+          .to("[data-filling]", { opacity: 0, duration: 0.3 }, "<0.3")
+          .to("[data-drawing]", { opacity: 0, scale: 0.9, duration: 0.5 })
+          .fromTo(
+            "[data-sac-photo]",
+            { opacity: 0, scale: 0.85 },
+            { opacity: 1, scale: 1, duration: 0.5 },
+            "<",
+          )
+          .fromTo(
+            "[data-sac-label]",
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, duration: 0.4 },
+            "-=0.2",
+          );
+      },
+      el,
+    );
+    mm.add(
+      REDUCED_MOTION,
+      () => {
+        gsap.set("[data-drawing]", { opacity: 0 });
+        gsap.set("[data-sac-photo], [data-sac-label]", { opacity: 1 });
+      },
+      el,
+    );
     return () => mm.revert();
   }, []);
 
@@ -61,21 +83,46 @@ export function SacScene() {
             <div
               key={deg}
               className="absolute left-1/2 top-1/2 h-[14%] w-[14%]"
-              style={{ transform: `translate(-50%, -50%) rotate(${deg}deg) translateY(-50%) translateY(-300%)` }}
+              style={{
+                transform: `translate(-50%, -50%) rotate(${deg}deg) translateY(-50%) translateY(-300%)`,
+              }}
             >
               <Doodle name={i % 2 ? "spinach" : "gozleme"} className="h-full w-full" />
             </div>
           ))}
         </div>
 
-        <svg data-drawing viewBox="0 0 400 400" className="absolute inset-[10%] h-[80%] w-[80%] overflow-visible" aria-hidden="true">
+        <svg
+          data-drawing
+          viewBox="0 0 400 400"
+          className="absolute inset-[10%] h-[80%] w-[80%] overflow-visible"
+          aria-hidden="true"
+        >
           <g data-dough>
-            <path data-dough-top d="M50 200 A150 150 0 0 1 350 200 Z" fill="var(--cream)" stroke="var(--cream-light)" strokeWidth="4" style={{ transformOrigin: "200px 200px" }} />
-            <path d="M50 200 A150 150 0 0 0 350 200 Z" fill="var(--cream)" stroke="var(--cream-light)" strokeWidth="4" />
+            <path
+              data-dough-top
+              d="M50 200 A150 150 0 0 1 350 200 Z"
+              fill="var(--cream)"
+              stroke="var(--cream-light)"
+              strokeWidth="4"
+              style={{ transformOrigin: "200px 200px" }}
+            />
+            <path
+              d="M50 200 A150 150 0 0 0 350 200 Z"
+              fill="var(--cream)"
+              stroke="var(--cream-light)"
+              strokeWidth="4"
+            />
           </g>
           <g data-filling>
             {FILLING.map((f, i) => (
-              <circle key={i} cx={f.cx} cy={f.cy} r={f.green ? 9 : 6} fill={f.green ? "oklch(0.55 0.14 145)" : "var(--sun)"} />
+              <circle
+                key={i}
+                cx={f.cx}
+                cy={f.cy}
+                r={f.green ? 9 : 6}
+                fill={f.green ? "oklch(0.55 0.14 145)" : "var(--sun)"}
+              />
             ))}
           </g>
           {/* The fold: the top half flips down over the filling, leaving a half-moon */}

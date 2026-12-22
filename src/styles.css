@@ -364,10 +364,9 @@ body {
 
 /* Placeholder look for photo slots that aren't uploaded yet */
 .photo-slot {
-  background:
-    repeating-linear-gradient(
-      45deg,
-      color-mix(in oklch, var(--cream) 70%, white) 0 14px,
-      var(--cream) 14px 28px
-    );
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in oklch, var(--cream) 70%, white) 0 14px,
+    var(--cream) 14px 28px
+  );
 }

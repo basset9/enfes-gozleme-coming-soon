@@ -72,7 +72,10 @@ function Index() {
 
   return (
     <div ref={ref} className="bg-cream-light text-ink">
-      <a href="#intro" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
+      <a
+        href="#intro"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
+      >
         Skip to content
       </a>
       <Cursor />

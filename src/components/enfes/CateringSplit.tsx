@@ -17,7 +17,10 @@ export function CateringSplit() {
   return (
     <>
       <section aria-labelledby="catering-split-heading" className="grid bg-ink md:grid-cols-2">
-        <div className="relative min-h-[420px] overflow-hidden bg-cream md:min-h-[600px]" aria-roledescription="carousel">
+        <div
+          className="relative min-h-[420px] overflow-hidden bg-cream md:min-h-[600px]"
+          aria-roledescription="carousel"
+        >
           {photos.map((p, i) => (
             <div
               key={p}
@@ -25,14 +28,28 @@ export function CateringSplit() {
               style={{ opacity: i === index ? 1 : 0 }}
               aria-hidden={i !== index}
             >
-              <Photo slot={p} alt={`Catering photo ${i + 1} of ${photos.length}`} className="h-full w-full object-cover" />
+              <Photo
+                slot={p}
+                alt={`Catering photo ${i + 1} of ${photos.length}`}
+                className="h-full w-full object-cover"
+              />
             </div>
           ))}
           <div className="absolute bottom-5 left-5 flex gap-3">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="round-btn h-12 w-12 bg-cream text-ink">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous photo"
+              className="round-btn h-12 w-12 bg-cream text-ink"
+            >
               <ChevronLeft size={20} />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next photo" className="round-btn h-12 w-12 bg-cream text-ink">
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next photo"
+              className="round-btn h-12 w-12 bg-cream text-ink"
+            >
               <ChevronRight size={20} />
             </button>
           </div>
@@ -42,7 +59,12 @@ export function CateringSplit() {
             className="text-cream/25"
             items={[
               { name: "gozleme", className: "right-8 top-10 h-24 w-24", speed: 0.5, rotate: 15 },
-              { name: "rollingPin", className: "bottom-8 right-1/3 h-20 w-20", speed: 0.3, rotate: -30 },
+              {
+                name: "rollingPin",
+                className: "bottom-8 right-1/3 h-20 w-20",
+                speed: 0.3,
+                rotate: -30,
+              },
               { name: "lemon", className: "left-4 top-1/3 h-14 w-14", speed: 0.7 },
             ]}
           />

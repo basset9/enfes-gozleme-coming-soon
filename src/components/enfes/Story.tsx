@@ -20,7 +20,7 @@ export function Story() {
     if (!box) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           setInView(true);
           io.disconnect();
         }
@@ -51,7 +51,11 @@ export function Story() {
   };
 
   return (
-    <section id="story" aria-labelledby="story-heading" className="grid bg-cream-light md:grid-cols-2">
+    <section
+      id="story"
+      aria-labelledby="story-heading"
+      className="grid bg-cream-light md:grid-cols-2"
+    >
       <div className="relative flex items-center overflow-hidden bg-coral px-6 py-20 text-white md:px-14 md:py-28">
         <DoodleField
           className="text-white/30"
@@ -82,7 +86,11 @@ export function Story() {
       </div>
       <div ref={boxRef} className="relative min-h-[420px] overflow-hidden bg-ink md:min-h-[640px]">
         {videoFailed || !inView ? (
-          <Photo slot={STORY.poster} alt="Gözleme cooking on the hot plate" className="absolute inset-0 h-full w-full object-cover" />
+          <Photo
+            slot={STORY.poster}
+            alt="Gözleme cooking on the hot plate"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         ) : (
           <video
             ref={videoRef}

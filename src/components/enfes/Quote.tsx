@@ -15,9 +15,18 @@ function Starburst({ label }: { label: string }) {
     return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`;
   }).join(" ");
   return (
-    <div className="spin-slower absolute -right-8 -top-10 h-28 w-28 md:h-32 md:w-32" aria-hidden="true">
+    <div
+      className="spin-slower absolute -right-8 -top-10 h-28 w-28 md:h-32 md:w-32"
+      aria-hidden="true"
+    >
       <svg viewBox="0 0 100 100" className="h-full w-full">
-        <polygon points={d} fill="var(--sun)" stroke="var(--ink)" strokeWidth="2.5" strokeLinejoin="round" />
+        <polygon
+          points={d}
+          fill="var(--sun)"
+          stroke="var(--ink)"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
       </svg>
       <span className="font-script absolute inset-0 flex -rotate-12 items-center justify-center text-center text-2xl leading-none text-ink">
         {label}
@@ -29,7 +38,11 @@ function Starburst({ label }: { label: string }) {
 export function Quote() {
   return (
     <>
-      <section id="quote" aria-labelledby="quote-heading" className="relative overflow-hidden bg-coral pb-20 pt-24 text-white md:pb-28">
+      <section
+        id="quote"
+        aria-labelledby="quote-heading"
+        className="relative overflow-hidden bg-coral pb-20 pt-24 text-white md:pb-28"
+      >
         <DoodleField
           className="text-white/70"
           items={[
@@ -42,7 +55,11 @@ export function Quote() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
           <div data-reveal>
-            <Photo slot={QUOTE_SECTION.photo} alt="Gözleme stack in front of the hot plate" className="mx-auto aspect-square w-full max-w-md object-contain drop-shadow-2xl" />
+            <Photo
+              slot={QUOTE_SECTION.photo}
+              alt="Gözleme stack in front of the hot plate"
+              className="mx-auto aspect-square w-full max-w-md object-contain drop-shadow-2xl"
+            />
             <h2 id="quote-heading" className="font-display mt-6 text-5xl md:text-6xl">
               {QUOTE_SECTION.heading}
             </h2>
@@ -56,7 +73,10 @@ export function Quote() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-3 hover:underline">
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="inline-flex items-center gap-3 hover:underline"
+                >
                   <span className="round-btn h-10 w-10 bg-cream text-ink">
                     <Mail size={18} />
                   </span>

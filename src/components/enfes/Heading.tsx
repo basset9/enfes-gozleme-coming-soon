@@ -31,7 +31,10 @@ export function Heading({
 }: HeadingProps) {
   const lines = text.split("\n");
   return (
-    <div data-reveal className={cn("relative z-10", align === "center" ? "text-center" : "text-left", className)}>
+    <div
+      data-reveal
+      className={cn("relative z-10", align === "center" ? "text-center" : "text-left", className)}
+    >
       <p
         className={cn(
           "font-script text-3xl md:text-4xl",
