@@ -29,6 +29,11 @@ export const MENU_SECTION = {
   kicker: "the menu",
   heading: "WHAT'S COOKING",
   intro: "Pick your filling, we roll it out and cook it while you watch.",
+  /**
+   * Optional cut-out photo of a whole folded gözleme (top view, background removed), in
+   * /public/images. When set, the pieces in the scroll scene use this photo instead of the drawing.
+   */
+  splitPhoto: "",
 };
 
 export const CATERING_SECTION = {
