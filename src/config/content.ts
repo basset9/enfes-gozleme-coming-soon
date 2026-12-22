@@ -30,28 +30,24 @@ export const MENU_SECTION = {
   heading: "WHAT'S COOKING",
   intro: "Pick your filling, we roll it out and cook it while you watch.",
   /**
-   * The menu's scroll scene. It opens on the whole plate of gözleme with a lemon wedge, on a
-   * transparent background. On scroll juice drops fly from the lemon, the pieces are pulled
-   * apart with the cheese stretching, and the words appear. The frames are Zine's edited
-   * photos, made with scripts/prepare-plate-frames.py, and play in this order.
+   * The menu's scroll scene: the gözleme gets eaten as you scroll. It opens on the full plate,
+   * juice drops fly from the lemon, then each photo replaces the one before until one piece is
+   * left. Each photo has its own line, shown while that photo is on screen. The photos are
+   * Zine's edits on a transparent background, made with scripts/prepare-plate-frames.py, and
+   * play in this order.
    */
   plate: {
     ratio: "1100 / 1169",
-    frames: [
-      "plate-frame-1.webp",
-      "plate-frame-2.webp",
-      "plate-frame-3.webp",
-      "plate-frame-4.webp",
-    ],
-    alt: "Cheese and spinach gözleme pulled apart, with the cheese stretching, and a lemon wedge",
-    /** Where the juice bursts from, in % of the frame. */
+    alt: "A plate of cheese and spinach gözleme with a lemon wedge, eaten piece by piece",
+    /** Where the juice bursts from, in % of the photo. */
     lemon: { x: 78, y: 89 },
-    /** Shown one after another once the pieces are apart. `script` uses the hand-written font. */
-    words: [
-      { text: "Rolled by hand.", style: "display" },
-      { text: "Made for sharing.", style: "display" },
-      { text: "Afiyet olsun!", style: "script", note: "Turkish for “enjoy your meal”" },
-    ] as { text: string; style: "display" | "script"; note?: string }[],
+    /** `line` is the words shown with that photo. Placeholder lines: Zine is choosing the wording. */
+    frames: [
+      { src: "plate-eat-1.webp", line: "Bring a plate." },
+      { src: "plate-eat-2.webp", line: "Grab a piece." },
+      { src: "plate-eat-3.webp", line: "Oi, that one's mine." },
+      { src: "plate-eat-4.webp", line: "Told ya. Enfes." },
+    ] as { src: string; line: string }[],
   },
 };
 

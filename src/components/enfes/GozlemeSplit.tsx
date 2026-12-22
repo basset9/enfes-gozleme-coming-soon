@@ -17,14 +17,26 @@ const JUICE = [
   { x: -140, y: -120, size: 0.65 },
 ];
 
-/** How long each frame takes to come in, in timeline seconds. */
-const STEP = 0.6;
-/** When the first change of frame starts, after the juice has burst. */
-const FIRST = 0.2;
+/** Time between one photo and the next, in timeline seconds; most of it is a hold. */
+const STEP = 0.8;
+/** How long a photo takes to come in over the one before. */
+const FADE = 0.35;
+/** When the first change of photo starts, after the juice has burst. */
+const FIRST = 0.45;
+
+// The photos stop in straight lines at the sides and bottom; fade those edges into the page.
+const EDGE_MASK =
+  "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, #000 88%, transparent)";
+const SOFT_EDGES = {
+  maskImage: EDGE_MASK,
+  WebkitMaskImage: EDGE_MASK,
+  maskComposite: "intersect",
+  WebkitMaskComposite: "source-in",
+} as const;
 
 /**
- * Pinned scroll moment: the whole plate of gözleme, then juice from the lemon, then the pieces
- * pulled apart with the cheese stretching (one photo fading into the next), then the words.
+ * Pinned scroll moment: the gözleme gets eaten. The full plate, juice from the lemon, then each
+ * photo replaces the one before until one piece is left, each with its own line of words.
  */
 export function GozlemeSplit() {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,11 +52,12 @@ export function GozlemeSplit() {
       FULL_MOTION,
       () => {
         const frames = gsap.utils.toArray<HTMLElement>("[data-frame]", el);
+        const lines = gsap.utils.toArray<HTMLElement>("[data-plate-line]", el);
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
             start: "top top",
-            end: "+=200%",
+            end: "+=260%",
             scrub: 0.6,
             pin: true,
             invalidateOnRefresh: true,
@@ -67,34 +80,39 @@ export function GozlemeSplit() {
           { yPercent: "+=520", opacity: 0, duration: 0.35, ease: "power2.in", stagger: 0.015 },
           0.2,
         );
-        // Each photo fades in over the one before; the one before goes once the new one is
-        // mostly there, so the gaps between the pieces open up gently.
+        // Each photo fades in on top of the one before, so the pieces that go simply vanish
+        // off the plate; the one underneath is hidden once it's covered. Its line swaps with it.
         frames.forEach((frame, i) => {
           if (i === 0) return;
           const at = FIRST + (i - 1) * STEP;
-          tl.to(frame, { opacity: 1, duration: STEP, ease: "power1.inOut" }, at);
+          tl.to(frame, { opacity: 1, duration: FADE, ease: "power1.inOut" }, at);
           const prev = frames[i - 1];
-          if (prev)
-            tl.to(prev, { opacity: 0, duration: STEP / 2, ease: "power1.in" }, at + STEP / 2);
+          if (prev) tl.set(prev, { opacity: 0 }, at + FADE);
+          const out = lines[i - 1];
+          const next = lines[i];
+          if (out) tl.to(out, { y: -30, opacity: 0, duration: 0.2, ease: "power1.in" }, at);
+          if (next)
+            tl.fromTo(
+              next,
+              { y: 40, opacity: 0, scale: 0.9 },
+              { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" },
+              at + 0.15,
+            );
         });
         const end = FIRST + last * STEP;
-        // A slow push in while the pieces come apart.
-        tl.fromTo("[data-plate]", { scale: 1 }, { scale: 1.06, duration: end, ease: "none" }, 0);
-        tl.from(
-          "[data-plate-word]",
-          { y: 50, opacity: 0, scale: 0.85, duration: 0.35, stagger: 0.18, ease: "back.out(1.6)" },
-          end - 0.1,
-        );
+        // A slow push in while the plate empties, then a short hold on the last piece.
+        tl.fromTo("[data-plate]", { scale: 1 }, { scale: 1.05, duration: end, ease: "none" }, 0);
+        tl.to({}, { duration: 0.4 }, end);
       },
       el,
     );
-    // Reduced motion: no pin, just the last photo and the words.
+    // Reduced motion: no pin, just the full plate and its line.
     mm.add(
       REDUCED_MOTION,
       () => {
         gsap.utils
           .toArray<HTMLElement>("[data-frame]", el)
-          .forEach((f, i) => gsap.set(f, { opacity: i === last ? 1 : 0 }));
+          .forEach((f, i) => gsap.set(f, { opacity: i === 0 ? 1 : 0 }));
       },
       el,
     );
@@ -111,14 +129,14 @@ export function GozlemeSplit() {
       <div
         data-plate
         className="relative h-auto w-[min(88vw,58svh)] flex-none md:w-[min(52vw,72svh)]"
-        style={{ aspectRatio: plate.ratio }}
+        style={{ aspectRatio: plate.ratio, ...SOFT_EDGES }}
       >
         <span className="sr-only">{plate.alt}</span>
-        {plate.frames.map((src, i) => (
+        {plate.frames.map((f, i) => (
           <img
-            key={src}
+            key={f.src}
             data-frame
-            src={`/images/${src}`}
+            src={`/images/${f.src}`}
             alt=""
             aria-hidden="true"
             decoding="async"
@@ -156,26 +174,27 @@ export function GozlemeSplit() {
           ))}
         </svg>
       </div>
-      <p className="pointer-events-none flex flex-col items-center gap-2 text-center md:items-start md:text-left">
-        {plate.words.map((w) => (
-          <span key={w.text} data-plate-word className="block">
+      {/* A soft cream card; all lines share one spot in it and only the current photo's shows. */}
+      <div className="pointer-events-none w-full max-w-md rounded-[2rem] bg-cream px-8 py-6 text-center shadow-[0_20px_50px_-30px_rgba(120,40,30,0.45)] md:w-[30rem] md:max-w-none md:px-10 md:py-9 md:text-left">
+        <p className="grid">
+          {plate.frames.map((f, i) => (
             <span
-              className={
-                w.style === "script"
-                  ? "font-script block text-5xl text-coral md:text-7xl"
-                  : "font-display block whitespace-nowrap text-3xl text-ink md:text-5xl"
-              }
+              key={f.src}
+              data-plate-line
+              className="block [grid-area:1/1]"
+              style={{ opacity: i === 0 ? 1 : 0 }}
             >
-              {w.text}
-            </span>
-            {w.note && (
-              <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.2em] text-ink/60 md:text-sm">
-                {w.note}
+              <span className="block text-xs font-semibold uppercase tracking-[0.3em] text-coral/70">
+                {String(i + 1).padStart(2, "0")} / {String(last + 1).padStart(2, "0")}
               </span>
-            )}
-          </span>
-        ))}
-      </p>
+              <span className="font-serif mt-2 block text-4xl font-medium italic leading-tight text-coral md:text-6xl">
+                {f.line}
+              </span>
+            </span>
+          ))}
+        </p>
+        <span aria-hidden="true" className="mx-auto mt-5 block h-px w-16 bg-coral/40 md:mx-0" />
+      </div>
     </div>
   );
 }
