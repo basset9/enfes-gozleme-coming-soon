@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink pb-28 pt-12 text-cream">
       <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 px-6">
-        <Logo className="h-24 w-auto rounded-2xl" />
+        <Logo light className="h-24 w-auto" />
         <div className="flex items-center gap-3">
           <a
             href={SITE.instagram}

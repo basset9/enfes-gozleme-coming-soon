@@ -9,7 +9,7 @@ const LINKS = [
   { href: "#next-stops", label: "Next stops" },
 ];
 
-function Logo({ className }: { className?: string }) {
+function Logo({ className, light = false }: { className?: string; light?: boolean }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
   useEffect(() => {
@@ -22,7 +22,7 @@ function Logo({ className }: { className?: string }) {
   return (
     <img
       ref={ref}
-      src={SITE.logo}
+      src={light ? SITE.logoLight : SITE.logo}
       alt="Enfes Gözleme"
       className={className}
       onError={() => setFailed(true)}

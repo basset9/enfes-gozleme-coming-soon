@@ -43,7 +43,12 @@ export const SITE = {
     postalCode: "[POSTCODE]",
     addressCountry: "AU",
   },
-  /** Logo from the owner app plugin (225px). Swap for an SVG when Mert has one. */
-  logo: "/enfes-logo.jpg",
+  /**
+   * Logo on a transparent background, from the owner app plugin's 225px logo. Light (cream)
+   * for coral and dark sections, dark (Enfes red) for the cream navbar. Swap for an SVG
+   * when Mert has one.
+   */
+  logo: "/enfes-logo-dark.png",
+  logoLight: "/enfes-logo-light.png",
   ogImage: "/images/story-poster.jpg",
 };

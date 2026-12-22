@@ -138,7 +138,7 @@ export function Hero() {
           data-hero-copy
           className="relative z-10 flex max-w-4xl flex-col items-center px-6 text-center"
         >
-          <Logo className="h-20 w-auto md:h-28" />
+          <Logo light className="h-24 w-auto md:h-36" />
           <h1 className="font-display mt-6 text-[clamp(3rem,10vw,9rem)] text-white drop-shadow-[4px_4px_0_var(--ink)]">
             Hand-rolled
             <br />
