@@ -30,10 +30,41 @@ export const MENU_SECTION = {
   heading: "WHAT'S COOKING",
   intro: "Pick your filling, we roll it out and cook it while you watch.",
   /**
-   * Optional cut-out photo of a whole folded gözleme (top view, background removed), in
-   * /public/images. When set, the pieces in the scroll scene use this photo instead of the drawing.
+   * Cut-out photo pieces for the scroll scene, from Mert's 2020 photo of cheese and spinach
+   * gözleme on a plate. Positions are % of the group, so the pieces start together as they
+   * sat on the plate, then slide apart by `apart`. Empty the list to use the drawing instead.
    */
-  splitPhoto: "",
+  splitPieces: [
+    {
+      src: "gozleme-piece-1.webp",
+      left: 0,
+      top: 13.9,
+      width: 59.2,
+      apart: { xPercent: -32, yPercent: -48, rotate: -9 },
+    },
+    {
+      src: "gozleme-piece-2.webp",
+      left: 0,
+      top: 43.3,
+      width: 65.3,
+      apart: { xPercent: -18, yPercent: 58, rotate: 7 },
+    },
+    {
+      src: "gozleme-piece-3.webp",
+      left: 53,
+      top: 0,
+      width: 47,
+      apart: { xPercent: 48, yPercent: -6, rotate: 11 },
+    },
+  ] as {
+    src: string;
+    left: number;
+    top: number;
+    width: number;
+    apart: { xPercent: number; yPercent: number; rotate: number };
+  }[],
+  /** Width:height of the group of photo pieces. */
+  splitPiecesRatio: "1020 / 575",
 };
 
 export const CATERING_SECTION = {

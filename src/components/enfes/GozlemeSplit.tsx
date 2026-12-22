@@ -83,18 +83,6 @@ const EDGE = Array.from({ length: 30 }, (_, i) => ({
 }));
 
 function GozlemeArt() {
-  if (MENU_SECTION.splitPhoto) {
-    return (
-      <image
-        href={`/images/${MENU_SECTION.splitPhoto}`}
-        x={X0 - 10}
-        y={Y0 - 30}
-        width={X1 - X0 + 20}
-        height={Y1 - Y0 + 60}
-        preserveAspectRatio="xMidYMid slice"
-      />
-    );
-  }
   return (
     <>
       {EDGE.map((e, i) => (
@@ -148,6 +136,8 @@ function GozlemeArt() {
  */
 export function GozlemeSplit() {
   const ref = useRef<HTMLDivElement>(null);
+  const photoPieces = MENU_SECTION.splitPieces;
+  const usePhotos = photoPieces.length > 0;
 
   useEffect(() => {
     registerGsap();
@@ -162,9 +152,25 @@ export function GozlemeSplit() {
       y: (i: number) => (i % 2 === 0 ? 85 : -85) + (i === 3 ? -20 : 0),
       rotate: (i: number) => [-28, 18, -12, 8, 14, -20, 30][i] ?? 0,
     };
+    const photoApart = {
+      xPercent: (i: number) => photoPieces[i]?.apart.xPercent ?? 0,
+      yPercent: (i: number) => photoPieces[i]?.apart.yPercent ?? 0,
+      rotate: (i: number) => photoPieces[i]?.apart.rotate ?? 0,
+    };
     mm.add(
       FULL_MOTION,
       () => {
+        if (usePhotos) {
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: el, start: "top top", end: "+=140%", scrub: 0.6, pin: true },
+          });
+          tl.to(gsap.utils.toArray<HTMLElement>("[data-photo-piece]", el), {
+            ...photoApart,
+            duration: 1,
+            ease: "power2.inOut",
+          }).from("[data-split-line]", { y: 80, opacity: 0, duration: 0.5 }, "-=0.3");
+          return;
+        }
         const pieces = gsap.utils.toArray<SVGGElement>("[data-piece]", el);
         const tl = gsap.timeline({
           scrollTrigger: { trigger: el, start: "top top", end: "+=140%", scrub: 0.6, pin: true },
@@ -180,76 +186,93 @@ export function GozlemeSplit() {
     mm.add(
       REDUCED_MOTION,
       () => {
-        gsap.set(gsap.utils.toArray<SVGGElement>("[data-piece]", el), apart);
+        if (usePhotos) {
+          gsap.set(gsap.utils.toArray<HTMLElement>("[data-photo-piece]", el), photoApart);
+        } else {
+          gsap.set(gsap.utils.toArray<SVGGElement>("[data-piece]", el), apart);
+        }
       },
       el,
     );
     return () => mm.revert();
-  }, []);
+  }, [photoPieces, usePhotos]);
 
   return (
     <div ref={ref} className="relative flex h-[100svh] items-center justify-center overflow-hidden">
-      <svg
-        viewBox="0 0 400 300"
-        className="h-auto w-[min(92vw,760px)] overflow-visible"
-        aria-hidden="true"
-      >
-        <defs>
-          <clipPath id="gozleme-bread">
-            <rect x={X0} y={Y0 + 4} width={X1 - X0} height={Y1 - Y0 - 8} rx={22} />
-          </clipPath>
-          {PIECES.map((pts, i) => (
-            <clipPath key={i} id={`gozleme-piece-${i}`}>
-              <polygon points={pts.map((p) => p.join(",")).join(" ")} />
-            </clipPath>
-          ))}
-        </defs>
-        {PIECES.map((pts, i) => {
-          const c = centroid(pts);
-          return (
-            <g
-              key={i}
-              data-piece
-              style={{ transformOrigin: `${c[0]}px ${c[1]}px`, transformBox: "view-box" }}
-            >
-              <g clipPath={`url(#gozleme-piece-${i})`}>
-                <GozlemeArt />
-              </g>
-              <g clipPath="url(#gozleme-bread)">
-                <polygon
-                  points={pts.map((p) => p.join(",")).join(" ")}
-                  fill="none"
-                  stroke="var(--ink)"
-                  strokeWidth="2"
-                  strokeLinejoin="round"
-                  opacity="0.7"
-                />
-              </g>
-            </g>
-          );
-        })}
-        <g
-          data-cutlines
-          opacity="0"
-          stroke="var(--coral)"
-          strokeWidth="3"
-          strokeDasharray="6 6"
-          strokeLinecap="round"
+      {usePhotos ? (
+        <div
+          className="relative w-[min(86vw,820px)]"
+          style={{ aspectRatio: MENU_SECTION.splitPiecesRatio }}
+          aria-hidden="true"
         >
-          {[1, 2, 3, 4, 5, 6].map((k) => {
-            const pts = PIECES[k]!;
+          {photoPieces.map((p) => (
+            <img
+              key={p.src}
+              data-photo-piece
+              src={`/images/${p.src}`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute h-auto"
+              style={{ left: `${p.left}%`, top: `${p.top}%`, width: `${p.width}%` }}
+            />
+          ))}
+        </div>
+      ) : (
+        <svg
+          viewBox="0 0 400 300"
+          className="h-auto w-[min(92vw,760px)] overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <clipPath id="gozleme-bread">
+              <rect x={X0} y={Y0 + 4} width={X1 - X0} height={Y1 - Y0 - 8} rx={22} />
+            </clipPath>
+            {PIECES.map((pts, i) => (
+              <clipPath key={i} id={`gozleme-piece-${i}`}>
+                <polygon points={pts.map((p) => p.join(",")).join(" ")} />
+              </clipPath>
+            ))}
+          </defs>
+          {PIECES.map((pts, i) => {
+            const c = centroid(pts);
             return (
-              <line
-                key={k}
-                x1={pts[0]![0]}
-                y1={Y0 - 6}
-                x2={pts[2]![0]}
-                y2={Y1 + 6}
-              />
+              <g
+                key={i}
+                data-piece
+                style={{ transformOrigin: `${c[0]}px ${c[1]}px`, transformBox: "view-box" }}
+              >
+                <g clipPath={`url(#gozleme-piece-${i})`}>
+                  <GozlemeArt />
+                </g>
+                <g clipPath="url(#gozleme-bread)">
+                  <polygon
+                    points={pts.map((p) => p.join(",")).join(" ")}
+                    fill="none"
+                    stroke="var(--ink)"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                    opacity="0.7"
+                  />
+                </g>
+              </g>
             );
           })}
-        </g>
-      </svg>
+          <g
+            data-cutlines
+            opacity="0"
+            stroke="var(--coral)"
+            strokeWidth="3"
+            strokeDasharray="6 6"
+            strokeLinecap="round"
+          >
+            {[1, 2, 3, 4, 5, 6].map((k) => {
+              const pts = PIECES[k]!;
+              return <line key={k} x1={pts[0]![0]} y1={Y0 - 6} x2={pts[2]![0]} y2={Y1 + 6} />;
+            })}
+          </g>
+        </svg>
+      )}
       <p
         data-split-line
         className="font-display absolute left-1/2 top-1/2 w-[min(80vw,560px)] -translate-x-1/2 -translate-y-1/2 text-center text-2xl text-ink md:text-4xl"
