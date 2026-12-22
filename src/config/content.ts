@@ -55,7 +55,11 @@ export const CATERING_SECTION = {
   kicker: "for groups",
   heading: "CATERING FOR EVERY CROWD",
   sacLabel: "GÖZLEME OF THE DAY",
-  sacPhoto: "sac-final.png",
+  /**
+   * The photo under the catering cards. For now it's the full plate from the menu scene, as a
+   * test; Mert's photos of a gözleme being made on the sac can replace it later.
+   */
+  sacPhoto: "plate-eat-1.webp",
 };
 
 export const EVENTS_SECTION = {
