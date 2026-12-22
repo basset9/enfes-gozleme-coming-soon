@@ -113,7 +113,7 @@ export function GozlemeSplit() {
         {plate.endLine && (
           <p
             data-end-line
-            className="font-display pointer-events-none absolute inset-x-0 top-[44%] text-center text-5xl text-coral md:text-7xl"
+            className="font-display pointer-events-none absolute inset-x-0 top-[42%] px-4 text-center text-4xl leading-tight text-coral md:text-6xl"
             style={{ opacity: 0 }}
           >
             {plate.endLine}
