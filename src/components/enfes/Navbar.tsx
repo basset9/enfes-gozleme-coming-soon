@@ -9,7 +9,15 @@ const LINKS = [
   { href: "#next-stops", label: "Next stops" },
 ];
 
-function Logo({ className, light = false }: { className?: string; light?: boolean }) {
+function Logo({
+  className,
+  light = false,
+  ink = false,
+}: {
+  className?: string;
+  light?: boolean;
+  ink?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
   useEffect(() => {
@@ -22,7 +30,7 @@ function Logo({ className, light = false }: { className?: string; light?: boolea
   return (
     <img
       ref={ref}
-      src={light ? SITE.logoLight : SITE.logo}
+      src={light ? SITE.logoLight : ink ? SITE.logoInk : SITE.logo}
       alt="Enfes Gözleme"
       className={className}
       onError={() => setFailed(true)}
@@ -41,7 +49,7 @@ export function Navbar() {
         className="hard-shadow flex w-full max-w-3xl items-center justify-between gap-4 rounded-full border-2 border-ink bg-cream py-2 pl-4 pr-2"
       >
         <Link to="/" hash="top" className="flex items-center" aria-label="Enfes Gözleme, back to top">
-          <Logo className="h-9 w-auto" />
+          <Logo ink className="h-9 w-auto" />
         </Link>
         <ul className="hidden items-center gap-6 md:flex">
           <li>

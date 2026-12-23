@@ -53,5 +53,7 @@ export const SITE = {
    */
   logo: "/enfes-logo-dark.png",
   logoLight: "/enfes-logo-light.png",
+  /** Black (ink) logo for the navbar, sized small so the menu loads fast. */
+  logoInk: "/enfes-logo-black.png",
   ogImage: "/images/story-poster.jpg",
 };
