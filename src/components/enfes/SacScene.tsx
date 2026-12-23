@@ -6,16 +6,6 @@ import { FULL_MOTION, REDUCED_MOTION, registerGsap } from "@/hooks/use-enfes-mot
 
 import { Doodle } from "./Doodle";
 
-// The plate photo stops in straight lines at the sides and bottom; fade those edges.
-const EDGE_MASK =
-  "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, #000 88%, transparent)";
-const SOFT_EDGES = {
-  maskImage: EDGE_MASK,
-  WebkitMaskImage: EDGE_MASK,
-  maskComposite: "intersect",
-  WebkitMaskComposite: "source-in",
-} as const;
-
 /** Time between one step and the next, in timeline seconds; most of it is a hold. */
 const STEP = 0.8;
 /** How long a step's photo takes to come in over the one before. */
@@ -23,8 +13,8 @@ const FADE = 0.35;
 
 /**
  * Pinned scroll moment, the "sac" story told with photos: dough ball, rolled thin, filling on,
- * cooking on the sac. Each photo sits round inside the dark rim of the pan and fades into the
- * next as you scroll, then the pan gives way to a plate of gözleme and "GÖZLEME OF THE DAY".
+ * cooking on the sac, finished. Each photo sits round inside the dark rim of the pan and fades
+ * into the next as you scroll, then "GÖZLEME OF THE DAY" comes up under the finished one.
  */
 export function SacScene() {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,7 +30,7 @@ export function SacScene() {
       () => {
         const photos = gsap.utils.toArray<HTMLElement>("[data-step]", el);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top top", end: "+=240%", scrub: 0.6, pin: true },
+          scrollTrigger: { trigger: el, start: "top top", end: "+=260%", scrub: 0.6, pin: true },
         });
         // The pan turns slowly the whole time, like it does over the fire.
         const panEnd = 0.3 + (photos.length - 1) * STEP + 0.4;
@@ -62,13 +52,8 @@ export function SacScene() {
           const prev = photos[i - 1];
           if (prev) tl.set(prev, { opacity: 0 }, at + FADE);
         });
-        tl.to("[data-pan]", { opacity: 0, scale: 0.9, duration: 0.5 }, panEnd)
-          .fromTo(
-            "[data-sac-photo]",
-            { opacity: 0, scale: 0.85 },
-            { opacity: 1, scale: 1, duration: 0.5 },
-            "<",
-          )
+        // The finished gözleme: the pan grows a touch and the label comes up.
+        tl.to("[data-pan]", { scale: 1.04, duration: 0.4, ease: "power1.out" }, panEnd)
           .fromTo(
             "[data-sac-label]",
             { opacity: 0, y: 40 },
@@ -82,8 +67,11 @@ export function SacScene() {
     mm.add(
       REDUCED_MOTION,
       () => {
-        gsap.set("[data-pan]", { opacity: 0 });
-        gsap.set("[data-sac-photo], [data-sac-label]", { opacity: 1 });
+        // No pin: show the finished gözleme and the label.
+        gsap.utils
+          .toArray<HTMLElement>("[data-step]", el)
+          .forEach((p, i, all) => gsap.set(p, { opacity: i === all.length - 1 ? 1 : 0 }));
+        gsap.set("[data-sac-label]", { opacity: 1 });
       },
       el,
     );
@@ -127,16 +115,6 @@ export function SacScene() {
               />
             ))}
           </div>
-        </div>
-
-        <div data-sac-photo className="absolute inset-[4%] opacity-0" style={SOFT_EDGES}>
-          <img
-            src={`/images/${CATERING_SECTION.sacPhoto}`}
-            alt="A plate of cheese and spinach gözleme with a lemon wedge"
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-contain"
-          />
         </div>
       </div>
       <p

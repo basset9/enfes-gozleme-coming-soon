@@ -63,15 +63,15 @@ export const CATERING_SECTION = {
    * 2 https://www.pexels.com/photo/traditional-turkish-bread-making-at-home-36113833/
    * 3 https://www.pexels.com/photo/stuffing-on-rolled-dough-16790629/
    * 4 https://www.pexels.com/photo/traditional-turkish-flatbread-baking-on-saj-36100511/
+   * 5 https://www.pexels.com/photo/close-up-of-a-traditional-flatbread-14777154/
    */
   sacSteps: [
     { src: "sac-step-1.webp", alt: "A ball of dough on a floured surface" },
     { src: "sac-step-2.webp", alt: "Dough rolled out thin with a long rolling pin" },
     { src: "sac-step-3.webp", alt: "Cheese and spinach filling on the rolled dough" },
     { src: "sac-step-4.webp", alt: "Gözleme cooking on a sac over the fire" },
+    { src: "sac-step-5.webp", alt: "A finished gözleme on the hot pan" },
   ],
-  /** Shown at the end of the pan scene, under the label: Zine's photo of a full plate. */
-  sacPhoto: "plate-eat-1.webp",
 };
 
 export const EVENTS_SECTION = {
