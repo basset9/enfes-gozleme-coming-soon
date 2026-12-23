@@ -34,7 +34,9 @@ export function Footer() {
           Privacy
         </a>
         <div className="flex w-full flex-col items-center justify-between gap-2 border-t border-cream/20 pt-6 text-sm text-cream/70 md:flex-row">
-          <p>© 2026 Enfes Gözleme. All rights reserved.</p>
+          <p>
+            © 2026 {SITE.legalName}. All rights reserved. ABN {SITE.abn}
+          </p>
           <p>Website by FoodTrucker</p>
         </div>
       </div>

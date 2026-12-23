@@ -76,8 +76,17 @@ export const CATERING_SECTION = {
 export const EVENTS_SECTION = {
   kicker: "find us",
   heading: "WHERE TO FIND US NEXT",
-  text: "Our next public festivals and markets across South Australia. Private events are never shown.",
+  text: "Our next public festivals and markets across South Australia.",
   cta: "Want Enfes at your event?",
+};
+
+/** Email signup under the stops: one short email when the truck has a new public stop. */
+export const FOLLOW_SECTION = {
+  heading: "Never miss the truck",
+  text: "Get a quick email when we're parked somewhere new. No spam, and you can unsubscribe any time.",
+  button: "Keep me posted",
+  done: "Almost there! Check your email and tap the link to confirm.",
+  error: "We couldn't sign you up just now. Try again, or follow us on Instagram.",
 };
 
 export const GALLERY = Array.from({ length: 8 }, (_, i) => `gallery-${i + 1}.jpg`);

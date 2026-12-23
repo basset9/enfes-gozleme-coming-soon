@@ -6,6 +6,7 @@ import { EVENTS, type EventStop } from "@/config/events";
 import { EVENTS_FEED_URL, QUOTE_URL, SITE } from "@/config/site";
 
 import { BigWord } from "./BigWord";
+import { FollowSignup } from "./FollowSignup";
 import { Heading } from "./Heading";
 import { Photo } from "./Photo";
 
@@ -238,6 +239,7 @@ export function NextStops() {
             </div>
           )}
         </div>
+        <FollowSignup />
       </div>
 
       <div className="mt-14 flex flex-col gap-4">

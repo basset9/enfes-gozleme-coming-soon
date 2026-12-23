@@ -14,6 +14,8 @@ export const QUOTE_PATH = "/get-a-quote/";
 export const QUOTE_URL = `${OWNER_APP_URL}${QUOTE_PATH}`;
 
 /** The same page in the plugin's popup mode: only the form shows, no WordPress header or footer. */
+/** Owner app endpoint that keeps email signups for "where we're parked next". */
+export const FOLLOW_URL = `${OWNER_APP_URL}/wp-json/ocb/v1/follow`;
 export const QUOTE_FRAME_URL = `${QUOTE_URL}?ocb_popup=1`;
 
 /**
@@ -25,6 +27,9 @@ export const EVENTS_FEED_URL = "";
 
 export const SITE = {
   name: "Enfes Gözleme",
+  /** Business name and ABN as shown in the footer of enfes.com.au. */
+  legalName: "Enfes Delights",
+  abn: "80 141 706 250",
   url: "https://enfes.com.au",
   title: "Enfes Gözleme | Hand-rolled Turkish gözleme in Adelaide",
   description:
