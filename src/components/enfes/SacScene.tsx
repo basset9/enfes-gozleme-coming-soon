@@ -15,7 +15,7 @@ const FADE = 0.35;
 /**
  * Pinned scroll moment, the "sac" story told with photos: dough ball, rolled thin, filling on,
  * cooking on the sac, finished. Each photo sits round inside the dark rim of the pan and fades
- * into the next as you scroll, then "GÖZLEME OF THE DAY" comes up under the finished one.
+ * into the next as you scroll, then holds on the finished one.
  */
 export function SacScene() {
   const ref = useRef<HTMLDivElement>(null);
@@ -69,26 +69,19 @@ export function SacScene() {
           const prev = photos[i - 1];
           if (prev) tl.set(prev, { opacity: 0 }, at + FADE);
         });
-        // The finished gözleme: the pan grows a touch and the label comes up.
+        // The finished gözleme: the pan grows a touch, then holds.
         tl.to("[data-pan]", { scale: 1.04, duration: 0.4, ease: "power1.out" }, panEnd)
-          .fromTo(
-            "[data-sac-label]",
-            { opacity: 0, y: 40 },
-            { opacity: 1, y: 0, duration: 0.4 },
-            "-=0.2",
-          )
-          .to({}, { duration: 0.3 });
+          .to({}, { duration: 0.5 });
       },
       el,
     );
     mm.add(
       REDUCED_MOTION,
       () => {
-        // No pin: show the finished gözleme and the label.
+        // No pin: show the finished gözleme.
         gsap.utils
           .toArray<HTMLElement>("[data-step]", el)
           .forEach((p, i, all) => gsap.set(p, { opacity: i === all.length - 1 ? 1 : 0 }));
-        gsap.set("[data-sac-label]", { opacity: 1 });
       },
       el,
     );
@@ -135,12 +128,6 @@ export function SacScene() {
           </div>
         </div>
       </div>
-      <p
-        data-sac-label
-        className="font-display absolute bottom-[8%] left-1/2 -translate-x-1/2 whitespace-nowrap text-[clamp(1.4rem,6vw,4.5rem)] text-white opacity-0 drop-shadow-[4px_4px_0_var(--ink)]"
-      >
-        {CATERING_SECTION.sacLabel}
-      </p>
     </div>
   );
 }

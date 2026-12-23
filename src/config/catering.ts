@@ -22,9 +22,3 @@ export const CATERING_CARDS = [
   },
 ];
 
-export const CATERING_POINTS = [
-  { icon: "truck", label: "Fully self-contained" },
-  { icon: "shield", label: "$20M public liability" },
-  { icon: "leaf", label: "Halal & dietary friendly" },
-  { icon: "flame", label: "Cooked fresh, on site" },
-] as const;

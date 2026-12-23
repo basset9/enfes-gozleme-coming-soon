@@ -1,4 +1,6 @@
 # Current tasks
+- [ ] Choose and add Turkish–English wording above the cooking picture; waiting for the owner's choice.
+- [x] Remove the cooking label and four catering points; check phone and desktop.
 - [x] Hold the full-screen plate-eating animation through every step on phones, with a short final hold; check scrolling.
 - [x] Strengthen mobile video autoplay and check readiness retries and manual pause.
 - [x] Improve video autoplay and optimize available photos and video.

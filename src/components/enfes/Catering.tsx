@@ -1,6 +1,4 @@
-import { Flame, Leaf, ShieldCheck, Truck } from "lucide-react";
-
-import { CATERING_CARDS, CATERING_POINTS } from "@/config/catering";
+import { CATERING_CARDS } from "@/config/catering";
 import { CATERING_SECTION } from "@/config/content";
 import { QUOTE_URL } from "@/config/site";
 
@@ -10,8 +8,6 @@ import { Heading } from "./Heading";
 import { HandArrow } from "./Menu";
 import { Photo } from "./Photo";
 import { SacScene } from "./SacScene";
-
-const ICONS = { truck: Truck, shield: ShieldCheck, leaf: Leaf, flame: Flame };
 
 export function Catering() {
   return (
@@ -58,19 +54,6 @@ export function Catering() {
             ))}
           </ul>
 
-          <ul data-stagger className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {CATERING_POINTS.map((p) => {
-              const Icon = ICONS[p.icon];
-              return (
-                <li key={p.label} className="flex flex-col items-center gap-3 text-center">
-                  <span className="round-btn h-14 w-14 bg-cream text-ink">
-                    <Icon size={24} />
-                  </span>
-                  <span className="text-sm font-bold uppercase tracking-wide">{p.label}</span>
-                </li>
-              );
-            })}
-          </ul>
         </div>
 
         <SacScene />
