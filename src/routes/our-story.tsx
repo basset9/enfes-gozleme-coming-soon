@@ -9,6 +9,32 @@ import { FOUNDER_STORY } from "@/config/founder";
 import { SITE } from "@/config/site";
 import founderPortrait from "@/assets/media/enfes-founder-portrait.jpg.asset.json";
 import festivalInterview from "@/assets/media/enfes-festival-interview.jpg.asset.json";
+import { Highlight } from "@/components/enfes/Highlight";
+
+const storySchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: FOUNDER_STORY.title,
+  description: FOUNDER_STORY.description,
+  image: `${SITE.url}${founderPortrait.url}`,
+  mainEntityOfPage: `${SITE.url}/our-story`,
+  author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  publisher: {
+    "@type": "Organization",
+    name: SITE.name,
+    logo: { "@type": "ImageObject", url: `${SITE.url}${SITE.logo}` },
+  },
+  about: { "@type": "Person", name: "Mert", jobTitle: "Founder", worksFor: { "@type": "Organization", name: SITE.name } },
+};
+
+const breadcrumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: SITE.name, item: SITE.url },
+    { "@type": "ListItem", position: 2, name: "Mert’s story", item: `${SITE.url}/our-story` },
+  ],
+};
 
 export const Route = createFileRoute("/our-story")({
   head: () => ({
@@ -19,9 +45,20 @@ export const Route = createFileRoute("/our-story")({
       { property: "og:description", content: FOUNDER_STORY.description },
       { property: "og:type", content: "article" },
       { property: "og:url", content: `${SITE.url}/our-story` },
+      { property: "og:image", content: `${SITE.url}${founderPortrait.url}` },
+      { property: "og:image:alt", content: "Mert, founder of Enfes Gözleme, holding a plate of gözleme" },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:locale", content: "en_AU" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Mert’s Story | Enfes Gözleme" },
+      { name: "twitter:description", content: FOUNDER_STORY.description },
+      { name: "twitter:image", content: `${SITE.url}${founderPortrait.url}` },
     ],
     links: [{ rel: "canonical", href: `${SITE.url}/our-story` }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(storySchema) },
+      { type: "application/ld+json", children: JSON.stringify(breadcrumbs) },
+    ],
   }),
   component: FounderStory,
 });
@@ -84,7 +121,7 @@ function FounderStory() {
                   <p className="font-script text-2xl text-coral-dark">Chapter {chapter.number}</p>
                   <h2 id={`chapter-title-${chapter.number}`} className="font-display mt-3 text-3xl leading-[1.1] md:text-4xl">{chapter.title}</h2>
                   {chapter.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="mt-6 text-base leading-[1.9] text-ink/85 md:text-lg">{paragraph}</p>
+                    <p key={paragraph} className="mt-6 text-base leading-[1.9] text-ink/85 md:text-lg"><Highlight text={paragraph} /></p>
                   ))}
                   {chapter.number === "02" && (
                     <figure className="relative mx-auto mt-10 max-w-md rounded-t-[7rem] rounded-b-3xl border-2 border-ink bg-cream p-3 shadow-[6px_6px_0_var(--coral)] md:-rotate-2 md:p-4">
@@ -138,6 +175,12 @@ function FounderStory() {
             <Link to="/" hash="menu" className="pill bg-coral text-white">Explore the menu <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link to="/" hash="next-stops" className="pill bg-cream-light text-ink">Find us next</Link>
           </div>
+          <p className="mx-auto mt-8 max-w-lg text-sm leading-relaxed text-ink/75">
+            Planning an event?{" "}
+            <Link to="/" hash="catering" className="font-semibold text-coral-dark underline underline-offset-4">See our catering</Link>
+            {" "}or read the{" "}
+            <Link to="/" hash="faq" className="font-semibold text-coral-dark underline underline-offset-4">gözleme FAQ</Link>.
+          </p>
         </section>
       </article>
     </main>
