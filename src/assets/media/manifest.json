@@ -238,5 +238,17 @@
     "srcSet": "/__l5e/assets-v1/906b3457-e20c-44a4-85db-0ff4485d17c5/enfes-stall-front-480.webp 480w, /__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp 960w",
     "width": 960,
     "height": 720
+  },
+  "card-hand-rolled.jpg": {
+    "src": "/__l5e/assets-v1/f76c3d48-41e6-4378-a3fa-7141f4521cd8/enfes-grill-960.webp",
+    "srcSet": "/__l5e/assets-v1/02f0b72e-f655-4d3e-99e2-8fdac525e885/enfes-grill-480.webp 480w, /__l5e/assets-v1/f76c3d48-41e6-4378-a3fa-7141f4521cd8/enfes-grill-960.webp 960w",
+    "width": 960,
+    "height": 1072
+  },
+  "card-ingredients.jpg": {
+    "src": "/__l5e/assets-v1/198fa0e8-6ad6-45ca-94bf-52f5c45bfaee/enfes-spinach-filling-960.webp",
+    "srcSet": "/__l5e/assets-v1/d684e191-149a-4b6a-a25e-46ef5abe5b93/enfes-spinach-filling-480.webp 480w, /__l5e/assets-v1/198fa0e8-6ad6-45ca-94bf-52f5c45bfaee/enfes-spinach-filling-960.webp 719w",
+    "width": 719,
+    "height": 1280
   }
 }
