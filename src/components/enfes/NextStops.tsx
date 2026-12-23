@@ -3,7 +3,7 @@ import { CalendarPlus, ChevronLeft, ChevronRight, Share2 } from "lucide-react";
 
 import { EVENT_PHOTOS, EVENTS_SECTION } from "@/config/content";
 import { EVENTS, type EventStop } from "@/config/events";
-import { PAST_EVENTS } from "@/config/pastEvents";
+import { PAST_EVENTS, PRESS, type PastEvent } from "@/config/pastEvents";
 import { EVENTS_FEED_URL, QUOTE_URL, SITE } from "@/config/site";
 
 import { BigWord } from "./BigWord";
@@ -257,20 +257,24 @@ export function NextStops() {
                 aria-hidden={i >= PAST_EVENTS.length}
                 className="flex-none"
               >
-                {ev.logo ? (
-                  <img src={ev.logo} alt={ev.name} className="h-14 w-auto" loading="lazy" />
-                ) : (
-                  <span className="pill whitespace-nowrap bg-white text-ink">
-                    {ev.name}
-                    {ev.years && (
-                      <span className="font-medium normal-case text-ink/60">{ev.years}</span>
-                    )}
-                  </span>
-                )}
+                <LogoCard item={ev} />
               </li>
             ))}
           </ul>
         </div>
+      </div>
+
+      <div className="mt-12 px-6" aria-labelledby="as-seen-on">
+        <p id="as-seen-on" className="font-display mb-5 text-center text-2xl text-ink">
+          As seen on
+        </p>
+        <ul className="flex flex-wrap justify-center gap-4">
+          {PRESS.map((p) => (
+            <li key={p.name}>
+              <LogoCard item={p} />
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="mt-14 flex flex-col gap-4">
@@ -285,5 +289,33 @@ export function NextStops() {
         </a>
       </div>
     </section>
+  );
+}
+
+function LogoCard({ item }: { item: PastEvent }) {
+  return (
+    <figure className="group flex h-32 w-48 flex-col items-center justify-center gap-2 hard-shadow rounded-2xl border-2 border-ink bg-white px-4">
+      <div className="flex h-14 w-full items-center justify-center">
+        {item.logo ? (
+          <img
+            src={item.logo}
+            alt={item.name}
+            loading="lazy"
+            className={
+              item.mono === false
+                ? "max-h-14 max-w-full object-contain"
+                : "max-h-14 max-w-full object-contain opacity-85 transition duration-300 [filter:brightness(0)] group-hover:opacity-100 group-hover:[filter:none]"
+            }
+          />
+        ) : (
+          <span className="font-display text-center text-xl leading-tight text-ink">
+            {item.name}
+          </span>
+        )}
+      </div>
+      <figcaption className="text-center text-xs font-semibold uppercase tracking-wider text-ink/60">
+        {item.years ?? "\u00a0"}
+      </figcaption>
+    </figure>
   );
 }
