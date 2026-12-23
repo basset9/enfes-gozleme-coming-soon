@@ -248,7 +248,7 @@ export function NextStops() {
         </p>
         <div className="marquee-wrap overflow-hidden">
           <ul
-            className="marquee pausable gap-4 py-2"
+            className="marquee pausable items-center gap-4 py-2"
             style={{ ["--marquee-duration" as string]: "38s" }}
           >
             {loop.map((ev, i) => (
@@ -258,7 +258,16 @@ export function NextStops() {
                 className="flex-none"
               >
                 {ev.logo ? (
-                  <img src={ev.logo} alt={ev.name} className="h-14 w-auto" loading="lazy" />
+                  <span className="flex h-20 items-center rounded-3xl border-2 border-ink bg-ink px-6">
+                    <img
+                      src={ev.logo.src}
+                      alt={ev.name}
+                      width={ev.logo.width}
+                      height={ev.logo.height}
+                      className="h-12 w-auto max-w-56 object-contain"
+                      loading="lazy"
+                    />
+                  </span>
                 ) : (
                   <span className="pill whitespace-nowrap bg-white text-ink">
                     {ev.name}
