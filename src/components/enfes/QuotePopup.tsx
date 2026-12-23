@@ -55,6 +55,31 @@ export function QuotePopup() {
     };
   }, [preload]);
 
+  // Load the form quietly once the page has finished loading and the browser is idle, so it is
+  // ready when someone presses Get a quote. Skipped when the visitor has asked to save data.
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    let idleId: number | undefined;
+    let timer: number | undefined;
+    const start = () => {
+      const w = window as Window & {
+        requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (w.requestIdleCallback) idleId = w.requestIdleCallback(preload, { timeout: 4000 });
+      else timer = window.setTimeout(preload, 2500);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      const w = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [preload]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
