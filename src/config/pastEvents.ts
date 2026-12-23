@@ -5,6 +5,7 @@ import sevenNews from "@/assets/logos/7news.svg.asset.json";
 import glam from "@/assets/logos/glam-adelaide.png.asset.json";
 import spinOff from "@/assets/logos/spin-off.png.asset.json";
 import onkaparinga from "@/assets/logos/city-of-onkaparinga.png.asset.json";
+import adelaide from "@/assets/logos/city-of-adelaide.png.asset.json";
 import hospital from "@/assets/logos/royal-adelaide-hospital.png.asset.json";
 import pathology from "@/assets/logos/sa-pathology.svg.asset.json";
 import strikers from "@/assets/logos/strikers-readable.svg.asset.json";
@@ -37,8 +38,7 @@ export const PAST_EVENTS: PastEvent[] = [
   { name: "Harvest Rock", logo: { src: harvestRock.url, width: 498, height: 52 } },
   { name: "Adelaide Strikers", logo: { src: strikers.url, width: 160, height: 80 } },
   { name: "SACA", logo: { src: saca.url, width: 59, height: 92 } },
-  { name: "Adelaide 500" },
-  { name: "City of Adelaide", catering: true },
+  { name: "City of Adelaide", catering: true, logo: { src: adelaide.url, width: 495, height: 159 } },
   { name: "City of Onkaparinga Council", catering: true, logo: { src: onkaparinga.url, width: 150, height: 40 } },
   { name: "Royal Adelaide Hospital", catering: true, logo: { src: hospital.url, width: 600, height: 423 } },
   { name: "SA Pathology", catering: true, logo: { src: pathology.url, width: 295, height: 90 } },
