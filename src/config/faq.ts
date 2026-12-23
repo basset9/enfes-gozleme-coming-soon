@@ -16,7 +16,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "How do you say gözleme?",
-    a: "GURZ-leh-meh. G as in game, Ö like the “ur” in turn, Z as in zed, LE as in leg, ME as in meh. Put the stress on “göz” and you’re good to go.",
+    a: "GURZ-leh-meh. G as in game, Ö like the “ur” in turn, Z as in zed, LE as in leg, ME as in meh. Put the stress on “göz” and you’re good to go. Got it right? You’ve earned honorary Turk status.",
   },
   {
     q: "Is there something for every diet?",
