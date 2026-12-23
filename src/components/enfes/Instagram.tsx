@@ -83,6 +83,12 @@ export function Instagram() {
             <InstagramIcon size={18} /> Follow us
           </a>
         </div>
+        <p
+          data-reveal
+          className="font-display mt-10 px-4 text-center text-[clamp(1.7rem,5vw,4rem)] leading-none text-cream-light drop-shadow-[3px_3px_0_var(--ink)]"
+        >
+          #enfesdelights
+        </p>
       </section>
       <Drip from="var(--coral)" to="var(--cream-light)" />
     </>
