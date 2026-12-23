@@ -56,6 +56,7 @@ export function GozlemeSplit() {
             scrub: 0.6,
             pin: true,
             pinReparent: true,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });

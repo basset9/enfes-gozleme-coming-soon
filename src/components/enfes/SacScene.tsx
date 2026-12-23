@@ -29,7 +29,7 @@ export function SacScene() {
       if (!entry?.isIntersecting) return;
       el.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
       preload.disconnect();
-    }, { rootMargin: "1000px" });
+    }, { rootMargin: "2000px" });
     preload.observe(el);
     const mm = gsap.matchMedia();
     mm.add(
@@ -46,6 +46,7 @@ export function SacScene() {
             scrub: desktop ? 0.6 : true,
             pin: true,
             pinReparent: true,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });

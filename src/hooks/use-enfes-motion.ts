@@ -9,8 +9,34 @@ let registered = false;
 export function registerGsap() {
   if (!registered && typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
+    // Phones show and hide the address bar while scrolling. Recalculating every pinned scene
+    // on each of those resizes made the scroll scenes jump or skip, so ignore them.
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    watchPageHeight();
     registered = true;
   }
+}
+
+/**
+ * Photos, videos and fonts that load after the page changes its height move every scene below
+ * them, so their start and end points go stale and a scene can play off screen or not at all.
+ * Recalculate whenever the page height really changes, a short moment after it settles.
+ */
+function watchPageHeight() {
+  if (typeof ResizeObserver === "undefined") return;
+  let timer = 0;
+  let settled = 0;
+  ScrollTrigger.addEventListener("refresh", () => {
+    settled = document.documentElement.scrollHeight;
+  });
+  new ResizeObserver(() => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const h = document.documentElement.scrollHeight;
+      if (Math.abs(h - settled) > 2) ScrollTrigger.refresh();
+    }, 250);
+  }).observe(document.body);
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
 
 /**
