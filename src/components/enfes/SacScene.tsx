@@ -30,7 +30,14 @@ export function SacScene() {
       () => {
         const photos = gsap.utils.toArray<HTMLElement>("[data-step]", el);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top top", end: "+=260%", scrub: 0.6, pin: true },
+          // Pinned in the middle of the screen: on phones the scene is only as tall as the pan.
+          scrollTrigger: {
+            trigger: el,
+            start: "center center",
+            end: "+=260%",
+            scrub: 0.6,
+            pin: true,
+          },
         });
         // The pan turns slowly the whole time, like it does over the fire.
         const panEnd = 0.3 + (photos.length - 1) * STEP + 0.4;
@@ -79,7 +86,10 @@ export function SacScene() {
   }, []);
 
   return (
-    <div ref={ref} className="relative flex h-[100svh] items-center justify-center overflow-hidden">
+    <div
+      ref={ref}
+      className="relative flex flex-col items-center justify-center overflow-hidden pb-14 pt-10 md:h-[100svh] md:py-0"
+    >
       <div className="relative aspect-square w-[min(84vw,72svh,620px)]">
         {/* Doodle pieces rotating around the pan */}
         <div className="spin-slower absolute inset-0 text-white" aria-hidden="true">
@@ -119,7 +129,7 @@ export function SacScene() {
       </div>
       <p
         data-sac-label
-        className="font-display absolute bottom-[8%] left-1/2 -translate-x-1/2 whitespace-nowrap text-4xl text-white opacity-0 drop-shadow-[4px_4px_0_var(--ink)] md:text-7xl"
+        className="font-display mt-4 whitespace-nowrap text-center text-4xl text-white opacity-0 drop-shadow-[4px_4px_0_var(--ink)] md:absolute md:bottom-[8%] md:left-1/2 md:mt-0 md:-translate-x-1/2 md:text-7xl"
       >
         {CATERING_SECTION.sacLabel}
       </p>

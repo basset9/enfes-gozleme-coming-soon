@@ -42,7 +42,9 @@ export function GozlemeSplit() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
-            start: "top top",
+            // On phones the scene is only as tall as the plate, so it pins in the middle of the
+            // screen with the page still showing above and below it, instead of empty space.
+            start: "center center",
             end: "+=320%",
             scrub: 0.6,
             pin: true,
@@ -108,7 +110,7 @@ export function GozlemeSplit() {
   return (
     <div
       ref={ref}
-      className="relative flex h-[100svh] items-center justify-center overflow-hidden px-6"
+      className="relative flex items-center justify-center overflow-hidden px-6 py-6 md:h-[100svh] md:py-0"
     >
       <div
         data-plate
