@@ -18,6 +18,7 @@ import { Quote } from "@/components/enfes/Quote";
 import { QuotePopup } from "@/components/enfes/QuotePopup";
 import { Reviews } from "@/components/enfes/Reviews";
 import { Story } from "@/components/enfes/Story";
+import { FAQS } from "@/config/faq";
 import { MENU } from "@/config/menu";
 import { SITE } from "@/config/site";
 import { useEnfesMotion } from "@/hooks/use-enfes-motion";
@@ -49,6 +50,16 @@ const schema = {
   },
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -63,7 +74,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: `${SITE.url}${SITE.ogImage}` },
     ],
     links: [{ rel: "canonical", href: SITE.url }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(schema) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(schema) },
+      { type: "application/ld+json", children: JSON.stringify(faqSchema) },
+    ],
   }),
   component: Index,
 });

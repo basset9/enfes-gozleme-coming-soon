@@ -48,7 +48,12 @@ export function Faq() {
                   hidden={!isOpen}
                   className="px-5 pb-5 text-base leading-relaxed text-ink/80"
                 >
-                  {f.a}
+                  <p>{f.a}</p>
+                  {f.link && (
+                    <a href={f.link.href} className="pill mt-4 bg-coral text-white">
+                      {f.link.label}
+                    </a>
+                  )}
                 </div>
               </li>
             );
