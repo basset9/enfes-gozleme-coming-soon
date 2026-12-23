@@ -30,7 +30,12 @@ const schema = {
   email: SITE.email,
   servesCuisine: "Turkish",
   areaServed: "Adelaide, South Australia",
-  address: { "@type": "PostalAddress", ...SITE.address },
+  // Only the parts of the address Mert has confirmed; placeholders like "[POSTCODE]" stay out.
+  address: {
+    "@type": "PostalAddress",
+    ...Object.fromEntries(Object.entries(SITE.address).filter(([, v]) => !v.startsWith("["))),
+  },
+  founder: { "@type": "Person", name: "Mert", url: `${SITE.url}/our-story` },
   sameAs: [SITE.instagram, SITE.facebook],
   hasMenu: {
     "@type": "Menu",
@@ -64,12 +69,17 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: SITE.title },
       { property: "og:description", content: SITE.description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE.url },
+      { property: "og:url", content: `${SITE.url}/` },
       { property: "og:image", content: `${SITE.url}${SITE.ogImage}` },
+      { property: "og:image:alt", content: "Gözleme being cooked on the sac at an Enfes festival stall" },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:locale", content: "en_AU" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE.title },
+      { name: "twitter:description", content: SITE.description },
       { name: "twitter:image", content: `${SITE.url}${SITE.ogImage}` },
     ],
-    links: [{ rel: "canonical", href: SITE.url }],
+    links: [{ rel: "canonical", href: `${SITE.url}/` }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(schema) },
       { type: "application/ld+json", children: JSON.stringify(faqSchema) },

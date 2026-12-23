@@ -1,9 +1,17 @@
+import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram } from "lucide-react";
 
 import { SITE } from "@/config/site";
 
 import { DoodleField } from "./Doodle";
 import { Logo } from "./Navbar";
+
+const FOOTER_LINKS = [
+  { label: "Menu", to: "/", hash: "menu" },
+  { label: "Catering", to: "/", hash: "catering" },
+  { label: "Find us next", to: "/", hash: "next-stops" },
+  { label: "FAQ", to: "/", hash: "faq" },
+] as const;
 
 export function Footer() {
   return (
@@ -30,9 +38,27 @@ export function Footer() {
             <Facebook size={20} />
           </a>
         </div>
-        <a href={SITE.privacyUrl} className="text-sm underline-offset-4 hover:underline">
-          Privacy
-        </a>
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold"
+        >
+          {FOOTER_LINKS.map((link) => (
+            <Link
+              key={link.label}
+              to={link.to}
+              hash={link.hash}
+              className="underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link to="/our-story" className="underline-offset-4 hover:underline">
+            Our story
+          </Link>
+          <Link to="/privacy" className="underline-offset-4 hover:underline">
+            Privacy
+          </Link>
+        </nav>
         <div className="flex w-full flex-col items-center justify-between gap-2 border-t border-cream/20 pt-6 text-sm text-cream/70 md:flex-row">
           <p>
             © 2026 {SITE.legalName}. All rights reserved. ABN {SITE.abn}
