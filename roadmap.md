@@ -1,8 +1,10 @@
 # Current tasks
+- [x] Replace the three intro cards with one framed video directly beneath the press logos; keep the founder story link.
+- [x] Confirm the owner’s chosen “Sevgiyle açılır, lezzetle paylaşılır / Rolled with love, shared with flavour” video-box wording.
 - [x] Create Mert’s founder story page, replace the home story placeholders and check phone and desktop navigation.
 - [x] Fill missing photo spaces from the owner's Google Drive folder and check phone, desktop and gallery pictures.
 - [x] Fill “Fresh ingredients” with a spinach-and-cheese close-up and “Rolled by hand” with a real Enfes grilling photo from Drive.
-- [ ] Supply a photo showing hands rolling dough and a suitable A.B. Kebab photo; neither was found in the inspected folder photos.
+- [ ] Supply a suitable A.B. Kebab photo; none was found in the inspected folder photos.
 - [x] Add the chosen “Gelenekten gelen lezzet / A taste of tradition” above the cooking picture and check both screen sizes.
 - [x] Remove the cooking label and four catering points; check phone and desktop.
 - [x] Hold the full-screen plate-eating animation through every step on phones, with a short final hold; check scrolling.

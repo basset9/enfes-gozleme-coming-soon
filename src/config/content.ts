@@ -9,13 +9,8 @@ export const HERO = {
 };
 
 export const INTRO = {
-  kicker: "food truck",
-  heading: "TURKISH STREET FOOD MADE BY HAND",
-  cards: [
-    { title: "Fresh ingredients", image: "card-ingredients.jpg" },
-    { title: "Rolled by hand", image: "card-hand-rolled.jpg" },
-    { title: "We come to you", image: "card-we-come-to-you.jpg" },
-  ],
+  turkish: "Sevgiyle açılır, lezzetle paylaşılır",
+  english: "Rolled with love, shared with flavour.",
 };
 
 export const STORY = {

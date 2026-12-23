@@ -4,14 +4,14 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { routeTree } from "@/routeTree.gen";
 
-import { Story } from "@/components/enfes/Story";
+import { Intro } from "@/components/enfes/Intro";
 
 let intersect: IntersectionObserverCallback;
 let paused = true;
 
 function renderStory() {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-  return render(<RouterContextProvider router={router}><Story /></RouterContextProvider>);
+  return render(<RouterContextProvider router={router}><Intro /></RouterContextProvider>);
 }
 
 beforeEach(() => {

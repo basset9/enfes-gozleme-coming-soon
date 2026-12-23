@@ -1,40 +1,19 @@
 import { INTRO } from "@/config/content";
-
-import { BigWord } from "./BigWord";
-import { Heading } from "./Heading";
-import { Photo } from "./Photo";
+import { Doodle } from "./Doodle";
+import { StoryVideo } from "./StoryVideo";
 
 export function Intro() {
   return (
-    <section
-      id="intro"
-      aria-labelledby="intro-heading"
-      className="relative overflow-hidden bg-cream-light py-20 md:py-28"
-    >
-      <BigWord
-        word="STORY"
-        className="top-6"
-        color="color-mix(in oklch, var(--cream) 70%, transparent)"
-      />
-      <div className="relative mx-auto max-w-6xl px-6">
-        <Heading id="intro-heading" kicker={INTRO.kicker} text={INTRO.heading} />
-        <ul data-stagger className="mt-14 grid gap-6 sm:grid-cols-3">
-          {INTRO.cards.map((card, i) => (
-            <li
-              key={card.title}
-              className={`card-24 bg-cream ${i === 1 ? "sm:translate-y-8" : ""}`}
-            >
-              <Photo
-                slot={card.image}
-                alt={card.title}
-                className="aspect-[4/5] w-full object-cover"
-              />
-              <p className="font-display border-t-2 border-ink bg-white px-5 py-4 text-xl text-ink">
-                {card.title}
-              </p>
-            </li>
-          ))}
-        </ul>
+    <section id="intro" aria-labelledby="intro-heading" className="relative overflow-hidden bg-cream-light px-6 pb-16 pt-8 md:pb-24 md:pt-12">
+      <div className="mx-auto max-w-4xl">
+        <div className="card-24 border-2 border-ink bg-cream p-2 shadow-[6px_6px_0_var(--ink)] md:p-3">
+          <div className="overflow-hidden rounded-[18px] border border-ink/20"><StoryVideo /></div>
+          <div className="px-4 py-6 text-center md:py-8">
+            <div aria-hidden="true" className="mb-3 flex items-center justify-center gap-4 text-coral-dark"><span className="h-px w-12 bg-coral-dark/40" /><Doodle name="rollingPin" className="h-8 w-8" /><span className="h-px w-12 bg-coral-dark/40" /></div>
+            <h2 id="intro-heading" lang="tr" className="font-script text-3xl leading-tight text-coral-dark md:text-5xl">{INTRO.turkish}</h2>
+            <p lang="en" className="mt-3 text-sm font-medium text-ink/80 md:text-base">{INTRO.english}</p>
+          </div>
+        </div>
       </div>
     </section>
   );
