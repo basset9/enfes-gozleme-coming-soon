@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Doodle } from "@/components/enfes/Doodle";
 import { Photo } from "@/components/enfes/Photo";
 import { StoryProgress } from "@/components/enfes/StoryProgress";
+import { StoryRegularLogos } from "@/components/enfes/StoryRegularLogos";
 import { FOUNDER_STORY } from "@/config/founder";
 import { SITE } from "@/config/site";
 import founderPortrait from "@/assets/media/enfes-founder-portrait.jpg.asset.json";
@@ -46,12 +47,15 @@ function FounderStory() {
                 <span>Family roots. Turkish tradition. An Adelaide story.</span>
               </div>
             </div>
+            <div className="min-w-0">
             <figure className="relative md:rotate-2">
               <div className="card-24 bg-cream p-2">
-                <Photo slot="events-1.jpg" alt="The Enfes Gözleme stall at an outdoor event" loading="eager" fetchPriority="high" sizes="(max-width: 767px) 100vw, 480px" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+                <Photo slot="events-3.jpg" alt="Visitors queueing at the Enfes Gözleme festival stall" loading="eager" fetchPriority="high" sizes="(max-width: 767px) 100vw, 480px" className="aspect-[3/4] w-full rounded-2xl object-cover" />
                 <figcaption className="font-script px-3 py-4 text-center text-2xl text-ink">From a family recipe to a festival favourite.</figcaption>
               </div>
             </figure>
+            <StoryRegularLogos />
+            </div>
           </div>
         </header>
 

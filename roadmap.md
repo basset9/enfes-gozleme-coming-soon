@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Change the founder story opening to the queued-stall photo and add smaller moving regular-event logos beneath it.
 - [x] Replace the three intro cards with one framed video directly beneath the press logos; keep the founder story link.
 - [x] Confirm the owner’s chosen “Sevgiyle açılır, lezzetle paylaşılır / Rolled with love, shared with flavour” video-box wording.
 - [x] Create Mert’s founder story page, replace the home story placeholders and check phone and desktop navigation.
