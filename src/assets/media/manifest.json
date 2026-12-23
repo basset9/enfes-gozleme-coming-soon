@@ -76,5 +76,167 @@
     "srcSet": "/__l5e/assets-v1/08021724-9edd-42ed-988c-966503757c87/hero-right-480.webp 480w, /__l5e/assets-v1/5d2e3b56-457a-48ee-8a79-25add7273cc8/hero-right-960.webp 800w",
     "width": 800,
     "height": 800
+  },
+  "card-we-come-to-you.jpg": {
+    "src": "/__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp",
+    "srcSet": "/__l5e/assets-v1/906b3457-e20c-44a4-85db-0ff4485d17c5/enfes-stall-front-480.webp 480w, /__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp 960w",
+    "width": 960,
+    "height": 720
+  },
+  "gozleme-cheese.jpg": {
+    "src": "/__l5e/assets-v1/cf9773b5-32e7-445a-b5f6-8e80d42ed326/gozleme-table-960.webp",
+    "srcSet": "/__l5e/assets-v1/a1a62260-b2fe-4b69-9826-af94de40a89c/gozleme-table-480.webp 480w, /__l5e/assets-v1/cf9773b5-32e7-445a-b5f6-8e80d42ed326/gozleme-table-960.webp 750w",
+    "width": 750,
+    "height": 930
+  },
+  "sac-final.png": {
+    "src": "/__l5e/assets-v1/b9c5f8c8-acea-4f37-b2aa-29e95fcf6495/gozleme-stack-960.webp",
+    "srcSet": "/__l5e/assets-v1/06349b77-cc4d-47a6-b381-bb5621d23999/gozleme-stack-480.webp 480w, /__l5e/assets-v1/b9c5f8c8-acea-4f37-b2aa-29e95fcf6495/gozleme-stack-960.webp 960w",
+    "width": 960,
+    "height": 952
+  },
+  "gallery-1.jpg": {
+    "src": "/__l5e/assets-v1/0d442e12-91fa-47db-bb51-81c6a5a62aad/gozleme-spinach-960.webp",
+    "srcSet": "/__l5e/assets-v1/1740e506-20cb-43d6-a162-546bd8e8248d/gozleme-spinach-480.webp 480w, /__l5e/assets-v1/0d442e12-91fa-47db-bb51-81c6a5a62aad/gozleme-spinach-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "gallery-2.jpg": {
+    "src": "/__l5e/assets-v1/ca3c9e65-a911-4e32-addc-4c65d830d9c5/gozleme-lemon-960.webp",
+    "srcSet": "/__l5e/assets-v1/08cb0e62-ef41-44f6-8850-19e0cf3a4d56/gozleme-lemon-480.webp 480w, /__l5e/assets-v1/ca3c9e65-a911-4e32-addc-4c65d830d9c5/gozleme-lemon-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "gallery-3.jpg": {
+    "src": "/__l5e/assets-v1/cf9773b5-32e7-445a-b5f6-8e80d42ed326/gozleme-table-960.webp",
+    "srcSet": "/__l5e/assets-v1/a1a62260-b2fe-4b69-9826-af94de40a89c/gozleme-table-480.webp 480w, /__l5e/assets-v1/cf9773b5-32e7-445a-b5f6-8e80d42ed326/gozleme-table-960.webp 750w",
+    "width": 750,
+    "height": 930
+  },
+  "gallery-4.jpg": {
+    "src": "/__l5e/assets-v1/14724cd6-52cb-4838-95a6-4e93bb2eecb7/gozleme-outdoors-960.webp",
+    "srcSet": "/__l5e/assets-v1/2f1f619b-10c8-4cd4-8578-73f0d215bbf6/gozleme-outdoors-480.webp 480w, /__l5e/assets-v1/14724cd6-52cb-4838-95a6-4e93bb2eecb7/gozleme-outdoors-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "gallery-5.jpg": {
+    "src": "/__l5e/assets-v1/c1b2da49-9d6d-43eb-9f27-bf8c6bd5e768/gozleme-showground-960.webp",
+    "srcSet": "/__l5e/assets-v1/6f4ba1fc-85a0-44d9-bbc2-2c74c643783e/gozleme-showground-480.webp 480w, /__l5e/assets-v1/c1b2da49-9d6d-43eb-9f27-bf8c6bd5e768/gozleme-showground-960.webp 960w",
+    "width": 960,
+    "height": 1199
+  },
+  "gallery-6.jpg": {
+    "src": "/__l5e/assets-v1/608bea23-bc7d-4bba-b6c4-561d80fc36a8/food-platters-960.webp",
+    "srcSet": "/__l5e/assets-v1/0c67aea1-e985-4d83-9423-890197588a9c/food-platters-480.webp 480w, /__l5e/assets-v1/608bea23-bc7d-4bba-b6c4-561d80fc36a8/food-platters-960.webp 960w",
+    "width": 960,
+    "height": 1200
+  },
+  "gallery-7.jpg": {
+    "src": "/__l5e/assets-v1/560de62d-83aa-4689-9b11-52bdabb0fb97/food-spread-960.webp",
+    "srcSet": "/__l5e/assets-v1/1ca562d2-1b63-4164-9ff5-3c6260018213/food-spread-480.webp 480w, /__l5e/assets-v1/560de62d-83aa-4689-9b11-52bdabb0fb97/food-spread-960.webp 960w",
+    "width": 960,
+    "height": 1279
+  },
+  "gallery-8.jpg": {
+    "src": "/__l5e/assets-v1/b9c5f8c8-acea-4f37-b2aa-29e95fcf6495/gozleme-stack-960.webp",
+    "srcSet": "/__l5e/assets-v1/06349b77-cc4d-47a6-b381-bb5621d23999/gozleme-stack-480.webp 480w, /__l5e/assets-v1/b9c5f8c8-acea-4f37-b2aa-29e95fcf6495/gozleme-stack-960.webp 960w",
+    "width": 960,
+    "height": 952
+  },
+  "events-1.jpg": {
+    "src": "/__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp",
+    "srcSet": "/__l5e/assets-v1/906b3457-e20c-44a4-85db-0ff4485d17c5/enfes-stall-front-480.webp 480w, /__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp 960w",
+    "width": 960,
+    "height": 720
+  },
+  "events-2.jpg": {
+    "src": "/__l5e/assets-v1/8fc10a16-72cd-4c10-bca7-5b98bf8c45f5/enfes-stall-side-960.webp",
+    "srcSet": "/__l5e/assets-v1/2331f15d-e438-4a9f-b503-c21a0038ea5c/enfes-stall-side-480.webp 480w, /__l5e/assets-v1/8fc10a16-72cd-4c10-bca7-5b98bf8c45f5/enfes-stall-side-960.webp 960w",
+    "width": 960,
+    "height": 720
+  },
+  "events-3.jpg": {
+    "src": "/__l5e/assets-v1/d8775371-9141-45b5-89aa-3fb9ce348c93/market-visitors-960.webp",
+    "srcSet": "/__l5e/assets-v1/44cc5a83-2cd9-445a-9d78-030d49aecaf6/market-visitors-480.webp 480w, /__l5e/assets-v1/d8775371-9141-45b5-89aa-3fb9ce348c93/market-visitors-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "events-4.jpg": {
+    "src": "/__l5e/assets-v1/eba7c8cd-7b36-44be-9170-65ea5578123f/gozleme-market-sign-960.webp",
+    "srcSet": "/__l5e/assets-v1/06968009-c926-4f37-8005-32a839a34a63/gozleme-market-sign-480.webp 480w, /__l5e/assets-v1/eba7c8cd-7b36-44be-9170-65ea5578123f/gozleme-market-sign-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "events-5.jpg": {
+    "src": "/__l5e/assets-v1/24056de9-a8bb-424b-8df5-4d62c7be1211/gozleme-red-stall-960.webp",
+    "srcSet": "/__l5e/assets-v1/3d76d44a-e5c2-46d0-90df-245a33dd4092/gozleme-red-stall-480.webp 480w, /__l5e/assets-v1/24056de9-a8bb-424b-8df5-4d62c7be1211/gozleme-red-stall-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "events-6.jpg": {
+    "src": "/__l5e/assets-v1/c4b38bd1-7262-4535-82f7-be96889c85a7/gozleme-market-plate-960.webp",
+    "srcSet": "/__l5e/assets-v1/81a8ccbd-b955-4437-b334-eab7d106aee2/gozleme-market-plate-480.webp 480w, /__l5e/assets-v1/c4b38bd1-7262-4535-82f7-be96889c85a7/gozleme-market-plate-960.webp 768w",
+    "width": 768,
+    "height": 1024
+  },
+  "events-7.jpg": {
+    "src": "/__l5e/assets-v1/8fc10a16-72cd-4c10-bca7-5b98bf8c45f5/enfes-stall-side-960.webp",
+    "srcSet": "/__l5e/assets-v1/2331f15d-e438-4a9f-b503-c21a0038ea5c/enfes-stall-side-480.webp 480w, /__l5e/assets-v1/8fc10a16-72cd-4c10-bca7-5b98bf8c45f5/enfes-stall-side-960.webp 960w",
+    "width": 960,
+    "height": 720
+  },
+  "events-8.jpg": {
+    "src": "/__l5e/assets-v1/d8775371-9141-45b5-89aa-3fb9ce348c93/market-visitors-960.webp",
+    "srcSet": "/__l5e/assets-v1/44cc5a83-2cd9-445a-9d78-030d49aecaf6/market-visitors-480.webp 480w, /__l5e/assets-v1/d8775371-9141-45b5-89aa-3fb9ce348c93/market-visitors-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "events-9.jpg": {
+    "src": "/__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp",
+    "srcSet": "/__l5e/assets-v1/906b3457-e20c-44a4-85db-0ff4485d17c5/enfes-stall-front-480.webp 480w, /__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp 960w",
+    "width": 960,
+    "height": 720
+  },
+  "events-10.jpg": {
+    "src": "/__l5e/assets-v1/eba7c8cd-7b36-44be-9170-65ea5578123f/gozleme-market-sign-960.webp",
+    "srcSet": "/__l5e/assets-v1/06968009-c926-4f37-8005-32a839a34a63/gozleme-market-sign-480.webp 480w, /__l5e/assets-v1/eba7c8cd-7b36-44be-9170-65ea5578123f/gozleme-market-sign-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "insta-1.jpg": {
+    "src": "/__l5e/assets-v1/c4b38bd1-7262-4535-82f7-be96889c85a7/gozleme-market-plate-960.webp",
+    "srcSet": "/__l5e/assets-v1/81a8ccbd-b955-4437-b334-eab7d106aee2/gozleme-market-plate-480.webp 480w, /__l5e/assets-v1/c4b38bd1-7262-4535-82f7-be96889c85a7/gozleme-market-plate-960.webp 768w",
+    "width": 768,
+    "height": 1024
+  },
+  "insta-2.jpg": {
+    "src": "/__l5e/assets-v1/cf9773b5-32e7-445a-b5f6-8e80d42ed326/gozleme-table-960.webp",
+    "srcSet": "/__l5e/assets-v1/a1a62260-b2fe-4b69-9826-af94de40a89c/gozleme-table-480.webp 480w, /__l5e/assets-v1/cf9773b5-32e7-445a-b5f6-8e80d42ed326/gozleme-table-960.webp 750w",
+    "width": 750,
+    "height": 930
+  },
+  "insta-3.jpg": {
+    "src": "/__l5e/assets-v1/608bea23-bc7d-4bba-b6c4-561d80fc36a8/food-platters-960.webp",
+    "srcSet": "/__l5e/assets-v1/0c67aea1-e985-4d83-9423-890197588a9c/food-platters-480.webp 480w, /__l5e/assets-v1/608bea23-bc7d-4bba-b6c4-561d80fc36a8/food-platters-960.webp 960w",
+    "width": 960,
+    "height": 1200
+  },
+  "insta-4.jpg": {
+    "src": "/__l5e/assets-v1/24056de9-a8bb-424b-8df5-4d62c7be1211/gozleme-red-stall-960.webp",
+    "srcSet": "/__l5e/assets-v1/3d76d44a-e5c2-46d0-90df-245a33dd4092/gozleme-red-stall-480.webp 480w, /__l5e/assets-v1/24056de9-a8bb-424b-8df5-4d62c7be1211/gozleme-red-stall-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "insta-5.jpg": {
+    "src": "/__l5e/assets-v1/eba7c8cd-7b36-44be-9170-65ea5578123f/gozleme-market-sign-960.webp",
+    "srcSet": "/__l5e/assets-v1/06968009-c926-4f37-8005-32a839a34a63/gozleme-market-sign-480.webp 480w, /__l5e/assets-v1/eba7c8cd-7b36-44be-9170-65ea5578123f/gozleme-market-sign-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "insta-6.jpg": {
+    "src": "/__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp",
+    "srcSet": "/__l5e/assets-v1/906b3457-e20c-44a4-85db-0ff4485d17c5/enfes-stall-front-480.webp 480w, /__l5e/assets-v1/06a4b000-6c9a-48b9-b2bf-8f9d7270d94e/enfes-stall-front-960.webp 960w",
+    "width": 960,
+    "height": 720
   }
 }

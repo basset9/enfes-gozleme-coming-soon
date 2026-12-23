@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Fill missing photo spaces from the owner's Google Drive folder and check phone, desktop and gallery pictures.
+- [ ] Supply suitable ingredient, hand-rolling and A.B. Kebab photos; no matching pictures selected from the inspected folder photos.
 - [x] Add the chosen “Gelenekten gelen lezzet / A taste of tradition” above the cooking picture and check both screen sizes.
 - [x] Remove the cooking label and four catering points; check phone and desktop.
 - [x] Hold the full-screen plate-eating animation through every step on phones, with a short final hold; check scrolling.
