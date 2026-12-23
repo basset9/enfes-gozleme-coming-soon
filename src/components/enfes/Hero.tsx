@@ -84,8 +84,10 @@ export function Hero() {
       FULL_MOTION,
       () => {
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.from("[data-hero-left]", { xPercent: -120, rotate: -12, duration: 1.3 }, 0.1)
-          .from("[data-hero-right]", { xPercent: 120, rotate: 12, duration: 1.3 }, 0.1)
+        // The plates roll in from the sides, then turn as you scroll, like the pizzas in the
+        // reference. The roll-in turns the outer box and the scroll turns the plate inside it.
+        tl.from("[data-hero-left]", { xPercent: -120, rotate: -140, duration: 1.4 }, 0.1)
+          .from("[data-hero-right]", { xPercent: 120, rotate: 140, duration: 1.4 }, 0.1)
           .from("[data-hero-copy] > *", { y: 40, opacity: 0, stagger: 0.12, duration: 0.8 }, 0.4);
         gsap.to("[data-hero-left]", {
           yPercent: 18,
@@ -96,6 +98,16 @@ export function Hero() {
           yPercent: -14,
           ease: "none",
           scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
+        });
+        gsap.to("[data-hero-left] [data-plate-spin]", {
+          rotate: 120,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
+        });
+        gsap.to("[data-hero-right] [data-plate-spin]", {
+          rotate: -120,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
         });
       },
       el,
@@ -117,21 +129,25 @@ export function Hero() {
           data-hero-left
           className="absolute -left-[18%] top-1/2 w-[46%] max-w-[560px] -translate-y-1/2 md:-left-[8%] md:w-[34%]"
         >
-          <Photo
-            slot={HERO.leftPhoto}
-            alt="Spiced lamb gözleme on a plate"
-            className="aspect-square w-full object-contain drop-shadow-2xl"
-          />
+          <div data-plate-spin>
+            <Photo
+              slot={HERO.leftPhoto}
+              alt="Gözleme on a plate with olives and tomato"
+              className="aspect-square w-full object-contain drop-shadow-2xl"
+            />
+          </div>
         </div>
         <div
           data-hero-right
           className="absolute -right-[18%] top-[58%] w-[46%] max-w-[560px] -translate-y-1/2 md:-right-[8%] md:w-[34%]"
         >
-          <Photo
-            slot={HERO.rightPhoto}
-            alt="Lamb and spinach gözleme with lemon and yoghurt"
-            className="aspect-square w-full object-contain drop-shadow-2xl"
-          />
+          <div data-plate-spin>
+            <Photo
+              slot={HERO.rightPhoto}
+              alt="Gözleme on a plate with tomato and cucumber"
+              className="aspect-square w-full object-contain drop-shadow-2xl"
+            />
+          </div>
         </div>
 
         <div

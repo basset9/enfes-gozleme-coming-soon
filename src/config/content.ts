@@ -3,8 +3,10 @@
 export const HERO = {
   headline: "HAND-ROLLED GÖZLEME",
   line: "Family recipe, dough rolled by hand, cooked fresh on the sac at Adelaide's festivals, markets and your events.",
-  leftPhoto: "hero-left.png",
-  rightPhoto: "hero-right.png",
+  // Test photos from Pexels (free to use): 39129967 (left) and 37206718 (right),
+  // cut round onto a plate so they can turn as you scroll.
+  leftPhoto: "hero-left.webp",
+  rightPhoto: "hero-right.webp",
 };
 
 export const INTRO = {
