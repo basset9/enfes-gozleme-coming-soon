@@ -53,9 +53,9 @@ export function Reviews() {
       </div>
       <div className="relative mx-auto max-w-6xl px-6">
         <div data-reveal className="mt-10 flex flex-col items-center gap-5 text-center">
-          <p className="font-display text-2xl text-ink md:text-3xl">
+          <a href={SITE.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="font-display text-2xl text-ink underline-offset-4 hover:underline md:text-3xl">
             Ate with us? Leave us a review
-          </p>
+          </a>
           {SITE.googleReviewUrl.startsWith("https://") && <a
             href={SITE.googleReviewUrl}
             target="_blank"

@@ -35,8 +35,8 @@ export const SITE = {
   instagram: "https://www.instagram.com/enfesdelights/",
   instagramHandle: "@enfesdelights",
   facebook: "https://www.facebook.com/enfesdelights",
-  /** Replace with the Google "write a review" link. */
-  googleReviewUrl: "[GOOGLE REVIEW LINK]",
+  /** Owner-supplied Google "write a review" link. */
+  googleReviewUrl: "https://g.page/r/CYkUv5w0OsbFEAE/review",
   privacyUrl: "/privacy",
   /** Placeholder until Mert confirms what address can go on the site. */
   address: {
