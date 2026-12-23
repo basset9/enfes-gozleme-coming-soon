@@ -1,26 +1,22 @@
-import { Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Pause, Play, Quote } from "lucide-react";
 
-import { REVIEW_PHOTOS, REVIEWS, type Review } from "@/config/reviews";
+import { REVIEWS } from "@/config/reviews";
 import { SITE } from "@/config/site";
 
 import { BigWord } from "./BigWord";
 import { Heading } from "./Heading";
-import { Photo } from "./Photo";
-
-type Tile = { kind: "review"; review: Review } | { kind: "photo"; slot: string };
 
 export function Reviews() {
-  // Mix a photo in after every second review.
-  const tiles: Tile[] = [];
-  let photo = 0;
-  REVIEWS.forEach((review, i) => {
-    tiles.push({ kind: "review", review });
-    const slot = REVIEW_PHOTOS[photo];
-    if (i % 2 === 1 && slot) {
-      tiles.push({ kind: "photo", slot });
-      photo++;
-    }
-  });
+  const [paused, setPaused] = useState(true);
+  const [reduced, setReduced] = useState(true);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => { setReduced(preference.matches); setPaused(preference.matches); };
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
 
   return (
     <section
@@ -35,52 +31,39 @@ export function Reviews() {
       />
       <div className="relative mx-auto max-w-6xl px-6">
         <Heading id="reviews-heading" kicker="reviews" text="HAPPY CUSTOMERS" />
-        <div className="mt-14 columns-1 gap-6 sm:columns-2 lg:columns-3">
-          {tiles.map((t, idx) =>
-            t.kind === "review" ? (
-              <figure
-                key={idx}
-                data-reveal
-                className="card-24 mb-6 break-inside-avoid bg-coral p-6 text-white"
-              >
-                <div
-                  className="flex gap-1 text-cream"
-                  aria-label={`${t.review.stars} out of 5 stars`}
-                >
-                  {Array.from({ length: t.review.stars }, (_, s) => (
-                    <Star key={s} size={18} fill="currentColor" aria-hidden="true" />
-                  ))}
-                </div>
-                <blockquote className="mt-4 text-lg font-medium leading-relaxed">
-                  “{t.review.quote}”
-                </blockquote>
-                <figcaption className="font-script mt-4 text-2xl text-cream">
-                  {t.review.name}
-                </figcaption>
-              </figure>
-            ) : (
-              <div key={idx} data-reveal className="card-24 mb-6 break-inside-avoid bg-cream">
-                <Photo
-                  slot={t.slot}
-                  alt="Enfes gözleme"
-                  className="aspect-[4/5] w-full object-cover"
-                />
-              </div>
-            ),
-          )}
+        <div className="mt-7 flex items-center justify-center gap-4">
+          <p className="text-sm font-medium text-ink/70">Kind words from Google reviews</p>
+          {!reduced && <button type="button" onClick={() => setPaused((value) => !value)} className="flex items-center gap-2 rounded-full border-2 border-ink bg-cream px-4 py-2 text-sm font-semibold text-ink" aria-label={paused ? "Play reviews" : "Pause reviews"}>{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? "Play" : "Pause"}</button>}
         </div>
+      </div>
+      <div className={`mt-10 px-6 py-2 ${reduced ? "overflow-x-auto" : "overflow-hidden"}`}>
+        <div className="marquee" style={{ animationDuration: "65s", animationPlayState: paused ? "paused" : "running" }}>
+          {[0, 1].map((copy) => (
+            <div key={copy} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 items-stretch">
+              {REVIEWS.map((review) => (
+                <figure key={review.name} className="card-24 mr-6 flex w-[min(82vw,380px)] shrink-0 flex-col bg-coral p-6 text-cream-light">
+                  <div className="flex items-center justify-between"><Quote size={28} className="text-cream" aria-hidden="true" /><span className="text-xs font-semibold uppercase tracking-widest">Google review</span></div>
+                  <blockquote className="mt-5 grow whitespace-pre-line text-base leading-relaxed">“{review.quote}”</blockquote>
+                  <figcaption className="font-script mt-6 border-t border-cream/40 pt-4 text-3xl text-cream">{review.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="relative mx-auto max-w-6xl px-6">
         <div data-reveal className="mt-10 flex flex-col items-center gap-5 text-center">
           <p className="font-display text-2xl text-ink md:text-3xl">
             Ate with us? Leave us a review
           </p>
-          <a
+          {SITE.googleReviewUrl.startsWith("https://") && <a
             href={SITE.googleReviewUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="pill bg-coral text-white"
           >
             Review us on Google
-          </a>
+          </a>}
         </div>
       </div>
     </section>
