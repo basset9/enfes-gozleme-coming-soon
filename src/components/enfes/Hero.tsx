@@ -160,7 +160,6 @@ export function Hero() {
             <br />
             gözleme
           </h1>
-          <p className="mt-6 max-w-xl text-base font-medium md:text-lg">{HERO.line}</p>
           <ScrollBadge />
         </div>
       </section>
