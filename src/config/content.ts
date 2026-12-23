@@ -55,7 +55,23 @@ export const CATERING_SECTION = {
   kicker: "for groups",
   heading: "CATERING FOR EVERY CROWD",
   sacLabel: "GÖZLEME OF THE DAY",
-  sacPhoto: "sac-final.png",
+  /**
+   * The pan scene's steps, played in order as you scroll, each shown round like the sac.
+   * Free stock photos from Pexels (free for commercial use, no credit needed), as stand-ins
+   * until Mert's own photos of the stall replace them:
+   * 1 https://www.pexels.com/photo/dough-on-marble-surface-7235851/
+   * 2 https://www.pexels.com/photo/traditional-turkish-bread-making-at-home-36113833/
+   * 3 https://www.pexels.com/photo/stuffing-on-rolled-dough-16790629/
+   * 4 https://www.pexels.com/photo/traditional-turkish-flatbread-baking-on-saj-36100511/
+   */
+  sacSteps: [
+    { src: "sac-step-1.webp", alt: "A ball of dough on a floured surface" },
+    { src: "sac-step-2.webp", alt: "Dough rolled out thin with a long rolling pin" },
+    { src: "sac-step-3.webp", alt: "Cheese and spinach filling on the rolled dough" },
+    { src: "sac-step-4.webp", alt: "Gözleme cooking on a sac over the fire" },
+  ],
+  /** Shown at the end of the pan scene, under the label: Zine's photo of a full plate. */
+  sacPhoto: "plate-eat-1.webp",
 };
 
 export const EVENTS_SECTION = {

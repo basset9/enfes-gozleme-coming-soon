@@ -5,21 +5,30 @@ import { CATERING_SECTION } from "@/config/content";
 import { FULL_MOTION, REDUCED_MOTION, registerGsap } from "@/hooks/use-enfes-motion";
 
 import { Doodle } from "./Doodle";
-import { Photo } from "./Photo";
 
-const FILLING = Array.from({ length: 22 }, (_, i) => {
-  const a = (i * 137.5 * Math.PI) / 180;
-  const r = 20 + ((i * 37) % 95);
-  return { cx: 200 + r * Math.cos(a), cy: 200 + r * Math.sin(a), green: i % 3 === 0 };
-});
+// The plate photo stops in straight lines at the sides and bottom; fade those edges.
+const EDGE_MASK =
+  "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, #000 88%, transparent)";
+const SOFT_EDGES = {
+  maskImage: EDGE_MASK,
+  WebkitMaskImage: EDGE_MASK,
+  maskComposite: "intersect",
+  WebkitMaskComposite: "source-in",
+} as const;
+
+/** Time between one step and the next, in timeline seconds; most of it is a hold. */
+const STEP = 0.8;
+/** How long a step's photo takes to come in over the one before. */
+const FADE = 0.35;
 
 /**
- * Pinned scroll moment, the "sac" story: a rolling pin rolls a ball of dough into a thin
- * round sheet on the sac, the filling goes on, the sheet folds over, and the drawing
- * cross-fades into the real photo with the label "GÖZLEME OF THE DAY".
+ * Pinned scroll moment, the "sac" story told with photos: dough ball, rolled thin, filling on,
+ * cooking on the sac. Each photo sits round inside the dark rim of the pan and fades into the
+ * next as you scroll, then the pan gives way to a plate of gözleme and "GÖZLEME OF THE DAY".
  */
 export function SacScene() {
   const ref = useRef<HTMLDivElement>(null);
+  const steps = CATERING_SECTION.sacSteps;
 
   useEffect(() => {
     registerGsap();
@@ -29,23 +38,31 @@ export function SacScene() {
     mm.add(
       FULL_MOTION,
       () => {
+        const photos = gsap.utils.toArray<HTMLElement>("[data-step]", el);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top top", end: "+=220%", scrub: 0.6, pin: true },
+          scrollTrigger: { trigger: el, start: "top top", end: "+=240%", scrub: 0.6, pin: true },
         });
-        tl.set("[data-dough]", { scale: 0.18, transformOrigin: "200px 200px" })
-          .set("[data-filling] circle", { opacity: 0, scale: 0, transformOrigin: "center" })
-          .fromTo(
-            "[data-pin]",
-            { x: -260, rotate: -8 },
-            { x: 260, rotate: 8, duration: 1, ease: "none" },
-          )
-          .to("[data-dough]", { scale: 1, duration: 1, ease: "power1.out" }, "<")
-          .to("[data-pin]", { x: 420, opacity: 0, duration: 0.4 })
-          .to("[data-filling] circle", { opacity: 1, scale: 1, stagger: 0.03, duration: 0.3 }, "<")
-          .to("[data-dough-top]", { scaleY: 0, duration: 0.35, ease: "power2.in" })
-          .to("[data-fold]", { scaleY: 1, duration: 0.35, ease: "power2.out" })
-          .to("[data-filling]", { opacity: 0, duration: 0.3 }, "<0.3")
-          .to("[data-drawing]", { opacity: 0, scale: 0.9, duration: 0.5 })
+        // The pan turns slowly the whole time, like it does over the fire.
+        const panEnd = 0.3 + (photos.length - 1) * STEP + 0.4;
+        tl.fromTo(
+          "[data-pan-photos]",
+          { rotate: -6 },
+          { rotate: 6, duration: panEnd, ease: "none" },
+          0,
+        );
+        photos.forEach((photo, i) => {
+          if (i === 0) return;
+          const at = 0.3 + (i - 1) * STEP;
+          tl.fromTo(
+            photo,
+            { opacity: 0, scale: 1.08 },
+            { opacity: 1, scale: 1, duration: FADE },
+            at,
+          );
+          const prev = photos[i - 1];
+          if (prev) tl.set(prev, { opacity: 0 }, at + FADE);
+        });
+        tl.to("[data-pan]", { opacity: 0, scale: 0.9, duration: 0.5 }, panEnd)
           .fromTo(
             "[data-sac-photo]",
             { opacity: 0, scale: 0.85 },
@@ -57,14 +74,15 @@ export function SacScene() {
             { opacity: 0, y: 40 },
             { opacity: 1, y: 0, duration: 0.4 },
             "-=0.2",
-          );
+          )
+          .to({}, { duration: 0.3 });
       },
       el,
     );
     mm.add(
       REDUCED_MOTION,
       () => {
-        gsap.set("[data-drawing]", { opacity: 0 });
+        gsap.set("[data-pan]", { opacity: 0 });
         gsap.set("[data-sac-photo], [data-sac-label]", { opacity: 1 });
       },
       el,
@@ -75,9 +93,7 @@ export function SacScene() {
   return (
     <div ref={ref} className="relative flex h-[100svh] items-center justify-center overflow-hidden">
       <div className="relative aspect-square w-[min(84vw,72svh,620px)]">
-        {/* The sac seen from above */}
-        <div className="absolute inset-[6%] rounded-full border-4 border-ink bg-ink shadow-[inset_0_0_60px_rgba(0,0,0,0.6)]" />
-        {/* Doodle pieces rotating around it */}
+        {/* Doodle pieces rotating around the pan */}
         <div className="spin-slower absolute inset-0 text-white" aria-hidden="true">
           {[0, 60, 120, 180, 240, 300].map((deg, i) => (
             <div
@@ -92,61 +108,34 @@ export function SacScene() {
           ))}
         </div>
 
-        <svg
-          data-drawing
-          viewBox="0 0 400 400"
-          className="absolute inset-[10%] h-[80%] w-[80%] overflow-visible"
-          aria-hidden="true"
+        {/* The sac seen from above: a dark rim, with each step's photo round inside it */}
+        <div
+          data-pan
+          className="absolute inset-[6%] rounded-full border-[6px] border-ink bg-ink p-[3%] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]"
         >
-          <g data-dough>
-            <path
-              data-dough-top
-              d="M50 200 A150 150 0 0 1 350 200 Z"
-              fill="var(--cream)"
-              stroke="var(--cream-light)"
-              strokeWidth="4"
-              style={{ transformOrigin: "200px 200px" }}
-            />
-            <path
-              d="M50 200 A150 150 0 0 0 350 200 Z"
-              fill="var(--cream)"
-              stroke="var(--cream-light)"
-              strokeWidth="4"
-            />
-          </g>
-          <g data-filling>
-            {FILLING.map((f, i) => (
-              <circle
-                key={i}
-                cx={f.cx}
-                cy={f.cy}
-                r={f.green ? 9 : 6}
-                fill={f.green ? "oklch(0.55 0.14 145)" : "var(--sun)"}
+          <div data-pan-photos className="relative h-full w-full overflow-hidden rounded-full">
+            {steps.map((s, i) => (
+              <img
+                key={s.src}
+                data-step
+                src={`/images/${s.src}`}
+                alt={s.alt}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{ opacity: i === 0 ? 1 : 0 }}
               />
             ))}
-          </g>
-          {/* The fold: the top half flips down over the filling, leaving a half-moon */}
-          <path
-            data-fold
-            d="M50 200 A150 150 0 0 0 350 200 Z"
-            fill="var(--sun)"
-            fillOpacity="0.9"
-            stroke="var(--cream-light)"
-            strokeWidth="4"
-            style={{ transform: "scaleY(0)", transformOrigin: "200px 200px" }}
-          />
-          <g data-pin className="text-cream" style={{ transformOrigin: "200px 200px" }}>
-            <g transform="translate(110 120) scale(1.8)">
-              <Doodle name="rollingPin" width={100} height={100} />
-            </g>
-          </g>
-        </svg>
+          </div>
+        </div>
 
-        <div data-sac-photo className="absolute inset-[8%] opacity-0">
-          <Photo
-            slot={CATERING_SECTION.sacPhoto}
-            alt="A stack of gözleme in front of the hot plate"
-            className="h-full w-full rounded-full object-contain"
+        <div data-sac-photo className="absolute inset-[4%] opacity-0" style={SOFT_EDGES}>
+          <img
+            src={`/images/${CATERING_SECTION.sacPhoto}`}
+            alt="A plate of cheese and spinach gözleme with a lemon wedge"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain"
           />
         </div>
       </div>
