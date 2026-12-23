@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { ChevronRight, Minus, Plus } from "lucide-react";
 
 import { MENU_SECTION } from "@/config/content";
 import { MENU, MENU_KEY, type MenuTab } from "@/config/menu";
@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { BigWord } from "./BigWord";
 import { GozlemeSplit } from "./GozlemeSplit";
 import { Heading } from "./Heading";
-import { Lightbox } from "./Lightbox";
+import { Lightbox, OPEN_GALLERY } from "./Lightbox";
 
 const THEME: Record<MenuTab["theme"], { panel: string; text: string; sub: string; badge: string }> =
   {
@@ -186,6 +186,24 @@ export function Menu() {
       <GozlemeSplit />
 
       <div className="relative mx-auto max-w-6xl px-6 pb-20 md:pb-28">
+        <div
+          data-reveal
+          className="mb-8 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-6"
+        >
+          <p className="font-display text-5xl text-coral md:text-6xl">Menu</p>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_GALLERY))}
+            className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-ink hover:text-coral"
+          >
+            <span className="nudge-arrows flex text-coral" aria-hidden="true">
+              <ChevronRight size={20} strokeWidth={3} />
+              <ChevronRight size={20} strokeWidth={3} className="-ml-3" />
+              <ChevronRight size={20} strokeWidth={3} className="-ml-3" />
+            </span>
+            See it in pictures
+          </button>
+        </div>
         <div data-reveal>
           <MenuTabs />
         </div>

@@ -370,3 +370,32 @@ body {
     var(--cream) 14px 28px
   );
 }
+
+/* Three chevrons that light up one after another, nudging toward "See it in pictures". */
+.nudge-arrows > * {
+  animation: nudge-arrow 1.2s ease-in-out infinite;
+  opacity: 0.25;
+}
+.nudge-arrows > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.nudge-arrows > *:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes nudge-arrow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudge-arrows > * {
+    animation: none;
+    opacity: 1;
+  }
+}
