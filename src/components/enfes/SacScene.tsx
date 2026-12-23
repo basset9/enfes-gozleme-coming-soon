@@ -41,11 +41,11 @@ export function SacScene() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
-            start: desktop ? "top top" : "top 85%",
-            end: desktop ? "+=200%" : "bottom 35%",
+            start: "top top",
+            end: () => `+=${el.offsetHeight * (desktop ? 2 : 2.4)}`,
             scrub: desktop ? 0.6 : true,
-            pin: desktop,
-            pinReparent: desktop,
+            pin: true,
+            pinReparent: true,
             invalidateOnRefresh: true,
           },
         });
@@ -96,8 +96,8 @@ export function SacScene() {
   }, []);
 
   return (
-    <div ref={ref} aria-label="Gözleme cooking sequence" className="relative flex h-[min(60svh,520px)] items-center justify-center overflow-hidden bg-coral md:h-[100svh]">
-      <div className="relative aspect-square w-[min(84vw,72svh,620px)]">
+    <div ref={ref} aria-label="Gözleme cooking sequence" className="relative flex h-[100svh] items-center justify-center overflow-hidden bg-coral">
+      <div className="relative aspect-square w-[min(100vw,74svh,760px)]">
         {/* Doodle pieces rotating around the pan */}
         <div className="spin-slower absolute inset-0 text-white" aria-hidden="true">
           {[0, 60, 120, 180, 240, 300].map((deg, i) => (
@@ -124,7 +124,7 @@ export function SacScene() {
                 key={s.src}
                 data-step
                 {...photoMedia(s.src)}
-                sizes="(max-width: 767px) 74vw, 620px"
+                sizes="(max-width: 767px) 88vw, 760px"
                 alt={s.alt}
                 loading="lazy"
                 decoding="async"
