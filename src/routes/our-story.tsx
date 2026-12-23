@@ -6,6 +6,8 @@ import { Photo } from "@/components/enfes/Photo";
 import { StoryProgress } from "@/components/enfes/StoryProgress";
 import { FOUNDER_STORY } from "@/config/founder";
 import { SITE } from "@/config/site";
+import founderPortrait from "@/assets/media/enfes-founder-portrait.jpg.asset.json";
+import festivalInterview from "@/assets/media/enfes-festival-interview.jpg.asset.json";
 
 export const Route = createFileRoute("/our-story")({
   head: () => ({
@@ -81,6 +83,18 @@ function FounderStory() {
                     <p key={paragraph} className="mt-6 text-base leading-[1.9] text-ink/85 md:text-lg">{paragraph}</p>
                   ))}
                   {chapter.number === "02" && (
+                    <figure className="relative mx-auto mt-10 max-w-md rounded-t-[7rem] rounded-b-3xl border-2 border-ink bg-cream p-3 shadow-[6px_6px_0_var(--coral)] md:-rotate-2 md:p-4">
+                      <div className="overflow-hidden rounded-t-[6rem] rounded-b-xl border border-ink/30 p-2">
+                        <img src={founderPortrait.url} alt="Mert smiling and holding a plate of gözleme" width={400} height={400} loading="lazy" decoding="async" className="aspect-square w-full rounded-t-[5.5rem] rounded-b-lg object-cover" />
+                      </div>
+                      <figcaption className="px-3 pb-3 pt-5 text-center">
+                        <span className="text-xs font-bold uppercase tracking-[0.18em] text-coral-dark">The heart behind Enfes</span>
+                        <p className="font-script mt-2 text-3xl">An engineer’s mind. A cook’s heart.</p>
+                        <div aria-hidden="true" className="mx-auto mt-4 flex items-center justify-center gap-3 text-coral-dark"><span className="h-px w-12 bg-coral-dark/40" /><Doodle name="rollingPin" className="h-7 w-7" /><span className="h-px w-12 bg-coral-dark/40" /></div>
+                      </figcaption>
+                    </figure>
+                  )}
+                  {chapter.number === "02" && (
                     <div className="my-10 border-y border-coral/30 py-8">
                       <Doodle name="gozleme" className="mb-3 h-14 w-14 text-coral" />
                       <p className="font-script text-4xl leading-tight text-coral-dark md:text-5xl">The setting changed. The family thread stayed.</p>
@@ -90,6 +104,19 @@ function FounderStory() {
                     <figure className="mt-9">
                       <Photo slot="gallery-2.jpg" alt="Enfes gözleme served with a lemon wedge" className="aspect-[4/3] w-full rounded-3xl object-cover" sizes="(max-width: 767px) 100vw, 672px" />
                       <figcaption className="mt-3 text-sm text-ink/70">Turkish gözleme, made by hand and shared in Adelaide.</figcaption>
+                    </figure>
+                  )}
+                  {chapter.number === "04" && (
+                    <figure className="relative mt-10 rounded-3xl border-2 border-ink bg-cream p-4 shadow-[6px_6px_0_var(--ink)] md:rotate-1 md:p-6">
+                      <div aria-hidden="true" className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-3 border border-ink/15 bg-sun/90" />
+                      <div className="rounded-xl border border-dashed border-coral-dark/60 p-2">
+                        <img src={festivalInterview.url} alt="Mert at an Adelaide outdoor festival beside a reporter and filming equipment" width={768} height={768} loading="lazy" decoding="async" className="aspect-square w-full rounded-lg object-cover" />
+                      </div>
+                      <figcaption className="mt-5 border-t border-ink/20 pt-4">
+                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-coral-dark">Beyond the family kitchen</p>
+                        <p className="font-script mt-2 text-3xl">An Adelaide story, shared.</p>
+                        <p className="mt-2 text-sm leading-relaxed text-ink/75">Mert at the festival, with Enfes Gözleme in the background.</p>
+                      </figcaption>
                     </figure>
                   )}
                 </section>
