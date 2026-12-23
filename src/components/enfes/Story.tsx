@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 import { STORY } from "@/config/content";
 import { photoMedia, storyVideo } from "@/config/media";
@@ -115,9 +116,9 @@ export function Story() {
               {p}
             </p>
           ))}
-          <a data-reveal href="#menu" className="pill mt-8 bg-cream text-ink">
-            See the menu
-          </a>
+          <Link data-reveal to="/our-story" className="pill mt-8 bg-cream text-ink">
+            Read Mert’s story
+          </Link>
         </div>
       </div>
       <div ref={boxRef} className="relative min-h-[420px] overflow-hidden bg-ink md:min-h-[640px]">

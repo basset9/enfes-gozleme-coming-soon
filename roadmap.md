@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Create Mert’s founder story page, replace the home story placeholders and check phone and desktop navigation.
 - [x] Fill missing photo spaces from the owner's Google Drive folder and check phone, desktop and gallery pictures.
 - [ ] Supply suitable ingredient, hand-rolling and A.B. Kebab photos; no matching pictures selected from the inspected folder photos.
 - [x] Add the chosen “Gelenekten gelen lezzet / A taste of tradition” above the cooking picture and check both screen sizes.

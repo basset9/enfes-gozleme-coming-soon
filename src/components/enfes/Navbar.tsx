@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 import { QUOTE_URL, SITE } from "@/config/site";
 
 const LINKS = [
-  { href: "#story", label: "Our story" },
   { href: "#menu", label: "Menu" },
   { href: "#next-stops", label: "Next stops" },
 ];
@@ -40,18 +40,22 @@ export function Navbar() {
         aria-label="Main"
         className="hard-shadow flex w-full max-w-3xl items-center justify-between gap-4 rounded-full border-2 border-ink bg-cream py-2 pl-4 pr-2"
       >
-        <a href="#top" className="flex items-center" aria-label="Enfes Gözleme, back to top">
+        <Link to="/" hash="top" className="flex items-center" aria-label="Enfes Gözleme, back to top">
           <Logo className="h-9 w-auto" />
-        </a>
+        </Link>
         <ul className="hidden items-center gap-6 md:flex">
+          <li>
+            <Link to="/our-story" className="text-sm font-semibold uppercase tracking-wide text-ink hover:text-coral" activeProps={{ className: "text-coral" }}>Our story</Link>
+          </li>
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
+              <Link
+                to="/"
+                hash={l.href.slice(1)}
                 className="text-sm font-semibold uppercase tracking-wide text-ink hover:text-coral"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -80,15 +84,19 @@ export function Navbar() {
           className="hard-shadow absolute inset-x-3 top-[4.5rem] rounded-3xl border-2 border-ink bg-cream p-4 md:hidden"
         >
           <ul className="flex flex-col gap-1">
+            <li>
+              <Link to="/our-story" onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 text-base font-bold uppercase text-ink hover:bg-white">Our story</Link>
+            </li>
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
+                <Link
+                  to="/"
+                  hash={l.href.slice(1)}
                   onClick={() => setOpen(false)}
                   className="block rounded-2xl px-4 py-3 text-base font-bold uppercase text-ink hover:bg-white"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

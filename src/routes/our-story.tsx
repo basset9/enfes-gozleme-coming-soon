@@ -1,0 +1,112 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
+import { Doodle } from "@/components/enfes/Doodle";
+import { Photo } from "@/components/enfes/Photo";
+import { FOUNDER_STORY } from "@/config/founder";
+import { SITE } from "@/config/site";
+
+export const Route = createFileRoute("/our-story")({
+  head: () => ({
+    meta: [
+      { title: "Mert’s Story | Enfes Gözleme" },
+      { name: "description", content: FOUNDER_STORY.description },
+      { property: "og:title", content: "Mert’s Story | Enfes Gözleme" },
+      { property: "og:description", content: FOUNDER_STORY.description },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: `${SITE.url}/our-story` },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: `${SITE.url}/our-story` }],
+  }),
+  component: FounderStory,
+});
+
+function FounderStory() {
+  return (
+    <main id="main-content" className="bg-cream-light text-ink">
+      <article id="top">
+        <header className="relative overflow-hidden bg-coral px-6 pb-14 pt-32 text-cream-light md:pb-20 md:pt-40">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.2fr_1fr]">
+            <div>
+              <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline">
+                <ArrowLeft size={16} aria-hidden="true" /> Back to Enfes
+              </Link>
+              <p className="font-script mt-9 text-3xl text-cream">the founder’s story</p>
+              <h1 className="font-display mt-4 text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[1.04]">
+                {FOUNDER_STORY.title}
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed">{FOUNDER_STORY.opening}</p>
+              <div className="mt-8 flex items-center gap-3 border-t border-cream/40 pt-5 text-sm">
+                <Doodle name="rollingPin" className="h-10 w-10 shrink-0" />
+                <span>Family roots. Turkish tradition. An Adelaide story.</span>
+              </div>
+            </div>
+            <figure className="relative md:rotate-2">
+              <div className="card-24 bg-cream p-2">
+                <Photo slot="events-1.jpg" alt="The Enfes Gözleme stall at an outdoor event" loading="eager" fetchPriority="high" sizes="(max-width: 767px) 100vw, 480px" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+                <figcaption className="font-script px-3 py-4 text-center text-2xl text-ink">From a family recipe to a festival favourite.</figcaption>
+              </div>
+            </figure>
+          </div>
+        </header>
+
+        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+          <div className="grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20">
+            <aside className="border-b border-ink/20 pb-8 lg:border-b-0 lg:pb-0" aria-label="Story chapters">
+              <div className="lg:sticky lg:top-28">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-coral-dark">A story in five chapters</p>
+                <nav aria-label="Chapters" className="mt-5">
+                  <ol className="space-y-4">
+                    {FOUNDER_STORY.chapters.map((chapter) => (
+                      <li key={chapter.number}>
+                        <a href={`#chapter-${chapter.number}`} className="flex items-start gap-3 text-sm leading-relaxed underline-offset-4 hover:underline">
+                          <span className="text-coral-dark">{chapter.number}</span>
+                          <span>{chapter.title}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </div>
+            </aside>
+            <div className="min-w-0 max-w-2xl">
+              {FOUNDER_STORY.chapters.map((chapter) => (
+                <section key={chapter.number} id={`chapter-${chapter.number}`} aria-labelledby={`chapter-title-${chapter.number}`} className="mb-16 scroll-mt-28 last:mb-0 md:mb-20">
+                  <p className="font-script text-2xl text-coral-dark">Chapter {chapter.number}</p>
+                  <h2 id={`chapter-title-${chapter.number}`} className="font-display mt-3 text-3xl leading-[1.1] md:text-4xl">{chapter.title}</h2>
+                  {chapter.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="mt-6 text-base leading-[1.9] text-ink/85 md:text-lg">{paragraph}</p>
+                  ))}
+                  {chapter.number === "02" && (
+                    <div className="my-10 border-y border-coral/30 py-8">
+                      <Doodle name="gozleme" className="mb-3 h-14 w-14 text-coral" />
+                      <p className="font-script text-4xl leading-tight text-coral-dark md:text-5xl">The setting changed. The family thread stayed.</p>
+                    </div>
+                  )}
+                  {chapter.number === "03" && (
+                    <figure className="mt-9">
+                      <Photo slot="gallery-2.jpg" alt="Enfes gözleme served with a lemon wedge" className="aspect-[4/3] w-full rounded-3xl object-cover" sizes="(max-width: 767px) 100vw, 672px" />
+                      <figcaption className="mt-3 text-sm text-ink/70">Turkish gözleme, made by hand and shared in Adelaide.</figcaption>
+                    </figure>
+                  )}
+                </section>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <section aria-labelledby="tradition-heading" className="bg-cream px-6 py-16 text-center md:py-24">
+          <Doodle name="sac" className="mx-auto h-20 w-20 text-coral" />
+          <h2 id="tradition-heading" lang="tr" className="font-script mt-4 text-4xl text-coral-dark md:text-6xl">Gelenekten gelen lezzet</h2>
+          <p className="mt-3 text-lg font-semibold">A taste of tradition</p>
+          <p className="mx-auto mt-6 max-w-lg leading-relaxed">Now you know the story behind the stall. Come find us, and make Enfes part of your next Adelaide outing.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link to="/" hash="menu" className="pill bg-coral text-white">Explore the menu <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link to="/" hash="next-stops" className="pill bg-cream-light text-ink">Find us next</Link>
+          </div>
+        </section>
+      </article>
+    </main>
+  );
+}

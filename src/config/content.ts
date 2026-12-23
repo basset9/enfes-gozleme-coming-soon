@@ -21,7 +21,10 @@ export const INTRO = {
 export const STORY = {
   kicker: "the family",
   heading: "MERT AND THE ENFES STORY",
-  paragraphs: ["[STORY TEXT PLACEHOLDER, PARAGRAPH 1]", "[STORY TEXT PLACEHOLDER, PARAGRAPH 2]"],
+  paragraphs: [
+    "Before the festival crowds, there was Mum’s kitchen. Mert’s love of cooking began watching his mother, then cooking alongside her and learning the family recipes that would become the heart of Enfes.",
+    "An engineer and businessman with ventures around the world, Mert started Enfes Gözleme as a side hobby. Adelaide made it a festival favourite. The setting changed, but the family thread stayed.",
+  ],
   video: "/video/story-video.mp4",
   poster: "story-poster.jpg",
 };

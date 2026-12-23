@@ -1,10 +1,18 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter, RouterContextProvider } from "@tanstack/react-router";
+import { routeTree } from "@/routeTree.gen";
 
 import { Story } from "@/components/enfes/Story";
 
 let intersect: IntersectionObserverCallback;
 let paused = true;
+
+function renderStory() {
+  const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  return render(<RouterContextProvider router={router}><Story /></RouterContextProvider>);
+}
 
 beforeEach(() => {
   paused = true;
@@ -33,7 +41,7 @@ function visibility(visible: boolean) {
 
 describe("Story video playback", () => {
   it("loads and autoplays muted only when visible, then pauses off-screen", async () => {
-    render(<Story />);
+    renderStory();
     const video = screen.getByLabelText("Mert cooking gözleme on the sac");
     expect(video).not.toHaveAttribute("src");
     visibility(true);
@@ -46,7 +54,7 @@ describe("Story video playback", () => {
   });
 
   it("keeps a visitor's pause choice when they scroll away and back", async () => {
-    render(<Story />);
+    renderStory();
     visibility(true);
     fireEvent.click(await screen.findByRole("button", { name: "Pause video" }));
     visibility(false);
@@ -57,7 +65,7 @@ describe("Story video playback", () => {
 
   it("shows Play when the browser blocks autoplay", async () => {
     vi.mocked(HTMLMediaElement.prototype.play).mockRejectedValue(new Error("Autoplay blocked"));
-    render(<Story />);
+    renderStory();
     visibility(true);
     await waitFor(() => expect(screen.getByRole("button", { name: "Play video" })).toBeVisible());
     expect(paused).toBe(true);
@@ -66,7 +74,7 @@ describe("Story video playback", () => {
   it("retries mobile autoplay when the media becomes ready", async () => {
     const play = vi.mocked(HTMLMediaElement.prototype.play);
     play.mockRejectedValueOnce(new Error("Not ready"));
-    render(<Story />);
+    renderStory();
     visibility(true);
     await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
     fireEvent.canPlay(screen.getByLabelText("Mert cooking gözleme on the sac"));
@@ -77,7 +85,7 @@ describe("Story video playback", () => {
   it("retries blocked autoplay on a touch without overriding a visitor's pause", async () => {
     const play = vi.mocked(HTMLMediaElement.prototype.play);
     play.mockRejectedValueOnce(new Error("Autoplay blocked"));
-    render(<Story />);
+    renderStory();
     visibility(true);
     await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
     fireEvent.touchEnd(document);

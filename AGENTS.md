@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the shared navigation, footer, back-to-top control and quote popup in the root layout so all public pages use one consistent set of controls.
