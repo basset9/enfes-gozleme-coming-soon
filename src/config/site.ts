@@ -1,17 +1,20 @@
 // Site-wide settings. Edit these without touching components.
 
-/** The Enfes owner app (WordPress plugin) lives on this subdomain. */
-export const OWNER_APP_URL = "https://app.enfes.com.au";
-
 /**
- * Path of the owner app page that holds the quote form shortcode:
- * [ocb_quote_form brand="enfes"] (from the Enfes Catering Bookings plugin, v1.7.9-enfes).
- * Create that page in WordPress at this path.
+ * Where the Enfes owner app (WordPress + the Enfes Catering Bookings plugin) lives.
+ * Today that's the current WordPress site. When this new site takes over enfes.com.au and
+ * WordPress moves to its own subdomain, change this one line (for example to https://app.enfes.com.au).
  */
-export const QUOTE_PATH = "/quote/";
+export const OWNER_APP_URL = "https://www.enfes.com.au";
 
-/** Full link used by every "Get a quote" button. */
+/** WordPress page that holds the quote form shortcode: [ocb_quote_form brand="enfes"]. */
+export const QUOTE_PATH = "/get-a-quote/";
+
+/** Full link used by every "Get a quote" button. Clicks open it in a popup (QuotePopup). */
 export const QUOTE_URL = `${OWNER_APP_URL}${QUOTE_PATH}`;
+
+/** The same page in the plugin's popup mode: only the form shows, no WordPress header or footer. */
+export const QUOTE_FRAME_URL = `${QUOTE_URL}?ocb_popup=1`;
 
 /**
  * Public events feed from the owner app. The plugin (v1.7.9-enfes) has no public events route yet,

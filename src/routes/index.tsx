@@ -14,6 +14,7 @@ import { Menu } from "@/components/enfes/Menu";
 import { Navbar } from "@/components/enfes/Navbar";
 import { NextStops } from "@/components/enfes/NextStops";
 import { Quote } from "@/components/enfes/Quote";
+import { QuotePopup } from "@/components/enfes/QuotePopup";
 import { Reviews } from "@/components/enfes/Reviews";
 import { Story } from "@/components/enfes/Story";
 import { MENU } from "@/config/menu";
@@ -95,6 +96,7 @@ function Index() {
       </main>
       <Footer />
       <BackToTop />
+      <QuotePopup />
     </div>
   );
 }
