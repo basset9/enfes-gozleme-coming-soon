@@ -133,6 +133,9 @@ export function Hero() {
             <Photo
               slot={HERO.leftPhoto}
               alt="Gözleme on a plate with olives and tomato"
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 767px) 46vw, 34vw"
               className="aspect-square w-full object-contain drop-shadow-2xl"
             />
           </div>
@@ -145,6 +148,9 @@ export function Hero() {
             <Photo
               slot={HERO.rightPhoto}
               alt="Gözleme on a plate with tomato and cucumber"
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 767px) 46vw, 34vw"
               className="aspect-square w-full object-contain drop-shadow-2xl"
             />
           </div>

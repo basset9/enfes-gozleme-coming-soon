@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 
 import { MENU_SECTION } from "@/config/content";
+import { photoMedia } from "@/config/media";
 import { FULL_MOTION, REDUCED_MOTION, registerGsap } from "@/hooks/use-enfes-motion";
 
 /** Time between one photo and the next, in timeline seconds; most of it is a hold. */
@@ -34,18 +35,27 @@ export function GozlemeSplit() {
     registerGsap();
     const el = ref.current;
     if (!el || last < 0) return;
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      el.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
+      preload.disconnect();
+    }, { rootMargin: "1000px" });
+    preload.observe(el);
     const mm = gsap.matchMedia();
     mm.add(
-      FULL_MOTION,
-      () => {
+      { motion: FULL_MOTION, desktop: "(min-width: 768px)" },
+      (context) => {
+        if (!context.conditions?.["motion"]) return;
+        const desktop = !!context.conditions["desktop"];
         const frames = gsap.utils.toArray<HTMLElement>("[data-frame]", el);
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
-            start: "top top",
-            end: "+=320%",
-            scrub: 0.6,
-            pin: true,
+            start: desktop ? "top top" : "top 85%",
+            end: desktop ? "+=240%" : "bottom 35%",
+            scrub: desktop ? 0.6 : true,
+            pin: desktop,
+            pinReparent: desktop,
             invalidateOnRefresh: true,
           },
         });
@@ -100,7 +110,7 @@ export function GozlemeSplit() {
       },
       el,
     );
-    return () => mm.revert();
+    return () => { preload.disconnect(); mm.revert(); };
   }, [last, plate.endLine]);
 
   if (last < 0) return null;
@@ -108,7 +118,8 @@ export function GozlemeSplit() {
   return (
     <div
       ref={ref}
-      className="relative flex h-[100svh] items-center justify-center overflow-hidden px-6"
+      aria-label="Gözleme eaten piece by piece"
+      className="relative flex h-[min(70svh,600px)] items-center justify-center overflow-hidden bg-cream-light px-6 md:h-[100svh]"
     >
       <div
         data-plate
@@ -120,7 +131,9 @@ export function GozlemeSplit() {
           <img
             key={f.src}
             data-frame
-            src={`/images/${f.src}`}
+            {...photoMedia(f.src)}
+            sizes="(max-width: 767px) 92vw, 70vw"
+            loading="lazy"
             alt=""
             aria-hidden="true"
             decoding="async"

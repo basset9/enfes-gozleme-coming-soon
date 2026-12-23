@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
 import { STORY } from "@/config/content";
+import { photoMedia, storyVideo } from "@/config/media";
 
 import { DoodleField } from "./Doodle";
 import { Heading } from "./Heading";
@@ -10,43 +11,58 @@ import { Photo } from "./Photo";
 export function Story() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [inView, setInView] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
 
-  // Lazy-load: only attach the video source once the panel is near the viewport.
+  // Fetch only when visible, then pause off-screen without losing the loaded clip.
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
+        const visible = entry?.isIntersecting ?? false;
+        setInView(visible);
+        if (visible) setLoaded(true);
       },
-      { rootMargin: "300px" },
+      { threshold: 0.15 },
     );
     io.observe(box);
     return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      videoRef.current?.pause();
-      setPlaying(false);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !loaded) return;
+    if (inView && !userPaused && !reducedMotion) {
+      video.muted = true;
+      void video.play().catch(() => setPlaying(false));
+    } else {
+      video.pause();
     }
-  }, [inView]);
+  }, [inView, loaded, userPaused, reducedMotion]);
 
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
-      void v.play();
-      setPlaying(true);
+      setUserPaused(false);
+      v.muted = true;
+      void v.play().catch(() => setPlaying(false));
     } else {
+      setUserPaused(true);
       v.pause();
-      setPlaying(false);
     }
   };
 
@@ -85,7 +101,7 @@ export function Story() {
         </div>
       </div>
       <div ref={boxRef} className="relative min-h-[420px] overflow-hidden bg-ink md:min-h-[640px]">
-        {videoFailed || !inView ? (
+        {videoFailed ? (
           <Photo
             slot={STORY.poster}
             alt="Gözleme cooking on the hot plate"
@@ -95,18 +111,20 @@ export function Story() {
           <video
             ref={videoRef}
             className="absolute inset-0 h-full w-full object-cover"
-            src={STORY.video}
-            poster={`/images/${STORY.poster}`}
-            autoPlay
+            {...(loaded ? { src: storyVideo } : {})}
+            poster={photoMedia(STORY.poster).src}
+            autoPlay={!reducedMotion && !userPaused && inView}
             muted
             loop
             playsInline
             preload="none"
             onError={() => setVideoFailed(true)}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
             aria-label="Mert cooking gözleme on the sac"
           />
         )}
-        {!videoFailed && inView && (
+        {!videoFailed && loaded && (
           <button
             type="button"
             onClick={toggle}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 import { CATERING_SECTION } from "@/config/content";
+import { photoMedia } from "@/config/media";
 import { FULL_MOTION, REDUCED_MOTION, registerGsap } from "@/hooks/use-enfes-motion";
 
 import { Doodle } from "./Doodle";
@@ -24,13 +25,29 @@ export function SacScene() {
     registerGsap();
     const el = ref.current;
     if (!el) return;
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      el.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
+      preload.disconnect();
+    }, { rootMargin: "1000px" });
+    preload.observe(el);
     const mm = gsap.matchMedia();
     mm.add(
-      FULL_MOTION,
-      () => {
+      { motion: FULL_MOTION, desktop: "(min-width: 768px)" },
+      (context) => {
+        if (!context.conditions?.["motion"]) return;
+        const desktop = !!context.conditions["desktop"];
         const photos = gsap.utils.toArray<HTMLElement>("[data-step]", el);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top top", end: "+=260%", scrub: 0.6, pin: true },
+          scrollTrigger: {
+            trigger: el,
+            start: desktop ? "top top" : "top 85%",
+            end: desktop ? "+=200%" : "bottom 35%",
+            scrub: desktop ? 0.6 : true,
+            pin: desktop,
+            pinReparent: desktop,
+            invalidateOnRefresh: true,
+          },
         });
         // The pan turns slowly the whole time, like it does over the fire.
         const panEnd = 0.3 + (photos.length - 1) * STEP + 0.4;
@@ -75,11 +92,11 @@ export function SacScene() {
       },
       el,
     );
-    return () => mm.revert();
+    return () => { preload.disconnect(); mm.revert(); };
   }, []);
 
   return (
-    <div ref={ref} className="relative flex h-[100svh] items-center justify-center overflow-hidden">
+    <div ref={ref} aria-label="Gözleme cooking sequence" className="relative flex h-[min(60svh,520px)] items-center justify-center overflow-hidden bg-coral md:h-[100svh]">
       <div className="relative aspect-square w-[min(84vw,72svh,620px)]">
         {/* Doodle pieces rotating around the pan */}
         <div className="spin-slower absolute inset-0 text-white" aria-hidden="true">
@@ -106,7 +123,8 @@ export function SacScene() {
               <img
                 key={s.src}
                 data-step
-                src={`/images/${s.src}`}
+                {...photoMedia(s.src)}
+                sizes="(max-width: 767px) 74vw, 620px"
                 alt={s.alt}
                 loading="lazy"
                 decoding="async"
@@ -119,7 +137,7 @@ export function SacScene() {
       </div>
       <p
         data-sac-label
-        className="font-display absolute bottom-[8%] left-1/2 -translate-x-1/2 whitespace-nowrap text-4xl text-white opacity-0 drop-shadow-[4px_4px_0_var(--ink)] md:text-7xl"
+        className="font-display absolute bottom-[8%] left-1/2 -translate-x-1/2 whitespace-nowrap text-[clamp(1.4rem,6vw,4.5rem)] text-white opacity-0 drop-shadow-[4px_4px_0_var(--ink)]"
       >
         {CATERING_SECTION.sacLabel}
       </p>

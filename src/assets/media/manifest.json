@@ -1,0 +1,80 @@
+{
+  "plate-eat-1.webp": {
+    "src": "/__l5e/assets-v1/ec32d016-b12e-4501-95e8-2a1d495a0320/plate-eat-1-960.webp",
+    "srcSet": "/__l5e/assets-v1/ee059a6b-9e9a-4ca3-8bc2-de2a5a884704/plate-eat-1-480.webp 480w, /__l5e/assets-v1/ec32d016-b12e-4501-95e8-2a1d495a0320/plate-eat-1-960.webp 960w",
+    "width": 960,
+    "height": 1020
+  },
+  "plate-eat-2.webp": {
+    "src": "/__l5e/assets-v1/13606745-db98-4f37-8e0a-39f1d26dc58f/plate-eat-2-960.webp",
+    "srcSet": "/__l5e/assets-v1/50a67f4b-a3e0-480b-82c9-e824005964ec/plate-eat-2-480.webp 480w, /__l5e/assets-v1/13606745-db98-4f37-8e0a-39f1d26dc58f/plate-eat-2-960.webp 960w",
+    "width": 960,
+    "height": 1020
+  },
+  "plate-eat-3.webp": {
+    "src": "/__l5e/assets-v1/0eb82ef5-3809-4cf8-b30e-b0f5259215e4/plate-eat-3-960.webp",
+    "srcSet": "/__l5e/assets-v1/4a708695-49a3-4962-8301-898665eb00f2/plate-eat-3-480.webp 480w, /__l5e/assets-v1/0eb82ef5-3809-4cf8-b30e-b0f5259215e4/plate-eat-3-960.webp 960w",
+    "width": 960,
+    "height": 1020
+  },
+  "plate-eat-4.webp": {
+    "src": "/__l5e/assets-v1/93e30990-7cea-4426-b6e1-a38cc691c14e/plate-eat-4-960.webp",
+    "srcSet": "/__l5e/assets-v1/173ee979-e889-4d7e-bae8-7da8334b1527/plate-eat-4-480.webp 480w, /__l5e/assets-v1/93e30990-7cea-4426-b6e1-a38cc691c14e/plate-eat-4-960.webp 960w",
+    "width": 960,
+    "height": 1020
+  },
+  "plate-eat-5.webp": {
+    "src": "/__l5e/assets-v1/940a5b81-ad9b-40b6-803c-4befbba7843e/plate-eat-5-960.webp",
+    "srcSet": "/__l5e/assets-v1/6a0315ac-cdcf-426f-9560-c1ed5f84e1a2/plate-eat-5-480.webp 480w, /__l5e/assets-v1/940a5b81-ad9b-40b6-803c-4befbba7843e/plate-eat-5-960.webp 960w",
+    "width": 960,
+    "height": 1020
+  },
+  "sac-step-1.webp": {
+    "src": "/__l5e/assets-v1/0bcc2873-a394-4d21-8f50-46675c6266b7/sac-step-1-960.webp",
+    "srcSet": "/__l5e/assets-v1/9d37c084-8632-466d-9797-171bb8471894/sac-step-1-480.webp 480w, /__l5e/assets-v1/0bcc2873-a394-4d21-8f50-46675c6266b7/sac-step-1-960.webp 900w",
+    "width": 900,
+    "height": 900
+  },
+  "sac-step-2.webp": {
+    "src": "/__l5e/assets-v1/d2da7b13-151a-4516-a4c5-bfce957d02e6/sac-step-2-960.webp",
+    "srcSet": "/__l5e/assets-v1/17f869a5-627e-4751-b447-ec52538b9f11/sac-step-2-480.webp 480w, /__l5e/assets-v1/d2da7b13-151a-4516-a4c5-bfce957d02e6/sac-step-2-960.webp 900w",
+    "width": 900,
+    "height": 900
+  },
+  "sac-step-3.webp": {
+    "src": "/__l5e/assets-v1/0d753e91-4d7e-4d50-b622-6fc22d5736ad/sac-step-3-960.webp",
+    "srcSet": "/__l5e/assets-v1/97a0a24b-8524-493d-a0cc-3a036812429e/sac-step-3-480.webp 480w, /__l5e/assets-v1/0d753e91-4d7e-4d50-b622-6fc22d5736ad/sac-step-3-960.webp 900w",
+    "width": 900,
+    "height": 900
+  },
+  "sac-step-4.webp": {
+    "src": "/__l5e/assets-v1/c448db73-b320-4021-8801-8057dd57c4b2/sac-step-4-960.webp",
+    "srcSet": "/__l5e/assets-v1/4a97f604-5111-486b-9829-5301132a1651/sac-step-4-480.webp 480w, /__l5e/assets-v1/c448db73-b320-4021-8801-8057dd57c4b2/sac-step-4-960.webp 900w",
+    "width": 900,
+    "height": 900
+  },
+  "sac-step-5.webp": {
+    "src": "/__l5e/assets-v1/2d2598dd-3bfc-481b-8c6f-9bdf02544250/sac-step-5-960.webp",
+    "srcSet": "/__l5e/assets-v1/9d85b773-ec79-489e-ae5c-4024d1951bec/sac-step-5-480.webp 480w, /__l5e/assets-v1/2d2598dd-3bfc-481b-8c6f-9bdf02544250/sac-step-5-960.webp 900w",
+    "width": 900,
+    "height": 900
+  },
+  "story-poster.jpg": {
+    "src": "/__l5e/assets-v1/8d7e8493-25b9-4c01-912e-e48aa3006a7f/story-poster-960.webp",
+    "srcSet": "/__l5e/assets-v1/549da638-fef3-4575-822b-0eaf9109e511/story-poster-480.webp 480w, /__l5e/assets-v1/8d7e8493-25b9-4c01-912e-e48aa3006a7f/story-poster-960.webp 960w",
+    "width": 960,
+    "height": 540
+  },
+  "hero-left.webp": {
+    "src": "/__l5e/assets-v1/ab9cde9b-d7b1-48d9-a00d-d2d095a56dc3/hero-left-960.webp",
+    "srcSet": "/__l5e/assets-v1/eb35fd12-1834-4c9a-b3e9-b6fc048455b1/hero-left-480.webp 480w, /__l5e/assets-v1/ab9cde9b-d7b1-48d9-a00d-d2d095a56dc3/hero-left-960.webp 800w",
+    "width": 800,
+    "height": 800
+  },
+  "hero-right.webp": {
+    "src": "/__l5e/assets-v1/5d2e3b56-457a-48ee-8a79-25add7273cc8/hero-right-960.webp",
+    "srcSet": "/__l5e/assets-v1/08021724-9edd-42ed-988c-966503757c87/hero-right-480.webp 480w, /__l5e/assets-v1/5d2e3b56-457a-48ee-8a79-25add7273cc8/hero-right-960.webp 800w",
+    "width": 800,
+    "height": 800
+  }
+}

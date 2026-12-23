@@ -28,7 +28,8 @@ export function useEnfesMotion(root: RefObject<HTMLElement | null>) {
     if (!el) return;
 
     const mm = gsap.matchMedia();
-    mm.add(FULL_MOTION, () => {
+    // Phone content stays visible: long reveal delays look like empty sections during swipes.
+    mm.add(`${FULL_MOTION} and (min-width: 768px)`, () => {
       gsap.utils.toArray<HTMLElement>("[data-reveal]", el).forEach((node) => {
         gsap.from(node, {
           y: 48,
