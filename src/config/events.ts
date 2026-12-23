@@ -26,7 +26,6 @@ export const EVENTS: EventStop[] = [
     name: "Adelaide Fringe at The Garden of Unearthly Delights",
     venue: "Rundle Park",
     suburb: "Adelaide",
-    // TODO: Mert to confirm whether he starts on 12 Feb or 19 Feb.
     start: "2027-02-19",
     end: "2027-03-21",
     days: "Every day",

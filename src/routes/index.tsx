@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
+import { PressAppearances, RegularAppearances } from "@/components/enfes/Appearances";
 import { BackToTop } from "@/components/enfes/BackToTop";
 import { Catering } from "@/components/enfes/Catering";
 import { CateringSplit } from "@/components/enfes/CateringSplit";
@@ -83,6 +84,7 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
+        <PressAppearances />
         <Intro />
         <Story />
         <CateringSplit />
@@ -93,6 +95,7 @@ function Index() {
         <Reviews />
         <Faq />
         <Quote />
+        <RegularAppearances />
       </main>
       <Footer />
       <BackToTop />

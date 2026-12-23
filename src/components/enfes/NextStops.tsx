@@ -3,7 +3,6 @@ import { CalendarPlus, ChevronLeft, ChevronRight, Share2 } from "lucide-react";
 
 import { EVENT_PHOTOS, EVENTS_SECTION } from "@/config/content";
 import { EVENTS, type EventStop } from "@/config/events";
-import { PAST_EVENTS } from "@/config/pastEvents";
 import { EVENTS_FEED_URL, QUOTE_URL, SITE } from "@/config/site";
 
 import { BigWord } from "./BigWord";
@@ -177,7 +176,6 @@ export function NextStops() {
   const pages = Math.max(1, Math.ceil(stops.length / PAGE));
   const shown = stops.slice(page * PAGE, page * PAGE + PAGE);
   const live = stops.find((s) => s.isLive);
-  const loop = [...PAST_EVENTS, ...PAST_EVENTS];
   const half = Math.ceil(EVENT_PHOTOS.length / 2);
 
   return (
@@ -239,46 +237,6 @@ export function NextStops() {
               </button>
             </div>
           )}
-        </div>
-      </div>
-
-      <div className="mt-16" aria-labelledby="as-seen-at">
-        <p id="as-seen-at" className="font-display mb-5 text-center text-2xl text-ink">
-          As seen at
-        </p>
-        <div className="marquee-wrap overflow-hidden">
-          <ul
-            className="marquee pausable items-center gap-4 py-2"
-            style={{ ["--marquee-duration" as string]: "38s" }}
-          >
-            {loop.map((ev, i) => (
-              <li
-                key={`${ev.name}-${i}`}
-                aria-hidden={i >= PAST_EVENTS.length}
-                className="flex-none"
-              >
-                {ev.logo ? (
-                  <span className="flex h-20 items-center rounded-3xl border-2 border-ink bg-ink px-6">
-                    <img
-                      src={ev.logo.src}
-                      alt={ev.name}
-                      width={ev.logo.width}
-                      height={ev.logo.height}
-                      className="h-12 w-auto max-w-56 object-contain"
-                      loading="lazy"
-                    />
-                  </span>
-                ) : (
-                  <span className="pill whitespace-nowrap bg-white text-ink">
-                    {ev.name}
-                    {ev.years && (
-                      <span className="font-medium normal-case text-ink/60">{ev.years}</span>
-                    )}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
