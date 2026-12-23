@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { Doodle } from "@/components/enfes/Doodle";
 import { Photo } from "@/components/enfes/Photo";
+import { StoryProgress } from "@/components/enfes/StoryProgress";
 import { FOUNDER_STORY } from "@/config/founder";
 import { SITE } from "@/config/site";
 
@@ -25,8 +26,9 @@ export const Route = createFileRoute("/our-story")({
 function FounderStory() {
   return (
     <main id="main-content" className="bg-cream-light text-ink">
+      <StoryProgress />
       <article id="top">
-        <header className="relative overflow-hidden bg-coral px-6 pb-14 pt-32 text-cream-light md:pb-20 md:pt-40">
+        <header className="relative overflow-hidden bg-coral px-6 pb-14 pt-52 text-cream-light md:pb-20 md:pt-56">
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.2fr_1fr]">
             <div>
               <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline">
@@ -54,7 +56,7 @@ function FounderStory() {
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
           <div className="grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-20">
             <aside className="border-b border-ink/20 pb-8 lg:border-b-0 lg:pb-0" aria-label="Story chapters">
-              <div className="lg:sticky lg:top-28">
+              <div className="lg:sticky lg:top-52">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-coral-dark">A story in five chapters</p>
                 <nav aria-label="Chapters" className="mt-5">
                   <ol className="space-y-4">
@@ -72,7 +74,7 @@ function FounderStory() {
             </aside>
             <div className="min-w-0 max-w-2xl">
               {FOUNDER_STORY.chapters.map((chapter) => (
-                <section key={chapter.number} id={`chapter-${chapter.number}`} aria-labelledby={`chapter-title-${chapter.number}`} className="mb-16 scroll-mt-28 last:mb-0 md:mb-20">
+                <section key={chapter.number} id={`chapter-${chapter.number}`} aria-labelledby={`chapter-title-${chapter.number}`} className="mb-16 scroll-mt-52 last:mb-0 md:mb-20">
                   <p className="font-script text-2xl text-coral-dark">Chapter {chapter.number}</p>
                   <h2 id={`chapter-title-${chapter.number}`} className="font-display mt-3 text-3xl leading-[1.1] md:text-4xl">{chapter.title}</h2>
                   {chapter.paragraphs.map((paragraph) => (
