@@ -55,6 +55,7 @@ export const MENU_SECTION = {
 export const CATERING_SECTION = {
   kicker: "for groups",
   heading: "CATERING FOR EVERY CROWD",
+  sacHeading: { turkish: "Gelenekten gelen lezzet", english: "A taste of tradition" },
   /**
    * The pan scene's steps, played in order as you scroll, each shown round like the sac.
    * Free stock photos from Pexels (free for commercial use, no credit needed), as stand-ins

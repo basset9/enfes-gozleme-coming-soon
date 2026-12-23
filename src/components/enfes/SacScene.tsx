@@ -89,8 +89,16 @@ export function SacScene() {
   }, []);
 
   return (
-    <div ref={ref} aria-label="Gözleme cooking sequence" className="relative flex h-[100svh] items-center justify-center overflow-hidden bg-coral">
-      <div className="relative aspect-square w-[min(100vw,74svh,760px)]">
+    <div ref={ref} aria-label="Gözleme cooking sequence" className="relative flex h-[100svh] flex-col items-center justify-center gap-8 overflow-hidden bg-coral pb-10 pt-28">
+      <h3 className="relative z-10 px-6 text-center text-white">
+        <span lang="tr" className="font-display block text-[clamp(1.6rem,6vw,3.5rem)] leading-tight">
+          {CATERING_SECTION.sacHeading.turkish}
+        </span>
+        <span lang="en" className="mt-2 block text-base font-medium tracking-wide md:text-xl">
+          {CATERING_SECTION.sacHeading.english}
+        </span>
+      </h3>
+      <div className="relative aspect-square w-[min(100vw,60svh,760px)] shrink-0">
         {/* Doodle pieces rotating around the pan */}
         <div className="spin-slower absolute inset-0 text-white" aria-hidden="true">
           {[0, 60, 120, 180, 240, 300].map((deg, i) => (
