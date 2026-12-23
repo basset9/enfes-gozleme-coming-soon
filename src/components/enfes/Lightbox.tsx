@@ -6,8 +6,6 @@ import { GALLERY } from "@/config/content";
 import { Photo } from "./Photo";
 
 /** "See it in pictures": round button with circular text that opens a lightbox gallery. */
-export const OPEN_GALLERY = "enfes:open-gallery";
-
 export function Lightbox() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -15,16 +13,6 @@ export function Lightbox() {
     (d: number) => setIndex((i) => (i + d + GALLERY.length) % GALLERY.length),
     [],
   );
-
-  // Other parts of the menu (the "See it in pictures" arrows) can open the gallery too.
-  useEffect(() => {
-    const openGallery = () => {
-      setIndex(0);
-      setOpen(true);
-    };
-    window.addEventListener(OPEN_GALLERY, openGallery);
-    return () => window.removeEventListener(OPEN_GALLERY, openGallery);
-  }, []);
 
   useEffect(() => {
     if (!open) return;

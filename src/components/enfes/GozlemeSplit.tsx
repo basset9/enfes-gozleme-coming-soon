@@ -127,6 +127,7 @@ export function GozlemeSplit() {
         className="relative h-auto w-[min(92vw,80svh)] flex-none md:w-[min(70vw,82svh)]"
         style={{ aspectRatio: plate.ratio, ...SOFT_EDGES }}
       >
+        <span className="sr-only">{plate.alt}</span>
         {plate.frames.map((f, i) => (
           <img
             key={f.src}

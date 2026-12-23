@@ -371,7 +371,7 @@ body {
   );
 }
 
-/* Three chevrons that light up one after another, nudging toward "See it in pictures". */
+/* Chevrons that light up one after another, nudging toward the "See it in pictures" button. */
 .nudge-arrows > * {
   animation: nudge-arrow 1.2s ease-in-out infinite;
   opacity: 0.25;
@@ -381,6 +381,27 @@ body {
 }
 .nudge-arrows > *:nth-child(3) {
   animation-delay: 0.3s;
+}
+/* The arrows on the right point left, so they light up from the button outward in reverse. */
+.nudge-arrows-left > * {
+  animation-name: nudge-arrow-left;
+}
+.nudge-arrows-left > *:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.nudge-arrows-left > *:nth-child(3) {
+  animation-delay: 0s;
+}
+@keyframes nudge-arrow-left {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-4px);
+  }
 }
 @keyframes nudge-arrow {
   0%,
