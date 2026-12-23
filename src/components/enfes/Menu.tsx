@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 
 import { MENU_SECTION } from "@/config/content";
-import { MENU, MENU_INTRO, MENU_KEY, type MenuTab } from "@/config/menu";
+import { MENU, MENU_KEY, type MenuTab } from "@/config/menu";
 import { cn } from "@/lib/utils";
 
 import { BigWord } from "./BigWord";
@@ -186,11 +186,8 @@ export function Menu() {
       <GozlemeSplit />
 
       <div className="relative mx-auto max-w-6xl px-6 pb-20 md:pb-28">
-        <p
-          data-reveal
-          className="font-display mx-auto mb-8 max-w-3xl text-center text-2xl text-ink md:text-3xl"
-        >
-          {MENU_INTRO}
+        <p data-reveal className="font-display mb-8 text-center text-5xl text-coral md:text-6xl">
+          Menu
         </p>
         <div data-reveal>
           <MenuTabs />
@@ -198,8 +195,19 @@ export function Menu() {
         <p data-reveal className="mt-6 text-center text-sm font-semibold text-ink/70">
           {MENU_KEY}
         </p>
-        <div data-reveal className="mt-12 flex justify-center">
+        <div data-reveal className="mt-12 flex items-center justify-center gap-2 md:gap-4">
+          {/* Arrows on both sides light up toward the gallery button, inviting a tap. */}
+          <span className="nudge-arrows flex text-coral" aria-hidden="true">
+            <ChevronRight size={28} strokeWidth={3} />
+            <ChevronRight size={28} strokeWidth={3} className="-ml-4" />
+            <ChevronRight size={28} strokeWidth={3} className="-ml-4" />
+          </span>
           <Lightbox />
+          <span className="nudge-arrows nudge-arrows-left flex text-coral" aria-hidden="true">
+            <ChevronLeft size={28} strokeWidth={3} />
+            <ChevronLeft size={28} strokeWidth={3} className="-ml-4" />
+            <ChevronLeft size={28} strokeWidth={3} className="-ml-4" />
+          </span>
         </div>
       </div>
     </section>
