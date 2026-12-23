@@ -8,7 +8,6 @@ import { Logo } from "./Navbar";
 
 const FOOTER_LINKS = [
   { label: "Menu", to: "/", hash: "menu" },
-  { label: "Catering", to: "/", hash: "catering" },
   { label: "Find us next", to: "/", hash: "next-stops" },
   { label: "FAQ", to: "/", hash: "faq" },
 ] as const;
@@ -52,6 +51,9 @@ export function Footer() {
               {link.label}
             </Link>
           ))}
+          <Link to="/catering" className="underline-offset-4 hover:underline">
+            Catering
+          </Link>
           <Link to="/our-story" className="underline-offset-4 hover:underline">
             Our story
           </Link>

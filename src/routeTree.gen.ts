@@ -12,6 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as CateringIndexRouteImport } from './routes/catering.index'
+import { Route as CateringCorporateEventsAdelaideRouteImport } from './routes/catering.corporate-events-adelaide'
+import { Route as CateringFingerFoodAdelaideRouteImport } from './routes/catering.finger-food-adelaide'
+import { Route as CateringFoodTruckHireAdelaideRouteImport } from './routes/catering.food-truck-hire-adelaide'
+import { Route as CateringNorthernAdelaideBarossaRouteImport } from './routes/catering.northern-adelaide-barossa'
+import { Route as CateringWeddingsAdelaideRouteImport } from './routes/catering.weddings-adelaide'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +34,122 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CateringIndexRoute = CateringIndexRouteImport.update({
+  id: '/catering/',
+  path: '/catering/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CateringCorporateEventsAdelaideRoute =
+  CateringCorporateEventsAdelaideRouteImport.update({
+    id: '/catering/corporate-events-adelaide',
+    path: '/catering/corporate-events-adelaide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CateringFingerFoodAdelaideRoute =
+  CateringFingerFoodAdelaideRouteImport.update({
+    id: '/catering/finger-food-adelaide',
+    path: '/catering/finger-food-adelaide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CateringFoodTruckHireAdelaideRoute =
+  CateringFoodTruckHireAdelaideRouteImport.update({
+    id: '/catering/food-truck-hire-adelaide',
+    path: '/catering/food-truck-hire-adelaide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CateringNorthernAdelaideBarossaRoute =
+  CateringNorthernAdelaideBarossaRouteImport.update({
+    id: '/catering/northern-adelaide-barossa',
+    path: '/catering/northern-adelaide-barossa',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CateringWeddingsAdelaideRoute =
+  CateringWeddingsAdelaideRouteImport.update({
+    id: '/catering/weddings-adelaide',
+    path: '/catering/weddings-adelaide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
+  '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
+  '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
+  '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
+  '/catering/northern-adelaide-barossa': typeof CateringNorthernAdelaideBarossaRoute
+  '/catering/weddings-adelaide': typeof CateringWeddingsAdelaideRoute
+  '/catering/': typeof CateringIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
+  '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
+  '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
+  '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
+  '/catering/northern-adelaide-barossa': typeof CateringNorthernAdelaideBarossaRoute
+  '/catering/weddings-adelaide': typeof CateringWeddingsAdelaideRoute
+  '/catering': typeof CateringIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
+  '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
+  '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
+  '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
+  '/catering/northern-adelaide-barossa': typeof CateringNorthernAdelaideBarossaRoute
+  '/catering/weddings-adelaide': typeof CateringWeddingsAdelaideRoute
+  '/catering/': typeof CateringIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/our-story' | '/privacy'
+  fullPaths:
+    | '/'
+    | '/our-story'
+    | '/privacy'
+    | '/catering/corporate-events-adelaide'
+    | '/catering/finger-food-adelaide'
+    | '/catering/food-truck-hire-adelaide'
+    | '/catering/northern-adelaide-barossa'
+    | '/catering/weddings-adelaide'
+    | '/catering/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/our-story' | '/privacy'
-  id: '__root__' | '/' | '/our-story' | '/privacy'
+  to:
+    | '/'
+    | '/our-story'
+    | '/privacy'
+    | '/catering/corporate-events-adelaide'
+    | '/catering/finger-food-adelaide'
+    | '/catering/food-truck-hire-adelaide'
+    | '/catering/northern-adelaide-barossa'
+    | '/catering/weddings-adelaide'
+    | '/catering'
+  id:
+    | '__root__'
+    | '/'
+    | '/our-story'
+    | '/privacy'
+    | '/catering/corporate-events-adelaide'
+    | '/catering/finger-food-adelaide'
+    | '/catering/food-truck-hire-adelaide'
+    | '/catering/northern-adelaide-barossa'
+    | '/catering/weddings-adelaide'
+    | '/catering/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   OurStoryRoute: typeof OurStoryRoute
   PrivacyRoute: typeof PrivacyRoute
+  CateringCorporateEventsAdelaideRoute: typeof CateringCorporateEventsAdelaideRoute
+  CateringFingerFoodAdelaideRoute: typeof CateringFingerFoodAdelaideRoute
+  CateringFoodTruckHireAdelaideRoute: typeof CateringFoodTruckHireAdelaideRoute
+  CateringNorthernAdelaideBarossaRoute: typeof CateringNorthernAdelaideBarossaRoute
+  CateringWeddingsAdelaideRoute: typeof CateringWeddingsAdelaideRoute
+  CateringIndexRoute: typeof CateringIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +175,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catering/': {
+      id: '/catering/'
+      path: '/catering'
+      fullPath: '/catering/'
+      preLoaderRoute: typeof CateringIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catering/corporate-events-adelaide': {
+      id: '/catering/corporate-events-adelaide'
+      path: '/catering/corporate-events-adelaide'
+      fullPath: '/catering/corporate-events-adelaide'
+      preLoaderRoute: typeof CateringCorporateEventsAdelaideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catering/finger-food-adelaide': {
+      id: '/catering/finger-food-adelaide'
+      path: '/catering/finger-food-adelaide'
+      fullPath: '/catering/finger-food-adelaide'
+      preLoaderRoute: typeof CateringFingerFoodAdelaideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catering/food-truck-hire-adelaide': {
+      id: '/catering/food-truck-hire-adelaide'
+      path: '/catering/food-truck-hire-adelaide'
+      fullPath: '/catering/food-truck-hire-adelaide'
+      preLoaderRoute: typeof CateringFoodTruckHireAdelaideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catering/northern-adelaide-barossa': {
+      id: '/catering/northern-adelaide-barossa'
+      path: '/catering/northern-adelaide-barossa'
+      fullPath: '/catering/northern-adelaide-barossa'
+      preLoaderRoute: typeof CateringNorthernAdelaideBarossaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catering/weddings-adelaide': {
+      id: '/catering/weddings-adelaide'
+      path: '/catering/weddings-adelaide'
+      fullPath: '/catering/weddings-adelaide'
+      preLoaderRoute: typeof CateringWeddingsAdelaideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +224,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OurStoryRoute: OurStoryRoute,
   PrivacyRoute: PrivacyRoute,
+  CateringCorporateEventsAdelaideRoute: CateringCorporateEventsAdelaideRoute,
+  CateringFingerFoodAdelaideRoute: CateringFingerFoodAdelaideRoute,
+  CateringFoodTruckHireAdelaideRoute: CateringFoodTruckHireAdelaideRoute,
+  CateringNorthernAdelaideBarossaRoute: CateringNorthernAdelaideBarossaRoute,
+  CateringWeddingsAdelaideRoute: CateringWeddingsAdelaideRoute,
+  CateringIndexRoute: CateringIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

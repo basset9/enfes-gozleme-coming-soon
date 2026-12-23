@@ -83,6 +83,12 @@ export function CateringSplit() {
             <a data-reveal href={QUOTE_URL} className="pill mt-8 bg-coral text-white">
               {CATERING_SPLIT.button}
             </a>
+            <p data-reveal className="mt-5 text-sm text-cream">
+              <a href="/catering" className="font-semibold underline underline-offset-4">
+                See all our catering
+              </a>{" "}
+              for parties, weddings, food truck hire and corporate events.
+            </p>
           </div>
         </div>
       </section>
