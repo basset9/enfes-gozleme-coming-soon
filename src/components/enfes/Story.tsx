@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
 import { STORY } from "@/config/content";
@@ -24,7 +24,7 @@ export function Story() {
     if (!box) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        const visible = entry?.isIntersecting ?? false;
+        const visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.15;
         setInView(visible);
         if (visible) setLoaded(true);
       },
@@ -42,16 +42,36 @@ export function Story() {
     return () => preference.removeEventListener("change", update);
   }, []);
 
-  useEffect(() => {
+  const tryAutoplay = useCallback(() => {
     const video = videoRef.current;
-    if (!video || !loaded) return;
-    if (inView && !userPaused && !reducedMotion) {
-      video.muted = true;
-      void video.play().catch(() => setPlaying(false));
-    } else {
-      video.pause();
-    }
+    if (!video || !loaded || !inView || userPaused || reducedMotion || document.hidden) return;
+    // Set both the native properties and attributes before asking mobile browsers to play.
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    void video.play().catch(() => setPlaying(false));
   }, [inView, loaded, userPaused, reducedMotion]);
+
+  useEffect(() => {
+    if (inView && !userPaused && !reducedMotion && !document.hidden) tryAutoplay();
+    else videoRef.current?.pause();
+  }, [inView, userPaused, reducedMotion, tryAutoplay]);
+
+  useEffect(() => {
+    const visibility = () => {
+      if (document.hidden) videoRef.current?.pause();
+      else tryAutoplay();
+    };
+    // A trusted touch can unlock playback if the browser rejected the initial request.
+    const retry = () => { if (videoRef.current?.paused) tryAutoplay(); };
+    document.addEventListener("visibilitychange", visibility);
+    document.addEventListener("touchend", retry, { passive: true });
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      document.removeEventListener("touchend", retry);
+    };
+  }, [tryAutoplay]);
 
   const toggle = () => {
     const v = videoRef.current;
@@ -119,6 +139,8 @@ export function Story() {
             playsInline
             preload="none"
             onError={() => setVideoFailed(true)}
+            onLoadedData={tryAutoplay}
+            onCanPlay={tryAutoplay}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             aria-label="Mert cooking gözleme on the sac"

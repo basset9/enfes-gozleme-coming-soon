@@ -51,11 +51,11 @@ export function GozlemeSplit() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
-            start: desktop ? "top top" : "top 85%",
-            end: desktop ? "+=240%" : "bottom 35%",
-            scrub: desktop ? 0.6 : true,
-            pin: desktop,
-            pinReparent: desktop,
+            start: "top top",
+            end: () => `+=${el.offsetHeight * (desktop ? 2.4 : 3.6)}`,
+            scrub: 0.6,
+            pin: true,
+            pinReparent: true,
             invalidateOnRefresh: true,
           },
         });
@@ -96,7 +96,7 @@ export function GozlemeSplit() {
               ">0.05",
             );
         }
-        tl.to({}, { duration: 0.4 });
+        tl.to({}, { duration: desktop ? 0.4 : 0.8 });
       },
       el,
     );
@@ -119,7 +119,7 @@ export function GozlemeSplit() {
     <div
       ref={ref}
       aria-label="Gözleme eaten piece by piece"
-      className="relative flex h-[min(70svh,600px)] items-center justify-center overflow-hidden bg-cream-light px-6 md:h-[100svh]"
+      className="relative flex h-[100svh] items-center justify-center overflow-hidden bg-cream-light px-6"
     >
       <div
         data-plate

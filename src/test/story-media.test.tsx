@@ -28,7 +28,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 function visibility(visible: boolean) {
-  act(() => intersect([{ isIntersecting: visible } as IntersectionObserverEntry], {} as IntersectionObserver));
+  act(() => intersect([{ isIntersecting: visible, intersectionRatio: visible ? 1 : 0 } as IntersectionObserverEntry], {} as IntersectionObserver));
 }
 
 describe("Story video playback", () => {
@@ -61,5 +61,31 @@ describe("Story video playback", () => {
     visibility(true);
     await waitFor(() => expect(screen.getByRole("button", { name: "Play video" })).toBeVisible());
     expect(paused).toBe(true);
+  });
+
+  it("retries mobile autoplay when the media becomes ready", async () => {
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    play.mockRejectedValueOnce(new Error("Not ready"));
+    render(<Story />);
+    visibility(true);
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
+    fireEvent.canPlay(screen.getByLabelText("Mert cooking gözleme on the sac"));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Pause video" })).toBeVisible());
+    expect(play).toHaveBeenCalledTimes(2);
+  });
+
+  it("retries blocked autoplay on a touch without overriding a visitor's pause", async () => {
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    play.mockRejectedValueOnce(new Error("Autoplay blocked"));
+    render(<Story />);
+    visibility(true);
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
+    fireEvent.touchEnd(document);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Pause video" })).toBeVisible());
+    fireEvent.click(screen.getByRole("button", { name: "Pause video" }));
+    fireEvent.touchEnd(document);
+    fireEvent.canPlay(screen.getByLabelText("Mert cooking gözleme on the sac"));
+    expect(paused).toBe(true);
+    expect(play).toHaveBeenCalledTimes(2);
   });
 });

@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Hold the full-screen plate-eating animation through every step on phones, with a short final hold; check scrolling.
+- [x] Strengthen mobile video autoplay and check readiness retries and manual pause.
 - [x] Improve video autoplay and optimize available photos and video.
 - [x] Remove mobile scroll gaps and repeated cooking scenes; check phone and desktop scrolling.
 - [x] Add transparent press logos beneath the opening section.
