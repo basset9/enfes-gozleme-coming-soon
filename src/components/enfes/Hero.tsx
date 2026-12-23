@@ -99,13 +99,18 @@ export function Hero() {
           ease: "none",
           scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
         });
+        // The plates keep turning and grow bigger and bigger as you scroll down. The hero hides
+        // anything past its edges, so a grown plate never widens the page on a phone.
+        const grow = window.matchMedia("(min-width: 768px)").matches ? 1.7 : 1.5;
         gsap.to("[data-hero-left] [data-plate-spin]", {
           rotate: 120,
+          scale: grow,
           ease: "none",
           scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
         });
         gsap.to("[data-hero-right] [data-plate-spin]", {
           rotate: -120,
+          scale: grow,
           ease: "none",
           scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
         });
