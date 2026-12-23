@@ -9,6 +9,7 @@ import { FOUNDER_STORY } from "@/config/founder";
 import { SITE } from "@/config/site";
 import founderPortrait from "@/assets/media/enfes-founder-portrait.jpg.asset.json";
 import festivalInterview from "@/assets/media/enfes-festival-interview.jpg.asset.json";
+import { Highlight } from "@/components/enfes/Highlight";
 
 export const Route = createFileRoute("/our-story")({
   head: () => ({
@@ -84,7 +85,7 @@ function FounderStory() {
                   <p className="font-script text-2xl text-coral-dark">Chapter {chapter.number}</p>
                   <h2 id={`chapter-title-${chapter.number}`} className="font-display mt-3 text-3xl leading-[1.1] md:text-4xl">{chapter.title}</h2>
                   {chapter.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="mt-6 text-base leading-[1.9] text-ink/85 md:text-lg">{paragraph}</p>
+                    <p key={paragraph} className="mt-6 text-base leading-[1.9] text-ink/85 md:text-lg"><Highlight text={paragraph} /></p>
                   ))}
                   {chapter.number === "02" && (
                     <figure className="relative mx-auto mt-10 max-w-md rounded-t-[7rem] rounded-b-3xl border-2 border-ink bg-cream p-3 shadow-[6px_6px_0_var(--coral)] md:-rotate-2 md:p-4">
