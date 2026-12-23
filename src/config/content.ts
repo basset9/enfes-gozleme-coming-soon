@@ -37,7 +37,6 @@ export const MENU_SECTION = {
    */
   plate: {
     ratio: "1100 / 1169",
-    alt: "A plate of cheese and spinach gözleme with a lemon wedge, eaten piece by piece",
     frames: [
       { src: "plate-eat-1.webp" },
       { src: "plate-eat-2.webp" },
@@ -46,7 +45,7 @@ export const MENU_SECTION = {
       { src: "plate-eat-5.webp" },
     ] as { src: string }[],
     /** Shown over the empty plate at the end. Leave empty for no words. */
-    endLine: "Oops. That took 5 seconds.",
+    endLine: "",
   },
 };
 

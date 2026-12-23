@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 
 import { MENU_SECTION } from "@/config/content";
-import { MENU, MENU_INTRO, MENU_KEY, type MenuTab } from "@/config/menu";
+import { MENU, MENU_KEY, type MenuTab } from "@/config/menu";
 import { cn } from "@/lib/utils";
 
 import { BigWord } from "./BigWord";
@@ -186,12 +186,6 @@ export function Menu() {
       <GozlemeSplit />
 
       <div className="relative mx-auto max-w-6xl px-6 pb-20 md:pb-28">
-        <p
-          data-reveal
-          className="font-display mx-auto mb-8 max-w-3xl text-center text-2xl text-ink md:text-3xl"
-        >
-          {MENU_INTRO}
-        </p>
         <div data-reveal>
           <MenuTabs />
         </div>
