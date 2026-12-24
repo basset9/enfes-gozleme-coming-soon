@@ -137,7 +137,7 @@ export function Hero() {
           <div data-plate-spin>
             <Photo
               slot={HERO.leftPhoto}
-              alt="Gözleme on a plate with olives and tomato"
+              alt="A plate of Enfes lamb and cheese gözleme"
               loading="eager"
               fetchPriority="high"
               sizes="(max-width: 767px) 46vw, 34vw"
@@ -152,7 +152,7 @@ export function Hero() {
           <div data-plate-spin>
             <Photo
               slot={HERO.rightPhoto}
-              alt="Gözleme on a plate with tomato and cucumber"
+              alt="A plate of Enfes sucuk, spinach and cheese gözleme"
               loading="eager"
               fetchPriority="high"
               sizes="(max-width: 767px) 46vw, 34vw"
