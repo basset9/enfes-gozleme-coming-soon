@@ -3,10 +3,10 @@
 
 import sevenNews from "@/assets/logos/7news.svg.asset.json";
 import glam from "@/assets/logos/glam-adelaide-small.webp.asset.json";
-import spinOff from "@/assets/logos/spin-off.png.asset.json";
-import onkaparinga from "@/assets/logos/city-of-onkaparinga.png.asset.json";
+import spinOff from "@/assets/logos/spin-off-lossless.webp.asset.json";
+import onkaparinga from "@/assets/logos/city-of-onkaparinga-lossless.webp.asset.json";
 import adelaide from "@/assets/logos/city-of-adelaide-small.webp.asset.json";
-import hospital from "@/assets/logos/royal-adelaide-hospital.png.asset.json";
+import hospital from "@/assets/logos/royal-adelaide-hospital-lossless.webp.asset.json";
 import pathology from "@/assets/logos/sa-pathology.svg.asset.json";
 import strikers from "@/assets/logos/strikers-readable.svg.asset.json";
 import gluttony from "@/assets/logos/gluttony.webp.asset.json";
