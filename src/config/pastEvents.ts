@@ -2,17 +2,17 @@
 // Keep unconfirmed logos as names rather than inventing a brand mark.
 
 import sevenNews from "@/assets/logos/7news.svg.asset.json";
-import glam from "@/assets/logos/glam-adelaide-correct.png.asset.json";
+import glam from "@/assets/logos/glam-adelaide-small.webp.asset.json";
 import spinOff from "@/assets/logos/spin-off.png.asset.json";
 import onkaparinga from "@/assets/logos/city-of-onkaparinga.png.asset.json";
-import adelaide from "@/assets/logos/city-of-adelaide.png.asset.json";
+import adelaide from "@/assets/logos/city-of-adelaide-small.webp.asset.json";
 import hospital from "@/assets/logos/royal-adelaide-hospital.png.asset.json";
 import pathology from "@/assets/logos/sa-pathology.svg.asset.json";
 import strikers from "@/assets/logos/strikers-readable.svg.asset.json";
 import gluttony from "@/assets/logos/gluttony.webp.asset.json";
-import groovin from "@/assets/logos/groovin-wordmark.png.asset.json";
+import groovin from "@/assets/logos/groovin-small.webp.asset.json";
 import harvestRock from "@/assets/logos/harvest-rock.svg.asset.json";
-import luckyDumpling from "@/assets/logos/lucky-readable.png.asset.json";
+import luckyDumpling from "@/assets/logos/lucky-dumpling-small.webp.asset.json";
 import royalShow from "@/assets/logos/royal-show-readable.svg.asset.json";
 import saca from "@/assets/logos/saca-readable.svg.asset.json";
 
@@ -66,7 +66,7 @@ export const PRESS_LOGOS: PastEvent[] = [
   // Zine's file, pink background removed and the lettering set in the Fringe's own pink.
   {
     name: "Adelaide Fringe",
-    logo: { src: "/images/logos/adelaide-fringe.png", width: 480, height: 156 },
+    logo: { src: "/images/logos/adelaide-fringe.webp", width: 480, height: 156 },
     href: "https://www.adelaidenow.com.au/entertainment/adelaide-fringe/adelaide-fringe-taste-test-2020-gluttony-and-rcc/news-story/4788856a5960fa7a69d9c3998d96b5cf",
   },
 ];

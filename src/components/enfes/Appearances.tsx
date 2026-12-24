@@ -1,7 +1,7 @@
 import { PAST_EVENTS, PRESS_LOGOS, type PastEvent } from "@/config/pastEvents";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
-import reporterPhoto from "@/assets/media/enfes-festival-interview.jpg.asset.json";
+import reporterPhoto from "@/assets/media/enfes-festival-interview.webp.asset.json";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 function ReporterPhoto({ children }: { children: ReactNode }) {

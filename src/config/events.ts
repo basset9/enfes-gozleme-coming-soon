@@ -12,7 +12,8 @@ export type EventStop = {
   end: string;
   /** Shown as written, e.g. "Every day" or "Sat and Sun". */
   days?: string;
-  hours: string;
+  /** Opening hours, once confirmed. Leave out until then; nothing is shown in its place. */
+  hours?: string;
   url?: string;
   /** Turns on the "We're live now" pill. */
   isLive?: boolean;
@@ -29,7 +30,6 @@ export const EVENTS: EventStop[] = [
     start: "2027-02-19",
     end: "2027-03-21",
     days: "Every day",
-    hours: "[HOURS]",
   },
   {
     id: "eid-festival-2027",

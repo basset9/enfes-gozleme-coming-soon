@@ -43,7 +43,7 @@ function icsFor(e: EventStop) {
     `DTEND;VALUE=DATE:${endIso}`,
     `SUMMARY:${esc(`Enfes Gözleme at ${e.name}`)}`,
     `LOCATION:${esc([e.venue, e.suburb].filter(Boolean).join(", "))}`,
-    `DESCRIPTION:${esc(`${e.days ? `${e.days}, ` : ""}${e.hours}`)}`,
+    `DESCRIPTION:${esc([e.days, e.hours].filter(Boolean).join(", "))}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ];
@@ -111,9 +111,8 @@ function StopRow({ e }: { e: EventStop }) {
           <p className="text-lg font-bold text-ink">{e.name}</p>
           <p className="text-sm text-ink/70">
             {[e.venue, e.suburb].filter(Boolean).join(", ")}
-            {" · "}
-            {e.days ? `${e.days}, ` : ""}
-            {e.hours}
+            {e.days || e.hours ? " · " : ""}
+            {[e.days, e.hours].filter(Boolean).join(", ")}
           </p>
         </div>
       </div>

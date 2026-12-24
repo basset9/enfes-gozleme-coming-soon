@@ -8,7 +8,7 @@ import { StoryRegularLogos } from "@/components/enfes/StoryRegularLogos";
 import { FOUNDER_STORY } from "@/config/founder";
 import { SITE } from "@/config/site";
 import founderPortrait from "@/assets/media/enfes-founder-portrait.jpg.asset.json";
-import festivalInterview from "@/assets/media/enfes-festival-interview.jpg.asset.json";
+import festivalInterview from "@/assets/media/enfes-festival-interview.webp.asset.json";
 import { Highlight } from "@/components/enfes/Highlight";
 
 const storySchema = {
