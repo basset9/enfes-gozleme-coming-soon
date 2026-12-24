@@ -66,16 +66,16 @@
     "height": 540
   },
   "hero-left.webp": {
-    "src": "/__l5e/assets-v1/ab9cde9b-d7b1-48d9-a00d-d2d095a56dc3/hero-left-960.webp",
-    "srcSet": "/__l5e/assets-v1/eb35fd12-1834-4c9a-b3e9-b6fc048455b1/hero-left-480.webp 480w, /__l5e/assets-v1/ab9cde9b-d7b1-48d9-a00d-d2d095a56dc3/hero-left-960.webp 800w",
-    "width": 800,
-    "height": 800
+    "src": "/images/photos/hero-left-960.webp",
+    "srcSet": "/images/photos/hero-left-480.webp 480w, /images/photos/hero-left-960.webp 960w",
+    "width": 960,
+    "height": 960
   },
   "hero-right.webp": {
-    "src": "/__l5e/assets-v1/5d2e3b56-457a-48ee-8a79-25add7273cc8/hero-right-960.webp",
-    "srcSet": "/__l5e/assets-v1/08021724-9edd-42ed-988c-966503757c87/hero-right-480.webp 480w, /__l5e/assets-v1/5d2e3b56-457a-48ee-8a79-25add7273cc8/hero-right-960.webp 800w",
-    "width": 800,
-    "height": 800
+    "src": "/images/photos/hero-right-960.webp",
+    "srcSet": "/images/photos/hero-right-480.webp 480w, /images/photos/hero-right-960.webp 960w",
+    "width": 960,
+    "height": 960
   },
   "gallery-1.jpg": {
     "src": "/images/photos/gallery-1-800.webp",
