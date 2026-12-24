@@ -38,13 +38,30 @@ export const PAST_EVENTS: PastEvent[] = [
   { name: "Harvest Rock", logo: { src: harvestRock.url, width: 498, height: 52 } },
   { name: "Adelaide Strikers", logo: { src: strikers.url, width: 160, height: 80 } },
   { name: "SACA", logo: { src: saca.url, width: 59, height: 92 } },
-  { name: "City of Adelaide", catering: true, logo: { src: adelaide.url, width: 495, height: 159 } },
-  { name: "City of Onkaparinga Council", catering: true, logo: { src: onkaparinga.url, width: 150, height: 40 } },
-  { name: "Royal Adelaide Hospital", catering: true, logo: { src: hospital.url, width: 600, height: 423 } },
+  {
+    name: "City of Adelaide",
+    catering: true,
+    logo: { src: adelaide.url, width: 495, height: 159 },
+  },
+  {
+    name: "City of Onkaparinga Council",
+    catering: true,
+    logo: { src: onkaparinga.url, width: 150, height: 40 },
+  },
+  {
+    name: "Royal Adelaide Hospital",
+    catering: true,
+    logo: { src: hospital.url, width: 600, height: 423 },
+  },
   { name: "SA Pathology", catering: true, logo: { src: pathology.url, width: 295, height: 90 } },
 ];
 
 export const PRESS_LOGOS: PastEvent[] = [
   { name: "7NEWS", logo: { src: sevenNews.url, width: 425, height: 121 } },
   { name: "Glam Adelaide", logo: { src: glam.url, width: 284, height: 334 } },
+  // Zine's file, pink background removed and the lettering set in the Fringe's own pink.
+  {
+    name: "Adelaide Fringe",
+    logo: { src: "/images/logos/adelaide-fringe.png", width: 480, height: 156 },
+  },
 ];

@@ -1,6 +1,12 @@
 import { PAST_EVENTS, PRESS_LOGOS, type PastEvent } from "@/config/pastEvents";
 
-function Appearance({ item }: { item: PastEvent }) {
+/** Every "As seen at" logo gets the same visual weight: a wide logo is shorter, a tall one taller. */
+const PRESS_AREA = 5600;
+
+function Appearance({ item, press = false }: { item: PastEvent; press?: boolean }) {
+  const pressHeight = item.logo
+    ? Math.round(Math.sqrt((PRESS_AREA * item.logo.height) / item.logo.width))
+    : 0;
   return (
     <li className="flex min-w-0 flex-col items-center gap-3 text-center">
       <div className="flex h-20 w-full items-center justify-center">
@@ -11,7 +17,8 @@ function Appearance({ item }: { item: PastEvent }) {
             width={item.logo.width}
             height={item.logo.height}
             loading="lazy"
-            className={`max-h-16 w-auto max-w-full object-contain ${["Gluttony", "Harvest Rock", "Spin-Off", "Royal Adelaide Show"].includes(item.name) ? "brightness-0 opacity-80" : ""}`}
+            style={press ? { height: pressHeight } : undefined}
+            className={`${press ? "" : "max-h-16 "}w-auto max-w-full object-contain ${["Gluttony", "Harvest Rock", "Spin-Off", "Royal Adelaide Show"].includes(item.name) ? "brightness-0 opacity-80" : ""}`}
           />
         ) : (
           <span className="font-display text-xl leading-tight text-ink">{item.name}</span>
@@ -32,8 +39,10 @@ export function PressAppearances() {
       <h2 id="as-seen-at" className="font-display text-center text-lg text-ink/60">
         As seen at
       </h2>
-      <ul className="mx-auto mt-5 grid max-w-sm grid-cols-2 items-center gap-10">
-        {PRESS_LOGOS.map((item) => <Appearance key={item.name} item={item} />)}
+      <ul className="mx-auto mt-5 grid max-w-xl grid-cols-3 items-center gap-6 md:gap-10">
+        {PRESS_LOGOS.map((item) => (
+          <Appearance key={item.name} item={item} press />
+        ))}
       </ul>
     </section>
   );
@@ -47,7 +56,9 @@ export function RegularAppearances() {
           Regular at
         </h2>
         <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:grid-cols-4 md:gap-x-12">
-          {PAST_EVENTS.map((item) => <Appearance key={item.name} item={item} />)}
+          {PAST_EVENTS.map((item) => (
+            <Appearance key={item.name} item={item} />
+          ))}
         </ul>
       </div>
     </section>
