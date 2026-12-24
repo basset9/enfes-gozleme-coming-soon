@@ -13,12 +13,22 @@ export const CATERING_CARDS = [
   {
     title: "Gözleme",
     text: "Mix and match Cheese & Spinach, Spiced Lamb, Chicken & Mushroom, Vegan, Triple Cheese, Turkish Sausage (Sucuk).",
-    image: "gozleme-cheese.jpg",
+    photos: [
+      { slot: "gozleme-cheese.jpg", alt: "Gözleme ready to share at your event" },
+      { slot: "sac-final.png", alt: "Golden gözleme stacked and ready to serve" },
+      { slot: "card-hand-rolled.jpg", alt: "Enfes gözleme cooking on the grill" },
+    ],
+    label: "Hand-rolled. Made to share.",
+    linkText: "Explore gözleme catering",
+    path: "/catering/finger-food-adelaide" as const,
   },
   {
     title: "A.B. Kebab",
     text: "Chicken, or Lamb & Chicken Mix.",
-    image: "griddle.jpg",
+    photos: [] as { slot: string; alt: string }[],
+    label: "A crowd favourite.",
+    linkText: "Explore food truck hire",
+    path: "/catering/food-truck-hire-adelaide" as const,
   },
 ];
 

@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Rework “Catering for every crowd” with food-focused boxes, manual photo navigation and one shared party invitation.
 - [x] Replace Happy Customers placeholders with the three supplied Google reviews in a moving strip with pause controls.
 - [x] Change the founder story opening to the queued-stall photo and add smaller moving regular-event logos beneath it.
 - [x] Replace the three intro cards with one framed video directly beneath the press logos; keep the founder story link.
