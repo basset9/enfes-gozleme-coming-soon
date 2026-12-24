@@ -7,22 +7,27 @@ function Appearance({ item, press = false }: { item: PastEvent; press?: boolean 
   const pressHeight = item.logo
     ? Math.round(Math.sqrt((PRESS_AREA * item.logo.height) / item.logo.width))
     : 0;
+  const visual = item.logo ? (
+    <img
+      src={item.logo.src}
+      alt={item.name}
+      width={item.logo.width}
+      height={item.logo.height}
+      loading="lazy"
+      style={press ? { height: pressHeight } : undefined}
+      className={`${press ? "" : "max-h-16 "}w-auto max-w-full object-contain ${["Gluttony", "Harvest Rock", "Spin-Off", "Royal Adelaide Show"].includes(item.name) ? "brightness-0 opacity-80" : ""}`}
+    />
+  ) : (
+    <span className="font-display text-xl leading-tight text-ink">{item.name}</span>
+  );
   return (
     <li className="flex min-w-0 flex-col items-center gap-3 text-center">
       <div className="flex h-20 w-full items-center justify-center">
-        {item.logo ? (
-          <img
-            src={item.logo.src}
-            alt={item.name}
-            width={item.logo.width}
-            height={item.logo.height}
-            loading="lazy"
-            style={press ? { height: pressHeight } : undefined}
-            className={`${press ? "" : "max-h-16 "}w-auto max-w-full object-contain ${["Gluttony", "Harvest Rock", "Spin-Off", "Royal Adelaide Show"].includes(item.name) ? "brightness-0 opacity-80" : ""}`}
-          />
-        ) : (
-          <span className="font-display text-xl leading-tight text-ink">{item.name}</span>
-        )}
+        {item.href ? (
+          <a href={item.href} target="_blank" rel="noopener noreferrer" className="flex h-full max-w-full items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+            {visual}
+          </a>
+        ) : visual}
       </div>
       {(item.years || item.catering) && (
         <span className="whitespace-nowrap rounded-full bg-cream px-3 py-1 text-xs font-medium text-ink/70">

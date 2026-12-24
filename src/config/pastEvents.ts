@@ -18,7 +18,7 @@ import saca from "@/assets/logos/saca-readable.svg.asset.json";
 
 /** `width` and `height` are the logo file's own proportions, so its space is kept while it loads. */
 export type PastEventLogo = { src: string; width: number; height: number };
-export type PastEvent = { name: string; years?: string; catering?: boolean; logo?: PastEventLogo };
+export type PastEvent = { name: string; years?: string; catering?: boolean; logo?: PastEventLogo; href?: string };
 
 export const PAST_EVENTS: PastEvent[] = [
   // Logo from luckydumplingmarket.com (same organiser).
@@ -58,7 +58,11 @@ export const PAST_EVENTS: PastEvent[] = [
 
 export const PRESS_LOGOS: PastEvent[] = [
   { name: "7NEWS", logo: { src: sevenNews.url, width: 425, height: 121 } },
-  { name: "Glam Adelaide", logo: { src: glam.url, width: 284, height: 334 } },
+  {
+    name: "Glam Adelaide",
+    logo: { src: glam.url, width: 284, height: 334 },
+    href: "https://glamadelaide.com.au/adelaide-to-host-australias-first-ever-nardugan-turkish-winter-solstice-festival/",
+  },
   // Zine's file, pink background removed and the lettering set in the Fringe's own pink.
   {
     name: "Adelaide Fringe",
