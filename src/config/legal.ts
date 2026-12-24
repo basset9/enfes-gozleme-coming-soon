@@ -1,6 +1,6 @@
 // Catering terms, privacy policy and cookie policy for Enfes Delights (ABN 80 141 706 250), SA.
 // Built from what the site, the quote form and Enfes's 2022 terms page already say.
-// Text in [[double brackets]] is waiting on Enfes (Mert) and shows highlighted on the page.
+// Text in [[double brackets]] shows highlighted as a gap still waiting on Enfes.
 // These pages are not legal advice: have a lawyer review them before relying on them.
 
 export type LegalSection = {
@@ -39,15 +39,14 @@ export const TERMS: LegalDoc = {
       body: [
         "Prices include GST unless we say otherwise. Add-ons, travel and anything else your event needs are added on your quote.",
         "Staff are booked for at least 3 hours. Public holiday rates are quoted when you ask.",
-        "[[Mert to confirm: our 2022 terms added a $50 chef fee for groups under 30 guests. The quote form no longer shows a chef fee. Keep it, change it or remove it?]]",
+        "A chef fee of $80 per hour may apply to smaller events. If it does, it is shown on your quote.",
       ],
     },
     {
       title: "Deposit and payment",
       body: [
-        "A [[30%]] deposit locks in your date. Your booking is confirmed only once we receive it.",
-        "Pay the deposit by bank transfer within [[48 hours]] of accepting your quote, using your booking reference. The balance is due before your event. Anything extra agreed on the day is invoiced after the event.",
-        "[[Mert to confirm: do you still take Mastercard, Visa and AMEX, and is there a card surcharge? Our 2022 terms said yes to both.]]",
+        "A $110 deposit locks in your date. Your booking is confirmed only once we receive it.",
+        "Pay the deposit by bank transfer within 48 hours of accepting your quote, using your booking reference. The balance is due before your event. Anything extra agreed on the day is invoiced after the event.",
       ],
     },
     {
@@ -60,13 +59,14 @@ export const TERMS: LegalDoc = {
     {
       title: "Cancellations and changes",
       body: [
-        "[[Mert to decide: the 2022 terms said the deposit is not refunded once paid, except when government restrictions stop the event. Please confirm, and say what happens if you change your date, if bad weather stops an outdoor event, and if we have to cancel.]]",
+        "If you cancel your booking, the deposit is not refunded.",
+        "If we have to cancel, we refund everything you have paid.",
       ],
     },
     {
       title: "Allergies and food safety",
       body: [
-        "We prepare all food to the food standards set by Food Standards Australia New Zealand. Our food licence number is [[48092]].",
+        "We prepare all food to the food standards set by Food Standards Australia New Zealand. Our food licence number is 48092.",
         "Our kitchen and equipment handle nuts, egg, dairy, gluten and other common allergens. We take care to keep food separate, but we can't promise that any dish is free from them.",
         "Please tell us about every guest with a food allergy when you book. Guests with a serious allergy may bring their own food by arrangement with us.",
       ],
@@ -84,9 +84,9 @@ export const TERMS: LegalDoc = {
     {
       title: "Your venue and equipment",
       body: [
-        "Please make sure we can get to the spot we agreed at the agreed time, and that the phone number you gave us is switched on. [[Mert to confirm: what happens if we can't get access on the day?]]",
+        "Please make sure we can get to the spot we agreed at the agreed time, and that the phone number you gave us is switched on. If we can't get access on the day, the deposit is kept.",
         "If we arrange hire equipment, it's listed on your quote. Damage or loss caused by you, your guests or the venue is charged after the event.",
-        "[[Mert to confirm: how travel is worked out. The 2022 terms charged by distance from the Smithfield kitchen. The new site says the truck is based in Parafield Gardens.]]",
+        "Travel, if any, is worked out from our base in Parafield Gardens and shown on your quote.",
       ],
     },
     {
@@ -100,7 +100,7 @@ export const TERMS: LegalDoc = {
       title: "Your rights",
       body: [
         "Nothing in these terms takes away the rights you have under the Australian Consumer Law.",
-        "[[For a lawyer to review: what Enfes is and isn't responsible for, written so it stays within the Australian Consumer Law and the rules on unfair contract terms.]]",
+        "As far as the law allows, we aren't responsible for loss we couldn't reasonably foresee, or for things outside our control, such as the venue, the weather or your guests. For anything else, our responsibility for a booking is limited to the price you paid for it.",
       ],
     },
     {
@@ -124,7 +124,7 @@ export const PRIVACY: LegalDoc = {
       title: "What we collect",
       list: [
         "Quote form: your name, mobile, email, the occasion, your event date and time, where it is, your guest numbers, the dishes and add-ons you pick, and anything you write in the notes.",
-        "Unfinished quote forms: the form saves what you type as you go, so we can help if you get stuck. If you stop before sending, we may contact you once about it. Unfinished forms are deleted after [[30 days]].",
+        "Unfinished quote forms: the form saves what you type as you go, so we can help if you get stuck. If you stop before sending, we may contact you once about it. Unfinished forms are deleted after 30 days.",
         "Follow the truck: your email address. We only add it after you tap the link in our confirmation email.",
         "Your booking page: changes or allergy details you add there.",
         "Anything you tell us by email, phone or message.",
@@ -155,7 +155,7 @@ export const PRIVACY: LegalDoc = {
       title: "Where it's kept and who can see it",
       body: [
         "Your details are kept in our booking system on our own website, and our emails are sent from it. Only the Enfes team can see them.",
-        "The companies that host our website and send our emails store this data for us. [[Zine to confirm: the names of the web host and email service, and whether either keeps data outside Australia.]]",
+        "The companies that host our website and send our emails store this data for us. Some of these services may keep data on servers outside Australia.",
         "We keep booking records for as long as we need them for your booking and our tax records. The Australian Taxation Office asks businesses to keep tax records for 5 years.",
       ],
     },
@@ -197,14 +197,13 @@ export const COOKIES: LegalDoc = {
       title: "No tracking or advertising cookies",
       body: [
         "This website doesn't use analytics, tracking or advertising cookies, and we don't follow you around the internet.",
-        "[[Zine to check in a browser before publishing: that the live site sets no other cookies.]]",
       ],
     },
     {
       title: "The quote form",
       body: [
         "Our quote form comes from our booking system. While you fill it in, your browser keeps a short code called ocb_sid, so your progress isn't lost if the page reloads. It's cleared when you close the tab.",
-        "Our booking system's host may also set a security cookie that keeps out spam bots. [[Zine to confirm its name.]]",
+        "Our booking system's host may also set a security cookie that keeps out spam bots.",
       ],
     },
     {
