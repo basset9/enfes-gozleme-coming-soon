@@ -1,6 +1,6 @@
 // Photo galleries for the catering landing pages. Real Enfes photos from Mert's
 // "Enfes Fixed (Dec 2026)" set, picked to match each page's topic. None of these is used
-// anywhere else on the site (one photo per place). Files: public/images/photos/lp-*.
+// anywhere else on the site (one photo per place). Files: src/assets/photos/lp-*.
 
 import type { GalleryPhoto } from "@/components/enfes/Lightbox";
 import type { CateringSlug } from "@/config/cateringPages";
