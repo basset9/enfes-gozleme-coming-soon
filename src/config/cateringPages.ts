@@ -67,7 +67,10 @@ export const CATERING_HUB: Omit<CateringPage, "related" | "cardText" | "navLabel
   kicker: "catering",
   h1: "Catering in Adelaide, cooked fresh on site",
   lead: `Hand-rolled Turkish gözleme, filled and cooked on the sac in front of your guests. Mini gözleme platters or a live gözleme station, for ${GUESTS}.`,
-  photo: { slot: "events-1.jpg", alt: "Enfes Gözleme cooking for a crowd at an Adelaide event" },
+  photo: {
+    slot: "landing-catering.jpg",
+    alt: "A table of Enfes gözleme platters shared by a group of guests",
+  },
   serviceType: "Catering",
   areaServed: ADELAIDE,
   sections: [
@@ -108,7 +111,10 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     kicker: "finger food",
     h1: "Finger food catering in Adelaide",
     lead: "Mini gözleme platters for birthdays, home parties, engagements and get-togethers. Hand-rolled, cooked fresh and easy to eat while your guests mingle.",
-    photo: { slot: "gozleme-cheese.jpg", alt: "Cheese gözleme cut and ready to share" },
+    photo: {
+      slot: "landing-finger-food.jpg",
+      alt: "Cheese and spinach gözleme cut into pieces, ready to share",
+    },
     serviceType: "Finger food catering",
     areaServed: ADELAIDE,
     sections: [
@@ -172,7 +178,7 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     h1: "Hire a gözleme food truck in Adelaide",
     lead: "The same gözleme that draws queues at Gluttony and the Royal Adelaide Show, cooked live at your event. Hand-rolled, cooked to order and 100% halal.",
     photo: {
-      slot: "events-3.jpg",
+      slot: "landing-food-truck.jpg",
       alt: "Guests queueing at the Enfes Gözleme stall at a festival",
     },
     serviceType: "Food truck hire",
@@ -232,7 +238,10 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     kicker: "weddings",
     h1: "Wedding catering with a gözleme food truck",
     lead: "Something your guests will talk about: hand-rolled Turkish gözleme, cooked fresh at your wedding. Halal, with vegetarian and vegan options for every guest.",
-    photo: { slot: "gallery-1.jpg", alt: "Freshly cooked gözleme from Enfes" },
+    photo: {
+      slot: "landing-weddings.jpg",
+      alt: "Four plates of Enfes gözleme and A.B. Kebab on a Turkish rug",
+    },
     serviceType: "Wedding catering",
     areaServed: ADELAIDE,
     sections: [
@@ -282,7 +291,10 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     kicker: "corporate",
     h1: "Corporate event catering in Adelaide",
     lead: "Hot food cooked on site for staff days, end-of-year parties, launches and community events. Trusted by the City of Adelaide, City of Onkaparinga, Royal Adelaide Hospital and SA Pathology.",
-    photo: { slot: "events-2.jpg", alt: "Enfes Gözleme serving a crowd at an outdoor event" },
+    photo: {
+      slot: "landing-corporate.jpg",
+      alt: "Guests eating at tables in front of the Enfes Gözleme stall",
+    },
     serviceType: "Corporate catering",
     areaServed: ADELAIDE,
     sections: [
@@ -335,7 +347,10 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     kicker: "northern adelaide",
     h1: "Catering across northern Adelaide and the Barossa",
     lead: "We’re based in Parafield Gardens, so the northern suburbs and the Barossa are close to home. Hand-rolled gözleme, cooked fresh at your party, wedding or community event.",
-    photo: { slot: "events-4.jpg", alt: "Enfes Gözleme at an outdoor event in South Australia" },
+    photo: {
+      slot: "landing-barossa.jpg",
+      alt: "Families ordering at the Enfes Gözleme stall at an outdoor event in South Australia",
+    },
     serviceType: "Catering",
     areaServed: [
       "Parafield Gardens",

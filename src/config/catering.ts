@@ -6,7 +6,12 @@ export const CATERING_SPLIT = {
   text: "Mini gözleme platters and a live gözleme station for weddings, birthdays, offices and big crowds, 20 to 300+ guests.",
   button: "Get a catering quote",
   /** Photos for the carousel, from /public/images. */
-  photos: ["gozleme-cheese.jpg", "griddle.jpg", "card-hand-rolled.jpg", "events-1.jpg"],
+  photos: [
+    "catering-feast.jpg",
+    "catering-griddle.jpg",
+    "catering-spread.jpg",
+    "catering-stall.jpg",
+  ],
 };
 
 export const CATERING_CARDS = [
@@ -14,9 +19,15 @@ export const CATERING_CARDS = [
     title: "Gözleme",
     text: "Mix and match Cheese & Spinach, Spiced Lamb, Chicken & Mushroom, Vegan, Triple Cheese, Turkish Sausage (Sucuk).",
     photos: [
-      { slot: "gozleme-cheese.jpg", alt: "Gözleme ready to share at your event" },
-      { slot: "sac-final.png", alt: "Golden gözleme stacked and ready to serve" },
-      { slot: "card-hand-rolled.jpg", alt: "Enfes gözleme cooking on the grill" },
+      {
+        slot: "card-gozleme-spinach.jpg",
+        alt: "Cheese and spinach gözleme with a lemon wedge and chilli sauce",
+      },
+      {
+        slot: "card-gozleme-lamb.jpg",
+        alt: "Spiced lamb gözleme cut into pieces with a drizzle of sauce",
+      },
+      { slot: "card-gozleme-cheese.jpg", alt: "Cheese gözleme fresh off the grill" },
     ],
     label: "Hand-rolled. Made to share.",
     linkText: "Explore gözleme catering",
@@ -25,10 +36,18 @@ export const CATERING_CARDS = [
   {
     title: "A.B. Kebab",
     text: "Chicken, or Lamb & Chicken Mix.",
-    photos: [] as { slot: string; alt: string }[],
+    photos: [
+      {
+        slot: "card-ab-kebab.jpg",
+        alt: "A.B. Kebab: hot chips loaded with kebab, yoghurt and sauces",
+      },
+      {
+        slot: "card-ab-kebab-stall.jpg",
+        alt: "A.B. Kebab held up in front of the Enfes Gözleme stall",
+      },
+    ] as { slot: string; alt: string }[],
     label: "A crowd favourite.",
     linkText: "Explore food truck hire",
     path: "/catering/food-truck-hire-adelaide" as const,
   },
 ];
-
