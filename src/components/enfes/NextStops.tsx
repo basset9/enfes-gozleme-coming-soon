@@ -162,6 +162,7 @@ function PhotoRow({ photos, reverse }: { photos: string[]; reverse?: boolean }) 
             <Photo
               slot={p}
               alt={i < photos.length ? "Enfes at a past festival" : ""}
+              sizes="(min-width: 768px) 320px, 256px"
               className="h-full w-full object-cover"
             />
           </li>
