@@ -127,91 +127,91 @@
   },
   "events-1.jpg": {
     "src": "/images/photos/events-1-800.webp",
-    "srcSet": "/images/photos/events-1-400.webp 400w, /images/photos/events-1-800.webp 800w, /images/photos/events-1-1200.webp 1200w",
+    "srcSet": "/images/photos/events-1-400.webp 400w, /images/photos/events-1-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "events-2.jpg": {
     "src": "/images/photos/events-2-800.webp",
-    "srcSet": "/images/photos/events-2-400.webp 400w, /images/photos/events-2-800.webp 800w, /images/photos/events-2-1200.webp 1200w",
+    "srcSet": "/images/photos/events-2-400.webp 400w, /images/photos/events-2-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "events-3.jpg": {
     "src": "/images/photos/events-3-800.webp",
-    "srcSet": "/images/photos/events-3-400.webp 400w, /images/photos/events-3-800.webp 800w, /images/photos/events-3-1200.webp 1200w",
+    "srcSet": "/images/photos/events-3-400.webp 400w, /images/photos/events-3-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "events-4.jpg": {
     "src": "/images/photos/events-4-800.webp",
-    "srcSet": "/images/photos/events-4-400.webp 400w, /images/photos/events-4-800.webp 800w, /images/photos/events-4-1200.webp 1200w",
+    "srcSet": "/images/photos/events-4-400.webp 400w, /images/photos/events-4-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "events-5.jpg": {
     "src": "/images/photos/events-5-800.webp",
-    "srcSet": "/images/photos/events-5-400.webp 400w, /images/photos/events-5-800.webp 800w, /images/photos/events-5-1200.webp 1200w",
+    "srcSet": "/images/photos/events-5-400.webp 400w, /images/photos/events-5-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "events-6.jpg": {
     "src": "/images/photos/events-6-800.webp",
-    "srcSet": "/images/photos/events-6-400.webp 400w, /images/photos/events-6-800.webp 800w, /images/photos/events-6-1200.webp 1200w",
+    "srcSet": "/images/photos/events-6-400.webp 400w, /images/photos/events-6-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "events-7.jpg": {
     "src": "/images/photos/events-7-800.webp",
-    "srcSet": "/images/photos/events-7-400.webp 400w, /images/photos/events-7-800.webp 800w, /images/photos/events-7-1200.webp 1200w",
+    "srcSet": "/images/photos/events-7-400.webp 400w, /images/photos/events-7-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "events-8.jpg": {
     "src": "/images/photos/events-8-800.webp",
-    "srcSet": "/images/photos/events-8-400.webp 400w, /images/photos/events-8-800.webp 800w, /images/photos/events-8-1200.webp 1200w",
+    "srcSet": "/images/photos/events-8-400.webp 400w, /images/photos/events-8-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "events-9.jpg": {
     "src": "/images/photos/events-9-800.webp",
-    "srcSet": "/images/photos/events-9-400.webp 400w, /images/photos/events-9-800.webp 800w, /images/photos/events-9-1200.webp 1200w",
+    "srcSet": "/images/photos/events-9-400.webp 400w, /images/photos/events-9-800.webp 800w",
     "width": 800,
     "height": 560
   },
   "insta-1.jpg": {
     "src": "/images/photos/insta-1-800.webp",
-    "srcSet": "/images/photos/insta-1-400.webp 400w, /images/photos/insta-1-800.webp 800w, /images/photos/insta-1-1200.webp 1200w",
+    "srcSet": "/images/photos/insta-1-400.webp 400w, /images/photos/insta-1-800.webp 800w",
     "width": 800,
     "height": 800
   },
   "insta-2.jpg": {
     "src": "/images/photos/insta-2-800.webp",
-    "srcSet": "/images/photos/insta-2-400.webp 400w, /images/photos/insta-2-800.webp 800w, /images/photos/insta-2-1200.webp 1200w",
+    "srcSet": "/images/photos/insta-2-400.webp 400w, /images/photos/insta-2-800.webp 800w",
     "width": 800,
     "height": 800
   },
   "insta-3.jpg": {
     "src": "/images/photos/insta-3-800.webp",
-    "srcSet": "/images/photos/insta-3-400.webp 400w, /images/photos/insta-3-800.webp 800w, /images/photos/insta-3-1200.webp 1200w",
+    "srcSet": "/images/photos/insta-3-400.webp 400w, /images/photos/insta-3-800.webp 800w",
     "width": 800,
     "height": 800
   },
   "insta-4.jpg": {
     "src": "/images/photos/insta-4-800.webp",
-    "srcSet": "/images/photos/insta-4-400.webp 400w, /images/photos/insta-4-800.webp 800w, /images/photos/insta-4-1200.webp 1200w",
+    "srcSet": "/images/photos/insta-4-400.webp 400w, /images/photos/insta-4-800.webp 800w",
     "width": 800,
     "height": 800
   },
   "insta-5.jpg": {
     "src": "/images/photos/insta-5-800.webp",
-    "srcSet": "/images/photos/insta-5-400.webp 400w, /images/photos/insta-5-800.webp 800w, /images/photos/insta-5-1200.webp 1200w",
+    "srcSet": "/images/photos/insta-5-400.webp 400w, /images/photos/insta-5-800.webp 800w",
     "width": 800,
     "height": 800
   },
   "insta-6.jpg": {
     "src": "/images/photos/insta-6-800.webp",
-    "srcSet": "/images/photos/insta-6-400.webp 400w, /images/photos/insta-6-800.webp 800w, /images/photos/insta-6-1200.webp 1200w",
+    "srcSet": "/images/photos/insta-6-400.webp 400w, /images/photos/insta-6-800.webp 800w",
     "width": 800,
     "height": 800
   },
@@ -241,37 +241,37 @@
   },
   "card-gozleme-spinach.jpg": {
     "src": "/images/photos/card-gozleme-spinach-800.webp",
-    "srcSet": "/images/photos/card-gozleme-spinach-400.webp 400w, /images/photos/card-gozleme-spinach-800.webp 800w, /images/photos/card-gozleme-spinach-1200.webp 1200w",
+    "srcSet": "/images/photos/card-gozleme-spinach-400.webp 400w, /images/photos/card-gozleme-spinach-800.webp 800w",
     "width": 800,
     "height": 500
   },
   "card-gozleme-lamb.jpg": {
     "src": "/images/photos/card-gozleme-lamb-800.webp",
-    "srcSet": "/images/photos/card-gozleme-lamb-400.webp 400w, /images/photos/card-gozleme-lamb-800.webp 800w, /images/photos/card-gozleme-lamb-1200.webp 1200w",
+    "srcSet": "/images/photos/card-gozleme-lamb-400.webp 400w, /images/photos/card-gozleme-lamb-800.webp 800w",
     "width": 800,
     "height": 500
   },
   "card-gozleme-cheese.jpg": {
     "src": "/images/photos/card-gozleme-cheese-800.webp",
-    "srcSet": "/images/photos/card-gozleme-cheese-400.webp 400w, /images/photos/card-gozleme-cheese-800.webp 800w, /images/photos/card-gozleme-cheese-1200.webp 1200w",
+    "srcSet": "/images/photos/card-gozleme-cheese-400.webp 400w, /images/photos/card-gozleme-cheese-800.webp 800w",
     "width": 800,
     "height": 500
   },
   "card-ab-kebab.jpg": {
     "src": "/images/photos/card-ab-kebab-800.webp",
-    "srcSet": "/images/photos/card-ab-kebab-400.webp 400w, /images/photos/card-ab-kebab-800.webp 800w, /images/photos/card-ab-kebab-1200.webp 1200w",
+    "srcSet": "/images/photos/card-ab-kebab-400.webp 400w, /images/photos/card-ab-kebab-800.webp 800w",
     "width": 800,
     "height": 500
   },
   "card-ab-kebab-stall.jpg": {
     "src": "/images/photos/card-ab-kebab-stall-800.webp",
-    "srcSet": "/images/photos/card-ab-kebab-stall-400.webp 400w, /images/photos/card-ab-kebab-stall-800.webp 800w, /images/photos/card-ab-kebab-stall-1200.webp 1200w",
+    "srcSet": "/images/photos/card-ab-kebab-stall-400.webp 400w, /images/photos/card-ab-kebab-stall-800.webp 800w",
     "width": 800,
     "height": 500
   },
   "quote-stall.jpg": {
     "src": "/images/photos/quote-stall-800.webp",
-    "srcSet": "/images/photos/quote-stall-400.webp 400w, /images/photos/quote-stall-800.webp 800w, /images/photos/quote-stall-1200.webp 1200w",
+    "srcSet": "/images/photos/quote-stall-400.webp 400w, /images/photos/quote-stall-800.webp 800w",
     "width": 800,
     "height": 800
   },
@@ -325,7 +325,7 @@
   },
   "events-10.jpg": {
     "src": "/images/photos/events-10-800.webp",
-    "srcSet": "/images/photos/events-10-400.webp 400w, /images/photos/events-10-800.webp 800w, /images/photos/events-10-1200.webp 1200w",
+    "srcSet": "/images/photos/events-10-400.webp 400w, /images/photos/events-10-800.webp 800w",
     "width": 800,
     "height": 560
   }
