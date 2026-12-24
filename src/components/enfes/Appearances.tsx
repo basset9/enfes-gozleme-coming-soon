@@ -1,4 +1,64 @@
 import { PAST_EVENTS, PRESS_LOGOS, type PastEvent } from "@/config/pastEvents";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { X } from "lucide-react";
+import reporterPhoto from "@/assets/media/enfes-festival-interview.jpg.asset.json";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+function ReporterPhoto({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const pinned = useRef(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  };
+  useEffect(() => () => cancelClose(), []);
+  const leave = () => {
+    cancelClose();
+    if (!pinned.current) closeTimer.current = setTimeout(() => setOpen(false), 180);
+  };
+  const changeOpen = (value: boolean) => {
+    cancelClose();
+    pinned.current = value;
+    setOpen(value);
+  };
+  return (
+    <Popover open={open} onOpenChange={changeOpen}>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          aria-label="See Mert with the 7NEWS reporter"
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "mouse") return;
+            cancelClose();
+            setOpen(true);
+          }}
+          onPointerLeave={leave}
+          onClick={(event) => {
+            event.preventDefault();
+            changeOpen(true);
+          }}
+          className="flex h-full max-w-full cursor-pointer items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        >
+          {children}
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        aria-label="Mert with the 7NEWS reporter"
+        sideOffset={8}
+        onOpenAutoFocus={(event) => event.preventDefault()}
+        onPointerEnter={cancelClose}
+        onPointerLeave={leave}
+        className="z-[95] w-[min(340px,calc(100vw-32px))] rounded-3xl border-2 border-ink bg-cream p-3 text-ink shadow-[5px_5px_0_var(--coral)]"
+      >
+        <figure>
+          <img src={reporterPhoto.url} alt="Mert beside a reporter holding a 7NEWS microphone at the Enfes stall" width={768} height={768} className="aspect-square w-full rounded-2xl object-cover" />
+          <figcaption className="px-2 pb-1 pt-3 text-center font-display text-lg">Mert with the 7NEWS reporter</figcaption>
+        </figure>
+        <button type="button" aria-label="Close reporter photo" onClick={() => changeOpen(false)} className="round-btn absolute right-5 top-5 h-9 w-9 bg-cream text-ink"><X size={18} /></button>
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 /** Every "As seen at" logo gets the same visual weight: a wide logo is shorter, a tall one taller. */
 const PRESS_AREA = 5600;
@@ -23,7 +83,9 @@ function Appearance({ item, press = false }: { item: PastEvent; press?: boolean 
   return (
     <li className="flex min-w-0 flex-col items-center gap-3 text-center">
       <div className="flex h-20 w-full items-center justify-center">
-        {item.href ? (
+        {press && item.name === "7NEWS" ? (
+          <ReporterPhoto>{visual}</ReporterPhoto>
+        ) : item.href ? (
           <a href={item.href} target="_blank" rel="noopener noreferrer" className="flex h-full max-w-full items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
             {visual}
           </a>
