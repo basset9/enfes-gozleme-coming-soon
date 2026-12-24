@@ -12,13 +12,8 @@ import { Photo } from "./Photo";
 export function CateringSplit() {
   const photos = CATERING_SPLIT.photos;
   const [index, setIndex] = useState(0);
-  // Only download the photo on show and the next one, not all four at once.
-  const [ready, setReady] = useState(() => new Set([0, 1 % photos.length]));
-  const go = (d: number) => {
-    const next = (index + d + photos.length) % photos.length;
-    setIndex(next);
-    setReady((r) => new Set([...r, next, (next + 1) % photos.length]));
-  };
+  // All four photos load (lazily) up front, so the next one is there before it is shown.
+  const go = (d: number) => setIndex((index + d + photos.length) % photos.length);
 
   return (
     <>
@@ -34,13 +29,11 @@ export function CateringSplit() {
               style={{ opacity: i === index ? 1 : 0 }}
               aria-hidden={i !== index}
             >
-              {ready.has(i) && (
-                <Photo
-                  slot={p}
-                  alt={`Catering photo ${i + 1} of ${photos.length}`}
-                  className="h-full w-full object-cover"
-                />
-              )}
+              <Photo
+                slot={p}
+                alt={`Catering photo ${i + 1} of ${photos.length}`}
+                className="h-full w-full object-cover"
+              />
             </div>
           ))}
           <div className="absolute bottom-5 left-5 flex gap-3">

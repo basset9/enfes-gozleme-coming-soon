@@ -16,6 +16,7 @@ import { Navbar } from "@/components/enfes/Navbar";
 import { Footer } from "@/components/enfes/Footer";
 import { BackToTop } from "@/components/enfes/BackToTop";
 import { QuotePopup } from "@/components/enfes/QuotePopup";
+import { WarmImages } from "@/components/enfes/WarmImages";
 
 function NotFoundComponent() {
   return (
@@ -146,6 +147,7 @@ function RootComponent() {
       <Footer />
       <BackToTop />
       <QuotePopup />
+      <WarmImages />
     </QueryClientProvider>
   );
 }
