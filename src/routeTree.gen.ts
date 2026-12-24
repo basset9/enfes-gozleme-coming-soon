@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CateringIndexRouteImport } from './routes/catering.index'
 import { Route as CateringCorporateEventsAdelaideRouteImport } from './routes/catering.corporate-events-adelaide'
 import { Route as CateringFingerFoodAdelaideRouteImport } from './routes/catering.finger-food-adelaide'
@@ -24,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OurStoryRoute = OurStoryRouteImport.update({
   id: '/our-story',
   path: '/our-story',
@@ -32,6 +39,11 @@ const OurStoryRoute = OurStoryRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CateringIndexRoute = CateringIndexRouteImport.update({
@@ -72,8 +84,10 @@ const CateringWeddingsAdelaideRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cookies': typeof CookiesRoute
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
   '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
   '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
@@ -83,8 +97,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cookies': typeof CookiesRoute
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
   '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
   '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
@@ -95,8 +111,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cookies': typeof CookiesRoute
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
   '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
   '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
@@ -108,8 +126,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cookies'
     | '/our-story'
     | '/privacy'
+    | '/terms'
     | '/catering/corporate-events-adelaide'
     | '/catering/finger-food-adelaide'
     | '/catering/food-truck-hire-adelaide'
@@ -119,8 +139,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cookies'
     | '/our-story'
     | '/privacy'
+    | '/terms'
     | '/catering/corporate-events-adelaide'
     | '/catering/finger-food-adelaide'
     | '/catering/food-truck-hire-adelaide'
@@ -130,8 +152,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/cookies'
     | '/our-story'
     | '/privacy'
+    | '/terms'
     | '/catering/corporate-events-adelaide'
     | '/catering/finger-food-adelaide'
     | '/catering/food-truck-hire-adelaide'
@@ -142,8 +166,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CookiesRoute: typeof CookiesRoute
   OurStoryRoute: typeof OurStoryRoute
   PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   CateringCorporateEventsAdelaideRoute: typeof CateringCorporateEventsAdelaideRoute
   CateringFingerFoodAdelaideRoute: typeof CateringFingerFoodAdelaideRoute
   CateringFoodTruckHireAdelaideRoute: typeof CateringFoodTruckHireAdelaideRoute
@@ -161,6 +187,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/our-story': {
       id: '/our-story'
       path: '/our-story'
@@ -173,6 +206,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catering/': {
@@ -222,8 +262,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CookiesRoute: CookiesRoute,
   OurStoryRoute: OurStoryRoute,
   PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   CateringCorporateEventsAdelaideRoute: CateringCorporateEventsAdelaideRoute,
   CateringFingerFoodAdelaideRoute: CateringFingerFoodAdelaideRoute,
   CateringFoodTruckHireAdelaideRoute: CateringFoodTruckHireAdelaideRoute,

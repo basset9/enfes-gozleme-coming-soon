@@ -9,4 +9,6 @@
   <url><loc>https://enfes.com.au/catering/northern-adelaide-barossa</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://enfes.com.au/our-story</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://enfes.com.au/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://enfes.com.au/terms</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://enfes.com.au/cookies</loc><changefreq>yearly</changefreq><priority>0.1</priority></url>
 </urlset>
