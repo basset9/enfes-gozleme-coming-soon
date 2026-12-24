@@ -65,7 +65,17 @@ export function Footer() {
           <p>
             © 2026 {SITE.legalName}. All rights reserved. ABN {SITE.abn}
           </p>
-          <p>Website by FoodTrucker</p>
+          <p>
+            Website by{" "}
+            <a
+              href="https://foodtrucker.com.au/marketing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              FoodTrucker
+            </a>
+          </p>
         </div>
       </div>
       <DoodleField
