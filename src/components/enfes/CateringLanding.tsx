@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Expand } from "lucide-react";
 
 import { RegularAppearances } from "@/components/enfes/Appearances";
+import { GalleryDialog, type GalleryPhoto } from "@/components/enfes/Lightbox";
+import { PAST_EVENTS, PRESS_LOGOS, type PastEvent } from "@/config/pastEvents";
 import { Doodle } from "@/components/enfes/Doodle";
 import { Photo } from "@/components/enfes/Photo";
 import {
@@ -100,6 +103,144 @@ export function cateringHead(page: PageLike, isHub = false) {
   };
 }
 
+const CLIENTS = PAST_EVENTS.filter((e) => e.catering);
+const PROOF = [
+  "Gluttony 2020–2025",
+  "Lucky Dumpling Market 2019–2024",
+  "Royal Adelaide Show",
+  "20 to 300+ guests",
+  "100% halal",
+];
+
+function LogoImg({ item, height }: { item: PastEvent; height: number }) {
+  if (!item.logo) return <span className="font-display text-lg text-ink">{item.name}</span>;
+  return (
+    <img
+      src={item.logo.src}
+      alt={item.name}
+      width={item.logo.width}
+      height={item.logo.height}
+      loading="lazy"
+      decoding="async"
+      style={{ height }}
+      className="w-auto max-w-[9rem] object-contain"
+    />
+  );
+}
+
+/** Right under the hero: who has booked us, where we've been seen, and the quick facts. */
+function TrustBand() {
+  return (
+    <section aria-labelledby="trust-heading" className="border-b border-ink/10 bg-white px-6 py-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 id="trust-heading" className="sr-only">
+          Trusted by Adelaide organisations and festivals
+        </h2>
+        <ul className="flex flex-wrap justify-center gap-2" aria-label="At a glance">
+          {PROOF.map((p) => (
+            <li
+              key={p}
+              className="rounded-full border border-coral/40 bg-cream-light px-4 py-1.5 text-sm font-semibold text-ink"
+            >
+              {p}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 grid items-center gap-8 md:grid-cols-[1.6fr_1fr]">
+          <div>
+            <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-coral-dark md:text-left">
+              Catering for
+            </p>
+            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 md:justify-start">
+              {CLIENTS.map((c) => (
+                <li key={c.name}>
+                  <LogoImg item={c} height={40} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-coral-dark md:text-left">
+              As seen at
+            </p>
+            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 md:justify-start">
+              {PRESS_LOGOS.map((c) => (
+                <li key={c.name}>
+                  <LogoImg item={c} height={36} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Photo grid; any photo opens the full-screen viewer at that photo. */
+function LandingGallery({ photos, heading }: { photos: GalleryPhoto[]; heading: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <section aria-labelledby="landing-gallery" className="px-6 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <p className="font-script text-center text-3xl text-coral">see it in pictures</p>
+        <h2
+          id="landing-gallery"
+          className="font-display mt-1 text-center text-3xl text-ink md:text-4xl"
+        >
+          {heading}
+        </h2>
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {photos.map((photo, i) => (
+            <li
+              key={photo.slot}
+              className={
+                i === 0
+                  ? "col-span-2 row-span-2"
+                  : i === photos.length - 1 && photos.length % 2 === 0
+                    ? "col-span-2"
+                    : undefined
+              }
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                aria-label={`Open photo: ${photo.alt}`}
+                className="group relative block h-full w-full overflow-hidden rounded-2xl"
+              >
+                <Photo
+                  slot={photo.slot}
+                  alt={photo.alt}
+                  sizes={
+                    i === 0 ? "(max-width: 767px) 100vw, 600px" : "(max-width: 767px) 50vw, 300px"
+                  }
+                  className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                    i === photos.length - 1 && i > 0 && photos.length % 2 === 0
+                      ? "aspect-[2/1]"
+                      : "aspect-square"
+                  }`}
+                />
+                <span className="round-btn absolute bottom-3 right-3 h-9 w-9 bg-cream/90 text-ink opacity-0 transition-opacity group-hover:opacity-100">
+                  <Expand size={16} aria-hidden="true" />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {open !== null && (
+        <GalleryDialog
+          photos={photos}
+          index={open}
+          onIndex={setOpen}
+          onClose={() => setOpen(null)}
+          contain
+        />
+      )}
+    </section>
+  );
+}
+
 function QuoteButton({ light = false }: { light?: boolean }) {
   return (
     <a
@@ -170,10 +311,18 @@ type LandingProps = {
   };
   /** The hub lists every service page; a service page lists its related pages. */
   related: CateringSlug[];
+  gallery: GalleryPhoto[];
+  galleryHeading: string;
   isHub?: boolean;
 };
 
-export function CateringLanding({ page, related, isHub = false }: LandingProps) {
+export function CateringLanding({
+  page,
+  related,
+  gallery,
+  galleryHeading,
+  isHub = false,
+}: LandingProps) {
   return (
     <main id="main-content" className="bg-cream-light text-ink">
       <header className="relative overflow-hidden bg-coral px-6 pb-14 pt-52 text-cream-light md:pb-20 md:pt-56">
@@ -225,6 +374,10 @@ export function CateringLanding({ page, related, isHub = false }: LandingProps) 
           </figure>
         </div>
       </header>
+
+      <TrustBand />
+
+      <LandingGallery photos={gallery} heading={galleryHeading} />
 
       <div className="mx-auto max-w-3xl px-6 py-16 md:py-20">
         {page.sections.map((section) => (

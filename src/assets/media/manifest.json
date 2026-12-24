@@ -328,5 +328,293 @@
     "srcSet": "/images/photos/events-10-400.webp 400w, /images/photos/events-10-800.webp 800w",
     "width": 800,
     "height": 560
+  },
+  "lp-finger-food-1.jpg": {
+    "src": "/images/photos/lp-finger-food-1-800.webp",
+    "srcSet": "/images/photos/lp-finger-food-1-400.webp 400w, /images/photos/lp-finger-food-1-800.webp 799w, /images/photos/lp-finger-food-1-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-finger-food-2.jpg": {
+    "src": "/images/photos/lp-finger-food-2-800.webp",
+    "srcSet": "/images/photos/lp-finger-food-2-400.webp 400w, /images/photos/lp-finger-food-2-800.webp 800w, /images/photos/lp-finger-food-2-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-finger-food-3.jpg": {
+    "src": "/images/photos/lp-finger-food-3-800.webp",
+    "srcSet": "/images/photos/lp-finger-food-3-400.webp 400w, /images/photos/lp-finger-food-3-800.webp 800w, /images/photos/lp-finger-food-3-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-finger-food-4.jpg": {
+    "src": "/images/photos/lp-finger-food-4-800.webp",
+    "srcSet": "/images/photos/lp-finger-food-4-400.webp 400w, /images/photos/lp-finger-food-4-800.webp 799w, /images/photos/lp-finger-food-4-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-finger-food-5.jpg": {
+    "src": "/images/photos/lp-finger-food-5-800.webp",
+    "srcSet": "/images/photos/lp-finger-food-5-400.webp 400w, /images/photos/lp-finger-food-5-800.webp 799w, /images/photos/lp-finger-food-5-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-finger-food-6.jpg": {
+    "src": "/images/photos/lp-finger-food-6-800.webp",
+    "srcSet": "/images/photos/lp-finger-food-6-400.webp 400w, /images/photos/lp-finger-food-6-800.webp 799w, /images/photos/lp-finger-food-6-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-finger-food-7.jpg": {
+    "src": "/images/photos/lp-finger-food-7-800.webp",
+    "srcSet": "/images/photos/lp-finger-food-7-400.webp 400w, /images/photos/lp-finger-food-7-800.webp 799w, /images/photos/lp-finger-food-7-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-finger-food-8.jpg": {
+    "src": "/images/photos/lp-finger-food-8-800.webp",
+    "srcSet": "/images/photos/lp-finger-food-8-400.webp 400w, /images/photos/lp-finger-food-8-800.webp 800w, /images/photos/lp-finger-food-8-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-food-truck-1.jpg": {
+    "src": "/images/photos/lp-food-truck-1-800.webp",
+    "srcSet": "/images/photos/lp-food-truck-1-400.webp 400w, /images/photos/lp-food-truck-1-800.webp 799w, /images/photos/lp-food-truck-1-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-food-truck-2.jpg": {
+    "src": "/images/photos/lp-food-truck-2-800.webp",
+    "srcSet": "/images/photos/lp-food-truck-2-400.webp 400w, /images/photos/lp-food-truck-2-800.webp 799w, /images/photos/lp-food-truck-2-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-food-truck-3.jpg": {
+    "src": "/images/photos/lp-food-truck-3-800.webp",
+    "srcSet": "/images/photos/lp-food-truck-3-400.webp 400w, /images/photos/lp-food-truck-3-800.webp 799w, /images/photos/lp-food-truck-3-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-food-truck-4.jpg": {
+    "src": "/images/photos/lp-food-truck-4-800.webp",
+    "srcSet": "/images/photos/lp-food-truck-4-400.webp 400w, /images/photos/lp-food-truck-4-800.webp 799w, /images/photos/lp-food-truck-4-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-food-truck-5.jpg": {
+    "src": "/images/photos/lp-food-truck-5-800.webp",
+    "srcSet": "/images/photos/lp-food-truck-5-400.webp 400w, /images/photos/lp-food-truck-5-800.webp 799w, /images/photos/lp-food-truck-5-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-food-truck-6.jpg": {
+    "src": "/images/photos/lp-food-truck-6-800.webp",
+    "srcSet": "/images/photos/lp-food-truck-6-400.webp 400w, /images/photos/lp-food-truck-6-800.webp 799w, /images/photos/lp-food-truck-6-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-food-truck-7.jpg": {
+    "src": "/images/photos/lp-food-truck-7-800.webp",
+    "srcSet": "/images/photos/lp-food-truck-7-400.webp 400w, /images/photos/lp-food-truck-7-800.webp 799w, /images/photos/lp-food-truck-7-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-food-truck-8.jpg": {
+    "src": "/images/photos/lp-food-truck-8-800.webp",
+    "srcSet": "/images/photos/lp-food-truck-8-400.webp 400w, /images/photos/lp-food-truck-8-800.webp 800w, /images/photos/lp-food-truck-8-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-weddings-1.jpg": {
+    "src": "/images/photos/lp-weddings-1-800.webp",
+    "srcSet": "/images/photos/lp-weddings-1-400.webp 400w, /images/photos/lp-weddings-1-800.webp 800w, /images/photos/lp-weddings-1-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-weddings-2.jpg": {
+    "src": "/images/photos/lp-weddings-2-800.webp",
+    "srcSet": "/images/photos/lp-weddings-2-400.webp 400w, /images/photos/lp-weddings-2-800.webp 800w, /images/photos/lp-weddings-2-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-weddings-3.jpg": {
+    "src": "/images/photos/lp-weddings-3-800.webp",
+    "srcSet": "/images/photos/lp-weddings-3-400.webp 400w, /images/photos/lp-weddings-3-800.webp 800w, /images/photos/lp-weddings-3-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-weddings-4.jpg": {
+    "src": "/images/photos/lp-weddings-4-800.webp",
+    "srcSet": "/images/photos/lp-weddings-4-400.webp 400w, /images/photos/lp-weddings-4-800.webp 799w, /images/photos/lp-weddings-4-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-weddings-5.jpg": {
+    "src": "/images/photos/lp-weddings-5-800.webp",
+    "srcSet": "/images/photos/lp-weddings-5-400.webp 400w, /images/photos/lp-weddings-5-800.webp 799w, /images/photos/lp-weddings-5-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-weddings-6.jpg": {
+    "src": "/images/photos/lp-weddings-6-800.webp",
+    "srcSet": "/images/photos/lp-weddings-6-400.webp 400w, /images/photos/lp-weddings-6-800.webp 800w, /images/photos/lp-weddings-6-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-weddings-7.jpg": {
+    "src": "/images/photos/lp-weddings-7-800.webp",
+    "srcSet": "/images/photos/lp-weddings-7-400.webp 400w, /images/photos/lp-weddings-7-800.webp 800w, /images/photos/lp-weddings-7-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-weddings-8.jpg": {
+    "src": "/images/photos/lp-weddings-8-800.webp",
+    "srcSet": "/images/photos/lp-weddings-8-400.webp 400w, /images/photos/lp-weddings-8-800.webp 800w, /images/photos/lp-weddings-8-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-corporate-1.jpg": {
+    "src": "/images/photos/lp-corporate-1-800.webp",
+    "srcSet": "/images/photos/lp-corporate-1-400.webp 400w, /images/photos/lp-corporate-1-800.webp 800w, /images/photos/lp-corporate-1-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-corporate-2.jpg": {
+    "src": "/images/photos/lp-corporate-2-800.webp",
+    "srcSet": "/images/photos/lp-corporate-2-400.webp 400w, /images/photos/lp-corporate-2-800.webp 799w, /images/photos/lp-corporate-2-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-corporate-3.jpg": {
+    "src": "/images/photos/lp-corporate-3-800.webp",
+    "srcSet": "/images/photos/lp-corporate-3-400.webp 400w, /images/photos/lp-corporate-3-800.webp 800w, /images/photos/lp-corporate-3-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-corporate-4.jpg": {
+    "src": "/images/photos/lp-corporate-4-800.webp",
+    "srcSet": "/images/photos/lp-corporate-4-400.webp 400w, /images/photos/lp-corporate-4-800.webp 800w, /images/photos/lp-corporate-4-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-corporate-5.jpg": {
+    "src": "/images/photos/lp-corporate-5-800.webp",
+    "srcSet": "/images/photos/lp-corporate-5-400.webp 400w, /images/photos/lp-corporate-5-800.webp 799w, /images/photos/lp-corporate-5-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-corporate-6.jpg": {
+    "src": "/images/photos/lp-corporate-6-800.webp",
+    "srcSet": "/images/photos/lp-corporate-6-400.webp 400w, /images/photos/lp-corporate-6-800.webp 799w, /images/photos/lp-corporate-6-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-corporate-7.jpg": {
+    "src": "/images/photos/lp-corporate-7-800.webp",
+    "srcSet": "/images/photos/lp-corporate-7-400.webp 400w, /images/photos/lp-corporate-7-800.webp 799w, /images/photos/lp-corporate-7-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-corporate-8.jpg": {
+    "src": "/images/photos/lp-corporate-8-800.webp",
+    "srcSet": "/images/photos/lp-corporate-8-400.webp 400w, /images/photos/lp-corporate-8-800.webp 800w, /images/photos/lp-corporate-8-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-barossa-1.jpg": {
+    "src": "/images/photos/lp-barossa-1-800.webp",
+    "srcSet": "/images/photos/lp-barossa-1-400.webp 400w, /images/photos/lp-barossa-1-800.webp 800w, /images/photos/lp-barossa-1-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-barossa-2.jpg": {
+    "src": "/images/photos/lp-barossa-2-800.webp",
+    "srcSet": "/images/photos/lp-barossa-2-400.webp 400w, /images/photos/lp-barossa-2-800.webp 800w, /images/photos/lp-barossa-2-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-barossa-3.jpg": {
+    "src": "/images/photos/lp-barossa-3-800.webp",
+    "srcSet": "/images/photos/lp-barossa-3-400.webp 400w, /images/photos/lp-barossa-3-800.webp 799w, /images/photos/lp-barossa-3-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-barossa-4.jpg": {
+    "src": "/images/photos/lp-barossa-4-800.webp",
+    "srcSet": "/images/photos/lp-barossa-4-400.webp 400w, /images/photos/lp-barossa-4-800.webp 800w, /images/photos/lp-barossa-4-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-barossa-5.jpg": {
+    "src": "/images/photos/lp-barossa-5-800.webp",
+    "srcSet": "/images/photos/lp-barossa-5-400.webp 400w, /images/photos/lp-barossa-5-800.webp 800w, /images/photos/lp-barossa-5-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-barossa-6.jpg": {
+    "src": "/images/photos/lp-barossa-6-800.webp",
+    "srcSet": "/images/photos/lp-barossa-6-400.webp 400w, /images/photos/lp-barossa-6-800.webp 800w, /images/photos/lp-barossa-6-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-barossa-7.jpg": {
+    "src": "/images/photos/lp-barossa-7-800.webp",
+    "srcSet": "/images/photos/lp-barossa-7-400.webp 400w, /images/photos/lp-barossa-7-800.webp 800w, /images/photos/lp-barossa-7-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-barossa-8.jpg": {
+    "src": "/images/photos/lp-barossa-8-800.webp",
+    "srcSet": "/images/photos/lp-barossa-8-400.webp 400w, /images/photos/lp-barossa-8-800.webp 800w, /images/photos/lp-barossa-8-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-catering-1.jpg": {
+    "src": "/images/photos/lp-catering-1-800.webp",
+    "srcSet": "/images/photos/lp-catering-1-400.webp 400w, /images/photos/lp-catering-1-800.webp 799w, /images/photos/lp-catering-1-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-catering-2.jpg": {
+    "src": "/images/photos/lp-catering-2-800.webp",
+    "srcSet": "/images/photos/lp-catering-2-400.webp 400w, /images/photos/lp-catering-2-800.webp 800w, /images/photos/lp-catering-2-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-catering-3.jpg": {
+    "src": "/images/photos/lp-catering-3-800.webp",
+    "srcSet": "/images/photos/lp-catering-3-400.webp 400w, /images/photos/lp-catering-3-800.webp 800w, /images/photos/lp-catering-3-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-catering-4.jpg": {
+    "src": "/images/photos/lp-catering-4-800.webp",
+    "srcSet": "/images/photos/lp-catering-4-400.webp 400w, /images/photos/lp-catering-4-800.webp 799w, /images/photos/lp-catering-4-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-catering-5.jpg": {
+    "src": "/images/photos/lp-catering-5-800.webp",
+    "srcSet": "/images/photos/lp-catering-5-400.webp 400w, /images/photos/lp-catering-5-800.webp 800w, /images/photos/lp-catering-5-1200.webp 1200w",
+    "width": 800,
+    "height": 600
+  },
+  "lp-catering-6.jpg": {
+    "src": "/images/photos/lp-catering-6-800.webp",
+    "srcSet": "/images/photos/lp-catering-6-400.webp 400w, /images/photos/lp-catering-6-800.webp 799w, /images/photos/lp-catering-6-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-catering-7.jpg": {
+    "src": "/images/photos/lp-catering-7-800.webp",
+    "srcSet": "/images/photos/lp-catering-7-400.webp 400w, /images/photos/lp-catering-7-800.webp 799w, /images/photos/lp-catering-7-1200.webp 1200w",
+    "width": 799,
+    "height": 1066
+  },
+  "lp-catering-8.jpg": {
+    "src": "/images/photos/lp-catering-8-800.webp",
+    "srcSet": "/images/photos/lp-catering-8-400.webp 400w, /images/photos/lp-catering-8-800.webp 800w, /images/photos/lp-catering-8-1200.webp 1200w",
+    "width": 800,
+    "height": 600
   }
 }

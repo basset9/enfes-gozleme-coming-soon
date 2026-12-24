@@ -12,6 +12,16 @@ const FOOTER_LINKS = [
   { label: "FAQ", to: "/", hash: "faq" },
 ] as const;
 
+/** Every catering landing page, with its search phrase as the link text (helps SEO). */
+const CATERING_LINKS = [
+  { label: "Catering Adelaide", href: "/catering" },
+  { label: "Finger food catering Adelaide", href: "/catering/finger-food-adelaide" },
+  { label: "Food truck hire Adelaide", href: "/catering/food-truck-hire-adelaide" },
+  { label: "Wedding catering Adelaide", href: "/catering/weddings-adelaide" },
+  { label: "Corporate catering Adelaide", href: "/catering/corporate-events-adelaide" },
+  { label: "Catering northern Adelaide & Barossa", href: "/catering/northern-adelaide-barossa" },
+] as const;
+
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink pb-28 pt-12 text-cream">
@@ -60,6 +70,23 @@ export function Footer() {
           <Link to="/privacy" className="underline-offset-4 hover:underline">
             Privacy
           </Link>
+        </nav>
+        <nav aria-labelledby="footer-catering" className="w-full border-t border-cream/20 pt-6">
+          <h2
+            id="footer-catering"
+            className="text-center text-xs font-bold uppercase tracking-[0.18em] text-cream/60"
+          >
+            Catering
+          </h2>
+          <ul className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {CATERING_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="underline-offset-4 hover:underline">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
         <div className="flex w-full flex-col items-center justify-between gap-2 border-t border-cream/20 pt-6 text-sm text-cream/70 md:flex-row">
           <p>
