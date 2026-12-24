@@ -67,5 +67,6 @@ export const PRESS_LOGOS: PastEvent[] = [
   {
     name: "Adelaide Fringe",
     logo: { src: "/images/logos/adelaide-fringe.png", width: 480, height: 156 },
+    href: "https://www.adelaidenow.com.au/entertainment/adelaide-fringe/adelaide-fringe-taste-test-2020-gluttony-and-rcc/news-story/4788856a5960fa7a69d9c3998d96b5cf",
   },
 ];
