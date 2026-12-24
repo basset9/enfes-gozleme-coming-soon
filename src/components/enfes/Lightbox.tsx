@@ -75,6 +75,7 @@ export function Lightbox() {
             <Photo
               slot={GALLERY[index] ?? GALLERY[0] ?? ""}
               alt={`Gallery photo ${index + 1} of ${GALLERY.length}`}
+              sizes="(min-width: 900px) 896px, 100vw"
               className="card-24 aspect-[4/3] w-full bg-cream object-cover"
             />
             <p className="mt-3 text-center text-sm text-cream">

@@ -58,6 +58,7 @@ export function Quote() {
             <Photo
               slot={QUOTE_SECTION.photo}
               alt="The Enfes Gözleme stall sign: Turkish street food"
+              sizes="(min-width: 768px) 448px, 100vw"
               className="mx-auto aspect-square w-full max-w-md rounded-3xl object-cover drop-shadow-2xl"
             />
             <h2 id="quote-heading" className="font-display mt-6 text-5xl md:text-6xl">

@@ -90,7 +90,7 @@ export const FOLLOW_SECTION = {
 };
 
 export const GALLERY = Array.from({ length: 8 }, (_, i) => `gallery-${i + 1}.jpg`);
-export const EVENT_PHOTOS = Array.from({ length: 9 }, (_, i) => `events-${i + 1}.jpg`);
+export const EVENT_PHOTOS = Array.from({ length: 10 }, (_, i) => `events-${i + 1}.jpg`);
 export const INSTA_PHOTOS = Array.from({ length: 6 }, (_, i) => `insta-${i + 1}.jpg`);
 
 export const QUOTE_SECTION = {

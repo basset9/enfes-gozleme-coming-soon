@@ -23,7 +23,7 @@ function FoodCard({ card }: { card: (typeof CATERING_CARDS)[number] }) {
     <li className="card-24 flex min-w-0 flex-col bg-cream text-ink">
       {photo ? (
         <div className="relative border-b-2 border-ink" role="region" aria-label={`${card.title} photos`} aria-roledescription="carousel">
-          <Photo key={photo.slot} slot={photo.slot} alt={photo.alt} className="aspect-[16/10] w-full object-cover" />
+          <Photo key={photo.slot} slot={photo.slot} alt={photo.alt} sizes="(min-width: 768px) 560px, 100vw" className="aspect-[16/10] w-full object-cover" />
           {card.photos.length > 1 && (
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
               <button type="button" aria-label={`Previous ${card.title} photo`} onClick={() => go(-1)} className="round-btn h-11 w-11 bg-cream text-ink">
