@@ -168,7 +168,7 @@ export const PRIVACY: LegalDoc = {
     {
       title: "Seeing, fixing or deleting your details",
       body: [
-        "Email us at admin@enfes.com.au to see what we hold about you, to correct it, or to ask us to delete it. We'll reply within 30 days.",
+        "Email us at catering@enfes.com.au to see what we hold about you, to correct it, or to ask us to delete it. We'll reply within 30 days.",
       ],
     },
     {

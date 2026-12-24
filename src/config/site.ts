@@ -36,7 +36,7 @@ export const SITE = {
     "Family recipe gözleme, dough rolled by hand and cooked fresh on the sac at Adelaide's festivals, markets and your events. Catering for 20 to 300+ guests. 100% halal.",
   phone: "0411 258 653",
   phoneHref: "tel:+61411258653",
-  email: "admin@enfes.com.au",
+  email: "catering@enfes.com.au",
   instagram: "https://www.instagram.com/enfesdelights/",
   instagramHandle: "@enfesdelights",
   facebook: "https://www.facebook.com/enfesdelights",
