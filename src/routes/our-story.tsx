@@ -87,7 +87,7 @@ function FounderStory() {
             <div className="min-w-0">
             <figure className="relative md:rotate-2">
               <div className="card-24 bg-cream p-2">
-                <Photo slot="events-3.jpg" alt="Visitors queueing at the Enfes Gözleme festival stall" loading="eager" fetchPriority="high" sizes="(max-width: 767px) 100vw, 480px" className="aspect-[3/4] w-full rounded-2xl object-cover" />
+                <Photo slot="story-stall.jpg" alt="Visitors queueing at the Enfes Gözleme festival stall" loading="eager" fetchPriority="high" sizes="(max-width: 767px) 100vw, 480px" className="aspect-[3/4] w-full rounded-2xl object-cover" />
                 <figcaption className="font-script px-3 py-4 text-center text-2xl text-ink">From a family recipe to a festival favourite.</figcaption>
               </div>
             </figure>
@@ -143,7 +143,7 @@ function FounderStory() {
                   )}
                   {chapter.number === "03" && (
                     <figure className="mt-9">
-                      <Photo slot="gallery-2.jpg" alt="Enfes gözleme served with a lemon wedge" className="aspect-[4/3] w-full rounded-3xl object-cover" sizes="(max-width: 767px) 100vw, 672px" />
+                      <Photo slot="story-lemon.jpg" alt="Fresh lemon squeezed over a plate of Enfes gözleme" className="aspect-[4/3] w-full rounded-3xl object-cover" sizes="(max-width: 767px) 100vw, 672px" />
                       <figcaption className="mt-3 text-sm text-ink/70">Turkish gözleme, made by hand and shared in Adelaide.</figcaption>
                     </figure>
                   )}
