@@ -67,8 +67,14 @@ export function Footer() {
           <Link to="/our-story" className="underline-offset-4 hover:underline">
             Our story
           </Link>
+          <Link to="/terms" className="underline-offset-4 hover:underline">
+            Terms
+          </Link>
           <Link to="/privacy" className="underline-offset-4 hover:underline">
             Privacy
+          </Link>
+          <Link to="/cookies" className="underline-offset-4 hover:underline">
+            Cookies
           </Link>
         </nav>
         <nav aria-labelledby="footer-catering" className="w-full border-t border-cream/20 pt-6">
