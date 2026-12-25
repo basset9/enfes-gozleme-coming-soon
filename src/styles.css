@@ -421,36 +421,75 @@ body {
   }
 }
 
-/* Footer logo: stamps into place once when it scrolls into view (FooterLogo.tsx). */
-.footer-logo-armed {
+/* Footer logo: the pattern builds, then the writing opens out (FooterLogo.tsx). Plays once. */
+@property --logo-sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+.footer-logo-armed .footer-logo-pattern,
+.footer-logo-armed .footer-logo-writing {
   opacity: 0;
-  transform: scale(1.35) rotate(-10deg);
 }
-.footer-logo-play {
-  animation: enfes-logo-stamp 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+.footer-logo-play .footer-logo-pattern {
+  -webkit-mask-image: conic-gradient(from 180deg, #000 var(--logo-sweep), transparent calc(var(--logo-sweep) + 0.5deg));
+  mask-image: conic-gradient(from 180deg, #000 var(--logo-sweep), transparent calc(var(--logo-sweep) + 0.5deg));
+  animation: enfes-logo-pattern 1.9s cubic-bezier(0.25, 0.8, 0.25, 1) both;
 }
-@keyframes enfes-logo-stamp {
+.footer-logo-play .footer-logo-writing {
+  animation:
+    enfes-logo-writing 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) 1.55s both,
+    enfes-logo-glow 1.4s ease-out 2.1s both;
+}
+@keyframes enfes-logo-pattern {
+  0% {
+    --logo-sweep: 0deg;
+    opacity: 0;
+    transform: scale(0.55) rotate(-120deg);
+    filter: blur(6px);
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    filter: blur(0);
+  }
+  100% {
+    --logo-sweep: 360deg;
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+@keyframes enfes-logo-writing {
   0% {
     opacity: 0;
-    transform: scale(1.35) rotate(-10deg);
-  }
-  45% {
-    opacity: 1;
-    transform: scale(0.94) rotate(2deg);
-  }
-  70% {
-    transform: scale(1.04) rotate(-1.5deg);
+    clip-path: inset(0 50% 0 50%);
+    transform: scale(1.08);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(0);
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+@keyframes enfes-logo-glow {
+  0% {
+    filter: drop-shadow(0 0 0 rgb(255 236 200 / 0));
+  }
+  40% {
+    filter: drop-shadow(0 0 10px rgb(255 236 200 / 0.75));
+  }
+  100% {
+    filter: drop-shadow(0 0 0 rgb(255 236 200 / 0));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .footer-logo-armed,
-  .footer-logo-play {
+  .footer-logo .footer-logo-pattern,
+  .footer-logo .footer-logo-writing {
     opacity: 1;
-    transform: none;
     animation: none !important;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
