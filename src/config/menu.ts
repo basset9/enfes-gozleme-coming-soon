@@ -19,7 +19,7 @@ export type MenuTab = {
 export const MENU_INTRO =
   "Hand-rolled, filled and cooked fresh on the grill in front of you. 100% halal.";
 
-export const MENU_KEY = "V = vegetarian · VG = vegan · All meat halal";
+export const MENU_KEY = "V = vegetarian · VG = vegan";
 
 export const MENU: MenuTab[] = [
   {

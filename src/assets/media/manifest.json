@@ -60,8 +60,8 @@
     "height": 900
   },
   "story-poster.jpg": {
-    "src": "/__l5e/assets-v1/8d7e8493-25b9-4c01-912e-e48aa3006a7f/story-poster-960.webp",
-    "srcSet": "/__l5e/assets-v1/549da638-fef3-4575-822b-0eaf9109e511/story-poster-480.webp 480w, /__l5e/assets-v1/8d7e8493-25b9-4c01-912e-e48aa3006a7f/story-poster-960.webp 960w",
+    "src": "/images/photos/story-poster-960.webp",
+    "srcSet": "/images/photos/story-poster-480.webp 480w, /images/photos/story-poster-960.webp 960w, /images/photos/story-poster-1440.webp 1440w",
     "width": 960,
     "height": 540
   },
