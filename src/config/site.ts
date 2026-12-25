@@ -37,6 +37,7 @@ export const SITE = {
   phone: "0411 258 653",
   phoneHref: "tel:+61411258653",
   email: "catering@enfes.com.au",
+  businessEmail: "business@enfes.com.au",
   instagram: "https://www.instagram.com/enfesdelights/",
   instagramHandle: "@enfesdelights",
   facebook: "https://www.facebook.com/enfesdelights",
