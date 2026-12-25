@@ -27,7 +27,6 @@ const schema = {
   image: `${SITE.url}${SITE.ogImage}`,
   logo: `${SITE.url}${SITE.logo}`,
   telephone: SITE.phone,
-  email: SITE.email,
   servesCuisine: "Turkish",
   areaServed: "Adelaide, South Australia",
   // Only the parts of the address Mert has confirmed; placeholders like "[POSTCODE]" stay out.
