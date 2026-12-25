@@ -3,7 +3,7 @@ import { CalendarPlus, ChevronLeft, ChevronRight, Share2 } from "lucide-react";
 
 import { EVENT_PHOTOS, EVENTS_SECTION } from "@/config/content";
 import { EVENTS, type EventStop } from "@/config/events";
-import { EVENTS_FEED_URL, QUOTE_URL, SITE } from "@/config/site";
+import { EVENTS_FEED_URL, SITE } from "@/config/site";
 
 import { BigWord } from "./BigWord";
 import { FollowSignup } from "./FollowSignup";
@@ -247,12 +247,6 @@ export function NextStops() {
         <PhotoRow photos={EVENT_PHOTOS.slice(half)} reverse />
       </div>
 
-      <div data-reveal className="mt-14 flex flex-col items-center gap-5 px-6 text-center">
-        <p className="font-display text-3xl text-ink md:text-4xl">{EVENTS_SECTION.cta}</p>
-        <a href={QUOTE_URL} className="pill bg-coral text-white">
-          Get a quote
-        </a>
-      </div>
     </section>
   );
 }
