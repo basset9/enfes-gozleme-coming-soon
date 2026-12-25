@@ -142,9 +142,14 @@ function FounderStory() {
                     </div>
                   )}
                   {chapter.number === "03" && (
-                    <figure className="mt-9">
-                      <Photo slot="story-lemon.jpg" alt="Fresh lemon squeezed over a plate of Enfes gözleme" className="aspect-[4/3] w-full rounded-3xl object-cover" sizes="(max-width: 767px) 100vw, 672px" />
-                      <figcaption className="mt-3 text-sm text-ink/70">Turkish gözleme, made by hand and shared in Adelaide.</figcaption>
+                    <figure className="relative mx-auto mt-10 max-w-md rounded-[2rem] border-2 border-ink bg-cream p-3 shadow-[6px_6px_0_var(--coral)] md:rotate-2 md:p-4">
+                      <div aria-hidden="true" className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 border border-ink/15 bg-sun/90" />
+                      <div className="rounded-[1.5rem] border border-dashed border-coral-dark/60 p-2">
+                        <Photo slot="lp-finger-food-1.jpg" alt="A piece of Enfes gözleme held up in front of the Enfes Gözleme stall" className="aspect-[4/5] w-full rounded-[1.1rem] object-cover" sizes="(max-width: 767px) 90vw, 448px" />
+                      </div>
+                      <figcaption className="px-3 pb-2 pt-4 text-center">
+                        <p className="font-script text-2xl leading-snug text-coral-dark md:text-3xl">Turkish gözleme, made by hand and shared in Adelaide.</p>
+                      </figcaption>
                     </figure>
                   )}
                   {chapter.number === "04" && (
