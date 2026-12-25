@@ -420,3 +420,37 @@ body {
     opacity: 1;
   }
 }
+
+/* Footer logo: stamps into place once when it scrolls into view (FooterLogo.tsx). */
+.footer-logo-armed {
+  opacity: 0;
+  transform: scale(1.35) rotate(-10deg);
+}
+.footer-logo-play {
+  animation: enfes-logo-stamp 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+@keyframes enfes-logo-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-10deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(0.94) rotate(2deg);
+  }
+  70% {
+    transform: scale(1.04) rotate(-1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-logo-armed,
+  .footer-logo-play {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+}
