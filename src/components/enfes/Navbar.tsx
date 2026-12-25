@@ -50,7 +50,7 @@ export function Navbar() {
         className="hard-shadow flex w-full max-w-3xl items-center justify-between gap-4 rounded-full border-2 border-ink bg-cream py-2 pl-4 pr-2"
       >
         <Link to="/" hash="top" className="flex items-center" aria-label="Enfes Gözleme, back to top">
-          <Logo ink className="h-9 w-auto" />
+          <Logo ink className="h-12 w-auto md:h-9" />
         </Link>
         <ul className="hidden items-center gap-6 md:flex">
           <li>
@@ -90,7 +90,7 @@ export function Navbar() {
       {open && (
         <div
           id="mobile-menu"
-          className="hard-shadow absolute inset-x-3 top-[4.5rem] rounded-3xl border-2 border-ink bg-cream p-4 md:hidden"
+          className="hard-shadow absolute inset-x-3 top-[5.25rem] rounded-3xl border-2 border-ink bg-cream p-4 md:hidden"
         >
           <ul className="flex flex-col gap-1">
             <li>
