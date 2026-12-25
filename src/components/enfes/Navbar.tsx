@@ -7,6 +7,7 @@ import { QUOTE_URL, SITE } from "@/config/site";
 const LINKS = [
   { href: "#menu", label: "Menu" },
   { href: "#next-stops", label: "Next stops" },
+  { href: "#quote", label: "Contact us" },
 ];
 
 function Logo({
