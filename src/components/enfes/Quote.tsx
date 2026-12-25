@@ -1,37 +1,32 @@
-import { Mail, Phone } from "lucide-react";
+import { BriefcaseBusiness, Mail, Phone } from "lucide-react";
+import type { ReactNode } from "react";
 
-import { QUOTE_SECTION } from "@/config/content";
-import { QUOTE_URL, SITE } from "@/config/site";
+import { SITE } from "@/config/site";
 
 import { DoodleField } from "./Doodle";
 import { Drip } from "./Drip";
-import { Photo } from "./Photo";
 
-function Starburst({ label }: { label: string }) {
-  const points = 18;
-  const d = Array.from({ length: points * 2 }, (_, i) => {
-    const r = i % 2 ? 40 : 50;
-    const a = (Math.PI * i) / points;
-    return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`;
-  }).join(" ");
+function ContactLine({
+  href,
+  icon,
+  label,
+  value,
+}: {
+  href: string;
+  icon: ReactNode;
+  label?: string;
+  value: string;
+}) {
   return (
-    <div
-      className="spin-slower absolute -right-8 -top-10 h-28 w-28 md:h-32 md:w-32"
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 100 100" className="h-full w-full">
-        <polygon
-          points={d}
-          fill="var(--sun)"
-          stroke="var(--ink)"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className="font-script absolute inset-0 flex -rotate-12 items-center justify-center text-center text-2xl leading-none text-ink">
-        {label}
-      </span>
-    </div>
+    <li>
+      <a href={href} className="inline-flex items-center gap-3 text-left hover:underline">
+        <span className="round-btn h-11 w-11 shrink-0 bg-cream text-ink">{icon}</span>
+        <span className="flex flex-col leading-tight">
+          {label && <span className="text-sm font-medium text-white/80">{label}</span>}
+          <span className="text-lg font-semibold">{value}</span>
+        </span>
+      </a>
+    </li>
   );
 }
 
@@ -41,7 +36,7 @@ export function Quote() {
       <section
         id="quote"
         aria-labelledby="quote-heading"
-        className="relative overflow-hidden bg-coral pb-20 pt-24 text-white md:pb-28"
+        className="relative overflow-hidden bg-coral pb-16 pt-20 text-white md:pb-20"
       >
         <DoodleField
           className="text-white/70"
@@ -53,50 +48,28 @@ export function Quote() {
             { name: "spinach", className: "left-[86%] top-4 h-14 w-14", speed: 0.3, rotate: 30 },
           ]}
         />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
-          <div data-reveal>
-            <Photo
-              slot={QUOTE_SECTION.photo}
-              alt="The Enfes Gözleme stall sign: Turkish street food"
-              sizes="(min-width: 768px) 448px, 100vw"
-              className="mx-auto aspect-square w-full max-w-md rounded-3xl object-cover drop-shadow-2xl"
+        <div className="relative mx-auto max-w-5xl px-6">
+          <h2 id="quote-heading" className="sr-only">
+            Contact Enfes
+          </h2>
+          <ul
+            data-reveal
+            className="flex flex-col items-start gap-5 sm:items-center md:flex-row md:justify-center md:gap-12"
+          >
+            <ContactLine href={SITE.phoneHref} icon={<Phone size={18} />} value={SITE.phone} />
+            <ContactLine
+              href={`mailto:${SITE.email}`}
+              icon={<Mail size={18} />}
+              label="Catering enquiries"
+              value={SITE.email}
             />
-            <h2 id="quote-heading" className="font-display mt-6 text-5xl md:text-6xl">
-              {QUOTE_SECTION.heading}
-            </h2>
-            <ul className="mt-6 flex flex-col gap-3 text-lg font-semibold">
-              <li>
-                <a href={SITE.phoneHref} className="inline-flex items-center gap-3 hover:underline">
-                  <span className="round-btn h-10 w-10 bg-cream text-ink">
-                    <Phone size={18} />
-                  </span>
-                  {SITE.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-3 hover:underline"
-                >
-                  <span className="round-btn h-10 w-10 bg-cream text-ink">
-                    <Mail size={18} />
-                  </span>
-                  {SITE.email}
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div data-reveal className="relative">
-            <div className="hard-shadow-lg relative rounded-[28px] border-[3px] border-ink bg-cream p-8 text-ink md:p-12">
-              <Starburst label={QUOTE_SECTION.sticker} />
-              <p className="font-script text-3xl text-coral">quote</p>
-              <p className="font-display mt-2 text-4xl">Get a quote</p>
-              <p className="mt-5 text-lg leading-relaxed">{QUOTE_SECTION.intro}</p>
-              <a href={QUOTE_URL} className="pill mt-8 w-full bg-ink py-5 text-lg text-cream">
-                Get a quote
-              </a>
-            </div>
-          </div>
+            <ContactLine
+              href={`mailto:${SITE.businessEmail}`}
+              icon={<BriefcaseBusiness size={18} />}
+              label="Business enquiries"
+              value={SITE.businessEmail}
+            />
+          </ul>
         </div>
       </section>
       <Drip from="var(--coral)" to="var(--ink)" flip />
