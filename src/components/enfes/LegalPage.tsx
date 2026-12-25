@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
-import { SITE } from "@/config/site";
+import { QUOTE_URL, SITE } from "@/config/site";
 import type { LegalDoc } from "@/config/legal";
+
+import { SafeEmail } from "./SafeEmail";
 
 /** Text in [[double brackets]] is waiting on Enfes and shows highlighted until it's filled in. */
 function Text({ text }: { text: string }) {
@@ -74,8 +76,10 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
         ))}
         <p className="mt-12 text-sm text-ink/60">
           {SITE.legalName} (ABN {SITE.abn}), South Australia. Questions? Email{" "}
-          <a href={`mailto:${SITE.email}`} className="underline">
-            {SITE.email}
+          <SafeEmail user={SITE.emailUser} domain={SITE.emailDomain} className="underline" />
+          {", "}use our{" "}
+          <a href={QUOTE_URL} className="underline">
+            quote form
           </a>{" "}
           or call{" "}
           <a href={SITE.phoneHref} className="underline">

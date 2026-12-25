@@ -5,6 +5,7 @@ import { SITE } from "@/config/site";
 
 import { DoodleField } from "./Doodle";
 import { Drip } from "./Drip";
+import { useEmail } from "./SafeEmail";
 
 function ContactLine({
   href,
@@ -12,7 +13,7 @@ function ContactLine({
   label,
   value,
 }: {
-  href: string;
+  href?: string | undefined;
   icon: ReactNode;
   label?: string;
   value: string;
@@ -31,6 +32,8 @@ function ContactLine({
 }
 
 export function Quote() {
+  const catering = useEmail(SITE.emailUser, SITE.emailDomain);
+  const business = useEmail(SITE.businessEmailUser, SITE.emailDomain);
   return (
     <>
       <section
@@ -58,16 +61,16 @@ export function Quote() {
           >
             <ContactLine href={SITE.phoneHref} icon={<Phone size={18} />} value={SITE.phone} />
             <ContactLine
-              href={`mailto:${SITE.email}`}
+              href={catering.href}
               icon={<Mail size={18} />}
               label="Catering enquiries"
-              value={SITE.email}
+              value={catering.text}
             />
             <ContactLine
-              href={`mailto:${SITE.businessEmail}`}
+              href={business.href}
               icon={<BriefcaseBusiness size={18} />}
               label="Business enquiries"
-              value={SITE.businessEmail}
+              value={business.text}
             />
           </ul>
         </div>

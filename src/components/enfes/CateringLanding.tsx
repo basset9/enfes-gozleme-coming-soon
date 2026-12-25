@@ -47,7 +47,6 @@ export function cateringHead(page: PageLike, isHub = false) {
       name: SITE.name,
       url: SITE.url,
       telephone: SITE.phone,
-      email: SITE.email,
       servesCuisine: "Turkish",
       logo: `${SITE.url}${SITE.logo}`,
       sameAs: [SITE.instagram, SITE.facebook],
