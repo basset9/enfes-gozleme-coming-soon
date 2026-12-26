@@ -1,4 +1,4 @@
-// Catering terms, privacy policy and cookie policy for Enfes Delights (ABN 80 141 706 250), SA.
+// Catering terms, privacy policy and cookie policy for Enfes Pty Ltd (ABN 83 642 086 771), SA.
 // Built from what the site, the quote form and Enfes's 2022 terms page already say.
 // Text in [[double brackets]] shows highlighted as a gap still waiting on Enfes.
 // These pages are not legal advice: have a lawyer review them before relying on them.
@@ -23,7 +23,7 @@ export const TERMS: LegalDoc = {
   title: "Catering terms",
   updated: UPDATED,
   intro: [
-    'These terms apply when you book Enfes Gözleme to cater your event. Enfes Gözleme is run by Enfes Delights (ABN 80 141 706 250) in South Australia. "We" and "us" means Enfes. "You" means the person who books.',
+    'These terms apply when you book Enfes Gözleme to cater your event. Enfes Gözleme is run by Enfes Pty Ltd (ABN 83 642 086 771) in South Australia. "We" and "us" means Enfes. "You" means the person who books.',
   ],
   sections: [
     {
@@ -117,7 +117,7 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy policy",
   updated: UPDATED,
   intro: [
-    "Enfes Delights (ABN 80 141 706 250) runs Enfes Gözleme in South Australia. This policy explains, in plain words, what we collect, why, who sees it and how to change or remove it. We follow the Australian Privacy Principles in the Privacy Act 1988.",
+    "Enfes Pty Ltd (ABN 83 642 086 771) runs Enfes Gözleme in South Australia. This policy explains, in plain words, what we collect, why, who sees it and how to change or remove it. We follow the Australian Privacy Principles in the Privacy Act 1988.",
   ],
   sections: [
     {
