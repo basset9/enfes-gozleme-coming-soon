@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
 /**
- * Once the page has finished loading, quietly start the photos further down, a few at a
+ * Once the page and the quote form have loaded, quietly start the photos further down, a few at a
  * time, in page order. By the time someone scrolls to them they are already there,
  * instead of starting to download only when they come into view. Skipped when the
  * visitor's browser asks to save data.
@@ -40,15 +40,31 @@ export function WarmImages() {
         ).requestIdleCallback;
         if (idle) idle(run, { timeout: 2000 });
         else run();
-      }, 1500);
+      }, 500);
     };
 
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    // Wait for the quote form to finish loading first (it starts as soon as the page loads), so
+    // these photos don't compete with it on a phone connection. Never wait more than 6 seconds.
+    let begun = false;
+    const begin = () => {
+      if (begun || stopped) return;
+      begun = true;
+      start();
+    };
+    let cap: number | undefined;
+    const onLoad = () => {
+      cap = window.setTimeout(begin, 6000);
+    };
+    if ((window as Window & { __enfesQuoteReady?: boolean }).__enfesQuoteReady) begin();
+    else window.addEventListener("enfes:quote-ready", begin, { once: true });
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
     return () => {
       stopped = true;
       if (timer) window.clearTimeout(timer);
-      window.removeEventListener("load", start);
+      if (cap) window.clearTimeout(cap);
+      window.removeEventListener("load", onLoad);
+      window.removeEventListener("enfes:quote-ready", begin);
     };
   }, [path]);
 
