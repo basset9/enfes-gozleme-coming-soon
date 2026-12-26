@@ -61,18 +61,18 @@ export function QuotePopup() {
     };
   }, [preload]);
 
-  // Load the form quietly as soon as the page itself has loaded, before the photos further down
-  // are fetched (WarmImages waits for "enfes:quote-ready"), so it is ready when someone presses
-  // Get a quote. Skipped when the visitor has asked to save data.
+  // Start loading the form straight away, as soon as the page can run its code, instead of
+  // waiting for every photo on the home page to finish (on phone data that took 10+ seconds, so
+  // anyone who tapped Get a quote early got a cold form on a busy connection). The photos further
+  // down wait for it (WarmImages listens for "enfes:quote-ready"). Skipped when the visitor has
+  // asked to save data.
   useEffect(() => {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) {
       quoteReady();
       return;
     }
-    if (document.readyState === "complete") preload();
-    else window.addEventListener("load", preload, { once: true });
-    return () => window.removeEventListener("load", preload);
+    preload();
   }, [preload]);
 
   useEffect(() => {
