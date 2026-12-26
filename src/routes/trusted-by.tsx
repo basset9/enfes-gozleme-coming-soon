@@ -81,7 +81,7 @@ function TrustedByPage() {
             Since {TRUSTED_FIRST_YEAR}, the Enfes truck has rolled through {TRUSTED_COUNT} of South Australia’s
             biggest events and festivals. Here’s where it’s been.
           </p>
-          <ul className="mx-auto mt-10 flex max-w-xl items-center justify-center gap-6 rounded-3xl bg-cream-light px-6 py-5 md:gap-10">
+          <ul className="mx-auto mt-10 flex max-w-xl items-center justify-center gap-3 rounded-3xl bg-cream-light px-4 py-4 sm:gap-6 sm:px-6 sm:py-5 md:gap-10">
             {logos.map((e) => (
               <li key={e.name}>
                 <img
@@ -89,7 +89,7 @@ function TrustedByPage() {
                   width={e.logo!.width}
                   height={e.logo!.height}
                   alt={e.name}
-                  className={`h-9 w-auto max-w-[96px] object-contain md:h-11 ${e.logo!.mono ? "brightness-0 opacity-80" : ""}`}
+                  className={`h-7 w-auto max-w-[64px] object-contain sm:h-9 sm:max-w-[96px] md:h-11 ${e.logo!.mono ? "brightness-0 opacity-80" : ""}`}
                 />
               </li>
             ))}
@@ -123,7 +123,7 @@ function TrustedByPage() {
               <li key={e.name} className="tb-reveal overflow-hidden rounded-3xl border-2 border-ink bg-white">
                 <Photo slot={e.photo} alt="" className="aspect-[4/3] w-full object-cover" showLabel={false} />
                 <div className="p-4">
-                  <h3 className="font-display text-base leading-snug">{e.name}</h3>
+                  <h3 lang="en" className="font-display hyphens-auto break-words text-sm leading-snug sm:text-base">{e.name}</h3>
                   <p className="mt-1 flex items-start gap-1 text-xs text-ink/70">
                     <MapPin size={13} aria-hidden="true" className="mt-px shrink-0" />
                     <span>
