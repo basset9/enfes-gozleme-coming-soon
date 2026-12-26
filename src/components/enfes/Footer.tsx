@@ -67,6 +67,9 @@ export function Footer() {
           <Link to="/our-story" className="underline-offset-4 hover:underline">
             Our story
           </Link>
+          <Link to="/trusted-by" className="underline-offset-4 hover:underline">
+            Trusted by
+          </Link>
           <Link to="/terms" className="underline-offset-4 hover:underline">
             Terms
           </Link>

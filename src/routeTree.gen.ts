@@ -14,6 +14,7 @@ import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TrustedByRouteImport } from './routes/trusted-by'
 import { Route as CateringIndexRouteImport } from './routes/catering.index'
 import { Route as CateringCorporateEventsAdelaideRouteImport } from './routes/catering.corporate-events-adelaide'
 import { Route as CateringFingerFoodAdelaideRouteImport } from './routes/catering.finger-food-adelaide'
@@ -44,6 +45,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrustedByRoute = TrustedByRouteImport.update({
+  id: '/trusted-by',
+  path: '/trusted-by',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CateringIndexRoute = CateringIndexRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/trusted-by': typeof TrustedByRoute
   '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
   '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
   '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/trusted-by': typeof TrustedByRoute
   '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
   '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
   '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/trusted-by': typeof TrustedByRoute
   '/catering/corporate-events-adelaide': typeof CateringCorporateEventsAdelaideRoute
   '/catering/finger-food-adelaide': typeof CateringFingerFoodAdelaideRoute
   '/catering/food-truck-hire-adelaide': typeof CateringFoodTruckHireAdelaideRoute
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/privacy'
     | '/terms'
+    | '/trusted-by'
     | '/catering/corporate-events-adelaide'
     | '/catering/finger-food-adelaide'
     | '/catering/food-truck-hire-adelaide'
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/privacy'
     | '/terms'
+    | '/trusted-by'
     | '/catering/corporate-events-adelaide'
     | '/catering/finger-food-adelaide'
     | '/catering/food-truck-hire-adelaide'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/privacy'
     | '/terms'
+    | '/trusted-by'
     | '/catering/corporate-events-adelaide'
     | '/catering/finger-food-adelaide'
     | '/catering/food-truck-hire-adelaide'
@@ -170,6 +182,7 @@ export interface RootRouteChildren {
   OurStoryRoute: typeof OurStoryRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  TrustedByRoute: typeof TrustedByRoute
   CateringCorporateEventsAdelaideRoute: typeof CateringCorporateEventsAdelaideRoute
   CateringFingerFoodAdelaideRoute: typeof CateringFingerFoodAdelaideRoute
   CateringFoodTruckHireAdelaideRoute: typeof CateringFoodTruckHireAdelaideRoute
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trusted-by': {
+      id: '/trusted-by'
+      path: '/trusted-by'
+      fullPath: '/trusted-by'
+      preLoaderRoute: typeof TrustedByRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catering/': {
@@ -266,6 +286,7 @@ const rootRouteChildren: RootRouteChildren = {
   OurStoryRoute: OurStoryRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  TrustedByRoute: TrustedByRoute,
   CateringCorporateEventsAdelaideRoute: CateringCorporateEventsAdelaideRoute,
   CateringFingerFoodAdelaideRoute: CateringFingerFoodAdelaideRoute,
   CateringFoodTruckHireAdelaideRoute: CateringFoodTruckHireAdelaideRoute,

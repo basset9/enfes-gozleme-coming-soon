@@ -420,3 +420,31 @@ body {
     opacity: 1;
   }
 }
+
+/* ==== Trusted by page (/trusted-by): road, truck and reveal ==== */
+.tb-road { --road: 0; --line: 1rem; }
+@media (min-width: 768px) { .tb-road { --line: 50%; } }
+.tb-track { position: absolute; top: 0; bottom: 0; left: var(--line); width: 6px; transform: translateX(-50%); border-radius: 3px;
+  background: repeating-linear-gradient(to bottom, rgb(30 30 30 / 0.22) 0 14px, transparent 14px 26px); }
+.tb-track-done { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--road) * 100%); border-radius: 3px;
+  background: var(--coral); box-shadow: 0 0 14px rgb(233 79 79 / 0.55); }
+.tb-truck { position: absolute; left: 50%; top: calc(var(--road) * 100%); z-index: 2; transform: translate(-50%, -50%) rotate(90deg) scale(0.72);
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.22)); }
+@media (min-width: 768px) { .tb-truck { transform: translate(-50%, -50%) rotate(90deg); } }
+.tb-truck::after { content: ""; position: absolute; left: 92%; top: 50%; width: 90px; height: 54px; transform: translateY(-50%); pointer-events: none;
+  background: radial-gradient(ellipse at left center, rgb(255 211 107 / 0.55), transparent 70%); }
+.tb-headlight { animation: tbBlink 2.4s ease-in-out infinite; }
+@keyframes tbBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.tb-stop { position: relative; height: 2.75rem; }
+.tb-stop span { position: absolute; left: var(--line); top: 50%; z-index: 1; transform: translate(-50%, -50%); padding: 0.35rem 1rem; border-radius: 999px;
+  background: var(--ink); color: var(--cream-light); font-size: 1.05rem; transition: background 0.5s, box-shadow 0.5s; }
+.tb-stop.is-in span { background: var(--coral); box-shadow: 0 0 0 7px rgb(233 79 79 / 0.18), 0 0 24px rgb(233 79 79 / 0.45); }
+.tb-item { padding-left: 2.75rem; }
+@media (min-width: 768px) {
+  .tb-item { width: calc(50% - 3rem); padding-left: 0; }
+  .tb-item[data-side="right"] { margin-left: auto; }
+  .tb-item[data-side="left"] + .tb-item[data-side="right"] { margin-top: -6rem; }
+}
+.tb-ready .tb-reveal:not(.is-in) { opacity: 0; transform: translateY(28px); }
+.tb-reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
+@media (prefers-reduced-motion: reduce) { .tb-reveal, .tb-stop span { transition: none; } .tb-headlight { animation: none; } }
