@@ -28,8 +28,8 @@ export const EVENTS_FEED_URL = "";
 export const SITE = {
   name: "Enfes Gözleme",
   /** Business name and ABN as shown in the footer of enfes.com.au. */
-  legalName: "Enfes Delights",
-  abn: "80 141 706 250",
+  legalName: "Enfes Pty Ltd",
+  abn: "83 642 086 771",
   url: "https://enfes.com.au",
   title: "Enfes Gözleme | Hand-rolled Turkish gözleme in Adelaide",
   description:
