@@ -3,6 +3,12 @@ import { X } from "lucide-react";
 
 import { QUOTE_FRAME_URL, QUOTE_URL } from "@/config/site";
 
+/** Tells WarmImages the quote form is in, so the photos further down can start. */
+function quoteReady() {
+  (window as Window & { __enfesQuoteReady?: boolean }).__enfesQuoteReady = true;
+  window.dispatchEvent(new Event("enfes:quote-ready"));
+}
+
 /** True for a plain left click on a link to the quote page. */
 function quoteLink(e: Event): HTMLAnchorElement | null {
   const target = e.target as Element | null;
@@ -55,29 +61,18 @@ export function QuotePopup() {
     };
   }, [preload]);
 
-  // Load the form quietly once the page has finished loading and the browser is idle, so it is
-  // ready when someone presses Get a quote. Skipped when the visitor has asked to save data.
+  // Load the form quietly as soon as the page itself has loaded, before the photos further down
+  // are fetched (WarmImages waits for "enfes:quote-ready"), so it is ready when someone presses
+  // Get a quote. Skipped when the visitor has asked to save data.
   useEffect(() => {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (conn?.saveData) return;
-    let idleId: number | undefined;
-    let timer: number | undefined;
-    const start = () => {
-      const w = window as Window & {
-        requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
-        cancelIdleCallback?: (id: number) => void;
-      };
-      if (w.requestIdleCallback) idleId = w.requestIdleCallback(preload, { timeout: 4000 });
-      else timer = window.setTimeout(preload, 2500);
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => {
-      window.removeEventListener("load", start);
-      const w = window as Window & { cancelIdleCallback?: (id: number) => void };
-      if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
-      if (timer !== undefined) window.clearTimeout(timer);
-    };
+    if (conn?.saveData) {
+      quoteReady();
+      return;
+    }
+    if (document.readyState === "complete") preload();
+    else window.addEventListener("load", preload, { once: true });
+    return () => window.removeEventListener("load", preload);
   }, [preload]);
 
   useEffect(() => {
@@ -128,20 +123,24 @@ export function QuotePopup() {
         </div>
         <div className="relative min-h-0 flex-1">
           {!ready && (
-            <div className="absolute inset-0 grid place-items-center text-sm font-semibold text-ink/60">
+            <div className="pointer-events-none absolute inset-0 grid place-items-center text-sm font-semibold text-ink/60">
               <div className="flex flex-col items-center gap-3">
                 <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-cream border-t-coral" />
                 Loading your quote
               </div>
             </div>
           )}
+          {/* The form shows as soon as it starts drawing: the spinner sits behind the frame, which
+              stays see-through until the form's page paints its own background. Before, the form
+              stayed hidden until every logo, font and review photo inside it had finished. */}
           <iframe
             src={src}
             title="Enfes catering quote form"
-            onLoad={() => setReady(true)}
-            className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-300 ${
-              ready ? "opacity-100" : "opacity-0"
-            }`}
+            onLoad={() => {
+              setReady(true);
+              quoteReady();
+            }}
+            className="absolute inset-0 h-full w-full border-0 bg-transparent"
           />
         </div>
       </div>
