@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 
 import { GALLERY } from "@/config/content";
@@ -45,16 +46,31 @@ export function GalleryDialog({
   }, [go, onClose]);
 
   const photo = photos[index] ?? photos[0];
-  if (!photo) return null;
-  return (
+  if (!photo || typeof document === "undefined") return null;
+  // Rendered straight into <body>: inside an animated section the viewer was trapped in that
+  // section (under the top menu, with no way to close it on desktop).
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Photo gallery"
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/90 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 p-4"
       onClick={onClose}
     >
-      <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close gallery"
+        className="round-btn absolute right-4 top-4 z-10 h-12 w-12 bg-coral text-white"
+      >
+        <X size={22} />
+      </button>
+      <div
+        className="relative w-full"
+        // Keep the whole photo on screen on short desktop windows (4:3 photo plus its counter).
+        style={{ maxWidth: contain ? "56rem" : "min(56rem, calc((100dvh - 6rem) * 4 / 3))" }}
+        onClick={(e) => e.stopPropagation()}
+      >
         <Photo
           slot={photo.slot}
           alt={photo.alt}
@@ -84,16 +100,9 @@ export function GalleryDialog({
         >
           <ChevronRight size={20} />
         </button>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close gallery"
-          className="round-btn absolute -top-5 right-0 h-11 w-11 bg-coral text-white"
-        >
-          <X size={20} />
-        </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
