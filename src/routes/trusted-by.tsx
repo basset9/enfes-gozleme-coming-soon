@@ -155,8 +155,7 @@ function TrustedByPage() {
           </ul>
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink/60">
             Event photos are by Wikimedia Commons photographers, credited on each photo, and show the events
-            or their venues, not Enfes. Where there is no free photo of an event yet, the photo is from an
-            Enfes stall.
+            or their venues, not Enfes. Where there is no free photo of an event yet, its venue is shown.
           </p>
         </div>
       </section>

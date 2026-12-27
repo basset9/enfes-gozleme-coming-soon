@@ -10,7 +10,7 @@ export type EventPhoto = {
   /** Width of the original file, so small files are not asked for a bigger thumbnail. */
   width: number;
   author: string;
-  license: "CC0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 4.0";
+  license: "CC0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 3.0" | "CC BY-SA 4.0";
   /** What the photo shows, used as its alt text. */
   alt: string;
   /** True when the photo shows the venue, not the event. */
@@ -21,6 +21,7 @@ const LICENSE_URLS: Record<EventPhoto["license"], string> = {
   CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
   "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
   "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
   "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
 };
 
@@ -115,5 +116,38 @@ export const EVENT_PHOTOS: Record<string, EventPhoto[]> = {
   ],
   "Adelaide International Kite Festival": [
     { path: "8/83/Adelaide_International_Kite_Festival_in_Semaphore%2C_Adelaide_%28DSCF4125%29.jpg", width: 7728, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "Kites over Semaphore beach" },
+  ],
+  "Lucky Dumpling Market": [
+    { path: "9/98/Elder_Park%2C_Adelaide_In_June_2026_%28DSCF7421%29.jpg", width: 7442, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "Elder Park on the Adelaide Riverbank", venue: true },
+  ],
+  "A Day on the Green: Take That": [
+    { path: "6/65/View_of_Barossa_Valley_from_Mengler_Hill_20230207.jpg", width: 8256, author: "DXR", license: "CC BY-SA 4.0", alt: "The Barossa Valley around Tanunda", venue: true },
+  ],
+  "Handpicked Festival": [
+    { path: "c/c3/Langhorne_Creek_SA_5255%2C_Australia_-_panoramio.jpg", width: 6044, author: "Matthew Summerton", license: "CC BY-SA 3.0", alt: "Langhorne Creek wine country", venue: true },
+  ],
+  "Adelaide Medieval Festival": [
+    { path: "6/6e/Bonython_Park_-_Adelaide.jpg", width: 3072, author: "Peripitus", license: "CC BY-SA 3.0", alt: "Bonython Park, home of the Adelaide Medieval Festival", venue: true },
+  ],
+  "Adelaide Eid Festival & Halal Fest": [
+    showground("7/70/The_main_arena_at_the_Adelaide_Showground%2C_June_2026_%28DSCF8203%29.jpg", 7584, "Adelaide Showground, home of the Adelaide Eid Festival"),
+  ],
+  "Sea & Vines": [
+    { path: "6/68/Winery_at_McLaren_Vale%28GN09201%29.jpg", width: 3264, author: "State Government Photographer", license: "CC0", alt: "A winery in McLaren Vale", venue: true },
+  ],
+  "Riverland Food & Wine Festival": [
+    { path: "9/95/BerriFromScenicLookout.JPG", width: 3712, author: "Mattinbgn", license: "CC BY-SA 3.0", alt: "Berri and the Murray River from the lookout", venue: true },
+  ],
+  "Food Truck Carnivale": [
+    { path: "6/61/Ladywood_Road_Towards_Civic_Park%2C_Modbury_North_20230821.jpg", width: 4032, author: "RegionVisitor90", license: "CC BY-SA 4.0", alt: "The way into Civic Park, Modbury, where Food Truck Carnivale is held", venue: true },
+  ],
+  "Semaphore Music Festival": [
+    { path: "7/72/Semaphore_Jetty%2C_Adelaide_%28DSCF4231%29.jpg", width: 7485, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "Semaphore Jetty and beach", venue: true },
+  ],
+  "Hahndorf Christkindlmarkt": [
+    { path: "d/da/Hahndorf_%28AU%29%2C_The_German_Pantry_--_2019_--_0683.jpg", width: 4168, author: "Dietmar Rabich", license: "CC BY-SA 4.0", alt: "The main street of Hahndorf", venue: true },
+  ],
+  "Vegan Festival Adelaide": [
+    { path: "e/e2/Rundle_Park%2C_Adelaide%2C_4_November_2026_%28028A5267%29.jpg", width: 4800, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "Rundle Park / Kadlitpina in Adelaide", venue: true },
   ],
 };
