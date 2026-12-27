@@ -14,10 +14,10 @@ export function StoryRegularLogos() {
   }, []);
 
   return (
-    <section aria-label="Regular appearances" className="mt-7 min-w-0 rounded-2xl border border-cream/40 py-3">
+    <section aria-label="Trusted by" className="mt-7 min-w-0 rounded-2xl border border-cream/40 py-3">
       <div className="mb-3 flex items-center justify-between px-4">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.16em]">Regular at</h2>
-        {!reduced && <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play regular logos" : "Pause regular logos"} className="flex h-8 w-8 items-center justify-center rounded-full text-cream-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream">{paused ? <Play size={12} /> : <Pause size={12} />}</button>}
+        <h2 className="text-xs font-semibold uppercase tracking-[0.16em]">Trusted by</h2>
+        {!reduced && <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play Trusted by logos" : "Pause Trusted by logos"} className="flex h-8 w-8 items-center justify-center rounded-full text-cream-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream">{paused ? <Play size={12} /> : <Pause size={12} />}</button>}
       </div>
       <div className={reduced ? "overflow-x-auto" : "overflow-hidden"}>
         <div className="marquee" style={{ animationDuration: "45s", animationPlayState: paused ? "paused" : "running" }}>

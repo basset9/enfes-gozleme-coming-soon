@@ -428,13 +428,27 @@ body {
   background: repeating-linear-gradient(to bottom, rgb(30 30 30 / 0.22) 0 14px, transparent 14px 26px); }
 .tb-track-done { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--road) * 100%); border-radius: 3px;
   background: var(--coral); box-shadow: 0 0 14px rgb(233 79 79 / 0.55); }
-.tb-truck { position: absolute; left: 50%; top: calc(var(--road) * 100%); z-index: 2; transform: translate(-50%, -50%) rotate(90deg) scale(0.72);
-  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.22)); }
-@media (min-width: 768px) { .tb-truck { transform: translate(-50%, -50%) rotate(90deg); } }
-.tb-truck::after { content: ""; position: absolute; left: 92%; top: 50%; width: 90px; height: 54px; transform: translateY(-50%); pointer-events: none;
-  background: radial-gradient(ellipse at left center, rgb(255 211 107 / 0.55), transparent 70%); }
-.tb-headlight { animation: tbBlink 2.4s ease-in-out infinite; }
-@keyframes tbBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.tb-badge { position: absolute; left: 50%; top: calc(var(--road) * 100%); z-index: 2; display: flex; align-items: center;
+  transform: translate(-50%, -50%); pointer-events: none; }
+.tb-badge-circle { --size: 2.4rem; position: relative; display: grid; place-items: center; width: var(--size); height: var(--size);
+  border-radius: 999px; color: var(--cream-light); background: var(--coral);
+  transform: scale(calc(0.8 + var(--road) * 0.5)); transition: transform 0.15s linear;
+  box-shadow: 0 0 0 3px var(--cream-light), 0 0 0 calc(3px + var(--road) * 7px) rgb(233 79 79 / 0.22), 0 6px 14px rgb(0 0 0 / 0.25); }
+.tb-badge-circle::before { content: ""; position: absolute; inset: -6px; border-radius: inherit;
+  background: conic-gradient(var(--ink) calc(var(--road) * 360deg), rgb(30 30 30 / 0.12) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); }
+.tb-badge-icon { display: grid; place-items: center; animation: tbPop 0.45s cubic-bezier(.3,1.6,.5,1); }
+.tb-badge-icon svg { width: 55%; height: 55%; min-width: 18px; min-height: 18px; }
+.tb-badge-label { display: none; }
+@media (min-width: 768px) {
+  .tb-badge-circle { --size: 3.6rem; }
+  .tb-badge-label { display: block; position: absolute; left: 50%; top: calc(100% + 1.2rem); white-space: nowrap; padding: 0.25rem 0.75rem;
+    border-radius: 999px; background: var(--ink); color: var(--cream-light); font-size: 0.8rem; transform: translateX(-50%);
+    animation: tbPopLabel 0.45s ease-out; }
+}
+@keyframes tbPopLabel { from { transform: translateX(-50%) scale(0.4); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+@keyframes tbPop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .tb-stop { position: relative; height: 2.75rem; }
 .tb-stop span { position: absolute; left: var(--line); top: 50%; z-index: 1; transform: translate(-50%, -50%); padding: 0.35rem 1rem; border-radius: 999px;
   background: var(--ink); color: var(--cream-light); font-size: 1.05rem; transition: background 0.5s, box-shadow 0.5s; }
@@ -447,4 +461,13 @@ body {
 }
 .tb-ready .tb-reveal:not(.is-in) { opacity: 0; transform: translateY(28px); }
 .tb-reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
-@media (prefers-reduced-motion: reduce) { .tb-reveal, .tb-stop span { transition: none; } .tb-headlight { animation: none; } }
+/* Only the event in the middle of the screen is in colour; the rest are black and white. */
+.tb-ready .tb-card { filter: grayscale(1); transition: filter 0.6s ease, opacity 0.7s ease, transform 0.7s ease; }
+.tb-ready .tb-card.is-active { filter: none; }
+.tb-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; background: var(--ink); }
+.tb-gallery::-webkit-scrollbar { display: none; }
+.tb-arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; transform: translateY(-50%);
+  border-radius: 999px; border: 2px solid var(--ink); background: var(--cream-light); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.tb-arrow:hover { background: var(--cream); }
+.tb-arrow:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tb-reveal, .tb-stop span, .tb-card { transition: none; } .tb-badge-icon, .tb-badge-label { animation: none; } }
