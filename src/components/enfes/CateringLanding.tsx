@@ -160,7 +160,7 @@ function TrustBand() {
           </div>
           <div>
             <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-coral-dark md:text-left">
-              As seen at
+              Featured
             </p>
             <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 md:justify-start">
               {PRESS_LOGOS.map((c) => (
