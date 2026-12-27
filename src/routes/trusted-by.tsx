@@ -133,9 +133,9 @@ function TrustedByPage() {
           </h2>
           <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
             {FESTIVALS.map((e) => (
-              <li key={e.name} className="tb-reveal tb-card overflow-hidden rounded-3xl border-2 border-ink bg-white">
+              <li key={e.name} className="tb-reveal overflow-hidden rounded-3xl border-2 border-ink bg-white">
                 {EVENT_PHOTOS[e.name] ? (
-                  <EventGallery photos={EVENT_PHOTOS[e.name]!} label={e.name} aspect="aspect-[4/3]" />
+                  <EventGallery photos={EVENT_PHOTOS[e.name]!} label={e.name} aspect="aspect-[4/3]" fallback={e.photo} />
                 ) : (
                   <Photo slot={e.photo} alt="" className="aspect-[4/3] w-full object-cover" showLabel={false} />
                 )}
@@ -191,20 +191,6 @@ function Roadmap() {
       el.style.setProperty("--road", p.toFixed(4));
       setStage(Math.min(STAGES.length - 1, Math.floor(p * STAGES.length)));
 
-      // Only the event card nearest the middle of the screen keeps its colour.
-      let best: Element | null = null;
-      let bestDist = Infinity;
-      const cards = document.querySelectorAll(".tb-card");
-      cards.forEach((c) => {
-        const b = c.getBoundingClientRect();
-        if (b.bottom < 0 || b.top > window.innerHeight) return;
-        const d = Math.abs(b.top + b.height / 2 - window.innerHeight / 2);
-        if (d < bestDist) {
-          bestDist = d;
-          best = c;
-        }
-      });
-      cards.forEach((c) => c.classList.toggle("is-active", c === best));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -271,9 +257,9 @@ function Roadmap() {
 
 function EventCard({ event: e }: { event: TrustedEvent }) {
   return (
-    <article className="tb-reveal tb-card overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[6px_6px_0_var(--ink)]">
+    <article className="tb-reveal overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[6px_6px_0_var(--ink)]">
       {EVENT_PHOTOS[e.name] ? (
-        <EventGallery photos={EVENT_PHOTOS[e.name]!} label={e.name} />
+        <EventGallery photos={EVENT_PHOTOS[e.name]!} label={e.name} fallback={e.photo} />
       ) : (
         <Photo slot={e.photo} alt="" className="aspect-[16/10] w-full object-cover" showLabel={false} />
       )}
@@ -338,16 +324,33 @@ function GrowthBadge({ stage }: { stage: number }) {
 
 /** Photos of one event with arrows to move between them. Swipes work too, since it scrolls. */
 function EventGallery({
-  photos,
+  photos: allPhotos,
   label,
   aspect = "aspect-[16/10]",
+  fallback,
 }: {
   photos: EventPhoto[];
   label: string;
   aspect?: string;
+  /** Enfes photo slot shown if none of the event photos load. */
+  fallback: string;
 }) {
   const strip = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [broken, setBroken] = useState<string[]>([]);
+  const photos = allPhotos.filter((p) => !broken.includes(p.path));
+  const markBroken = (path: string) => setBroken((b) => (b.includes(path) ? b : [...b, path]));
+
+  // A photo that failed before React hydrated never fires onError, so check once on mount.
+  useEffect(() => {
+    strip.current?.querySelectorAll("img").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) markBroken(img.dataset["path"] ?? "");
+    });
+  }, []);
+
+  if (!photos.length) {
+    return <Photo slot={fallback} alt="" className={`${aspect} w-full object-cover`} showLabel={false} />;
+  }
 
   const go = (to: number) => {
     const el = strip.current;
@@ -369,11 +372,12 @@ function EventGallery({
         {photos.map((p, i) => (
           <img
             key={p.path}
+            data-path={p.path}
             src={photoSrc(p)}
+            onError={() => markBroken(p.path)}
             alt={p.alt}
             loading="lazy"
             decoding="async"
-            referrerPolicy="no-referrer"
             aria-hidden={i === index ? undefined : true}
             className="h-full w-full shrink-0 snap-center object-cover"
           />

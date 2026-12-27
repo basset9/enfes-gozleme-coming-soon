@@ -461,13 +461,10 @@ body {
 }
 .tb-ready .tb-reveal:not(.is-in) { opacity: 0; transform: translateY(28px); }
 .tb-reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
-/* Only the event in the middle of the screen is in colour; the rest are black and white. */
-.tb-ready .tb-card { filter: grayscale(1); transition: filter 0.6s ease, opacity 0.7s ease, transform 0.7s ease; }
-.tb-ready .tb-card.is-active { filter: none; }
 .tb-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; background: var(--ink); }
 .tb-gallery::-webkit-scrollbar { display: none; }
 .tb-arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; transform: translateY(-50%);
   border-radius: 999px; border: 2px solid var(--ink); background: var(--cream-light); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 .tb-arrow:hover { background: var(--cream); }
 .tb-arrow:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .tb-reveal, .tb-stop span, .tb-card { transition: none; } .tb-badge-icon, .tb-badge-label { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tb-reveal, .tb-stop span { transition: none; } .tb-badge-icon, .tb-badge-label { animation: none; } }
