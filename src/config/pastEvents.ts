@@ -1,7 +1,6 @@
 // Official appearance logos, displayed without background tiles.
 // Keep unconfirmed logos as names rather than inventing a brand mark.
 
-import sevenNews from "@/assets/logos/7news.svg.asset.json";
 import glam from "@/assets/logos/glam-adelaide-small.webp.asset.json";
 import spinOff from "@/assets/logos/spin-off-lossless.webp.asset.json";
 import onkaparinga from "@/assets/logos/city-of-onkaparinga-lossless.webp.asset.json";
@@ -55,7 +54,6 @@ export const PAST_EVENTS: PastEvent[] = [
 ];
 
 export const PRESS_LOGOS: PastEvent[] = [
-  { name: "7NEWS", logo: { src: sevenNews.url, width: 425, height: 121 } },
   {
     name: "Glam Adelaide",
     logo: { src: glam.url, width: 284, height: 334 },
