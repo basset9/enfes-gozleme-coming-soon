@@ -10,7 +10,6 @@ import hospital from "@/assets/logos/royal-adelaide-hospital-lossless.webp.asset
 import pathology from "@/assets/logos/sa-pathology.svg.asset.json";
 import strikers from "@/assets/logos/strikers-readable.svg.asset.json";
 import gluttony from "@/assets/logos/gluttony.webp.asset.json";
-import groovin from "@/assets/logos/groovin-small.webp.asset.json";
 import harvestRock from "@/assets/logos/harvest-rock.svg.asset.json";
 import luckyDumpling from "@/assets/logos/lucky-dumpling-small.webp.asset.json";
 import royalShow from "@/assets/logos/royal-show-readable.svg.asset.json";
@@ -33,7 +32,6 @@ export const PAST_EVENTS: PastEvent[] = [
     years: "2022 · 2024–2025",
     logo: { src: royalShow.url, width: 755, height: 393 },
   },
-  { name: "Groovin’ the Moo", logo: { src: groovin.url, width: 309, height: 113 } },
   { name: "Spin-Off", logo: { src: spinOff.url, width: 666, height: 194 } },
   { name: "Harvest Rock", logo: { src: harvestRock.url, width: 498, height: 52 } },
   { name: "Adelaide Strikers", logo: { src: strikers.url, width: 160, height: 80 } },

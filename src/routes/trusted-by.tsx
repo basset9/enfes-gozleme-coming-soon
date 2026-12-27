@@ -1,8 +1,21 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Crown,
+  FerrisWheel,
+  MapPin,
+  Store,
+  Tent,
+  Trophy,
+  Truck as TruckIcon,
+} from "lucide-react";
 
 import { Photo } from "@/components/enfes/Photo";
+import { EVENT_PHOTOS, licenseUrl, photoPage, photoSrc, type EventPhoto } from "@/config/eventPhotos";
 import { QUOTE_URL, SITE } from "@/config/site";
 import {
   FESTIVALS,
@@ -120,8 +133,12 @@ function TrustedByPage() {
           </h2>
           <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
             {FESTIVALS.map((e) => (
-              <li key={e.name} className="tb-reveal overflow-hidden rounded-3xl border-2 border-ink bg-white">
-                <Photo slot={e.photo} alt="" className="aspect-[4/3] w-full object-cover" showLabel={false} />
+              <li key={e.name} className="tb-reveal tb-card overflow-hidden rounded-3xl border-2 border-ink bg-white">
+                {EVENT_PHOTOS[e.name] ? (
+                  <EventGallery photos={EVENT_PHOTOS[e.name]!} label={e.name} aspect="aspect-[4/3]" />
+                ) : (
+                  <Photo slot={e.photo} alt="" className="aspect-[4/3] w-full object-cover" showLabel={false} />
+                )}
                 <div className="p-4">
                   <h3 lang="en" className="font-display hyphens-auto break-words text-sm leading-snug sm:text-base">{e.name}</h3>
                   <p className="mt-1 flex items-start gap-1 text-xs text-ink/70">
@@ -136,7 +153,11 @@ function TrustedByPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-center text-sm text-ink/60">Photos are from Enfes stalls over the years.</p>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink/60">
+            Event photos are by Wikimedia Commons photographers, credited on each photo, and show the events
+            or their venues, not Enfes. Where there is no free photo of an event yet, the photo is from an
+            Enfes stall.
+          </p>
         </div>
       </section>
 
@@ -156,6 +177,7 @@ function TrustedByPage() {
 /** The roadmap: a road down the page, a truck that drives along it as you scroll, and the events in order. */
 function Roadmap() {
   const ref = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
@@ -167,6 +189,22 @@ function Roadmap() {
       const mid = window.innerHeight * 0.55;
       const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
       el.style.setProperty("--road", p.toFixed(4));
+      setStage(Math.min(STAGES.length - 1, Math.floor(p * STAGES.length)));
+
+      // Only the event card nearest the middle of the screen keeps its colour.
+      let best: Element | null = null;
+      let bestDist = Infinity;
+      const cards = document.querySelectorAll(".tb-card");
+      cards.forEach((c) => {
+        const b = c.getBoundingClientRect();
+        if (b.bottom < 0 || b.top > window.innerHeight) return;
+        const d = Math.abs(b.top + b.height / 2 - window.innerHeight / 2);
+        if (d < bestDist) {
+          bestDist = d;
+          best = c;
+        }
+      });
+      cards.forEach((c) => c.classList.toggle("is-active", c === best));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -203,11 +241,11 @@ function Roadmap() {
         Enfes events by year
       </h2>
       <div ref={ref} className="tb-road relative mx-auto max-w-5xl">
-        {/* The road, the part already driven, and the truck with its headlight. */}
+        {/* The road, the part already travelled, and a badge that grows from a market stall to the big stages. */}
         <div aria-hidden="true" className="tb-track">
           <div className="tb-track-done" />
-          <div className="tb-truck">
-            <Truck />
+          <div className="tb-badge">
+            <GrowthBadge stage={stage} />
           </div>
         </div>
         <ol className="relative">
@@ -233,8 +271,12 @@ function Roadmap() {
 
 function EventCard({ event: e }: { event: TrustedEvent }) {
   return (
-    <article className="tb-reveal overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[6px_6px_0_var(--ink)]">
-      <Photo slot={e.photo} alt="" className="aspect-[16/10] w-full object-cover" showLabel={false} />
+    <article className="tb-reveal tb-card overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[6px_6px_0_var(--ink)]">
+      {EVENT_PHOTOS[e.name] ? (
+        <EventGallery photos={EVENT_PHOTOS[e.name]!} label={e.name} />
+      ) : (
+        <Photo slot={e.photo} alt="" className="aspect-[16/10] w-full object-cover" showLabel={false} />
+      )}
       <div className="p-5 md:p-6">
         <div className="flex items-start justify-between gap-4">
           <h3 className="font-display text-xl leading-snug md:text-2xl">{e.name}</h3>
@@ -267,20 +309,100 @@ function EventCard({ event: e }: { event: TrustedEvent }) {
   );
 }
 
-/** A small side-on food truck, drawn facing down the road. */
-function Truck() {
+/** The stages the badge grows through as you scroll down the road, from small to big. */
+const STAGES = [
+  { label: "Market stall", Icon: Tent },
+  { label: "Street food", Icon: Store },
+  { label: "Food truck", Icon: TruckIcon },
+  { label: "Festival favourite", Icon: FerrisWheel },
+  { label: "Big events", Icon: Trophy },
+  { label: "SA’s biggest stages", Icon: Crown },
+];
+
+/** A round badge on the road. It grows as you scroll, its ring fills, and its icon moves up a stage. */
+function GrowthBadge({ stage }: { stage: number }) {
+  const { label, Icon } = STAGES[stage] ?? STAGES[0]!;
   return (
-    <svg viewBox="0 0 64 40" width="64" height="40" role="presentation">
-      <rect x="2" y="6" width="40" height="24" rx="4" fill="var(--coral)" stroke="var(--ink)" strokeWidth="2.5" />
-      <rect x="8" y="11" width="22" height="9" rx="2" fill="var(--cream-light)" stroke="var(--ink)" strokeWidth="2" />
-      <path d="M8 11h22l-2 -4H10z" fill="var(--ink)" />
-      <path d="M42 12h10l8 9v9H42z" fill="var(--cream)" stroke="var(--ink)" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M45 15h6l5 6h-11z" fill="var(--cream-light)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />
-      <circle cx="14" cy="31" r="5" fill="var(--ink)" />
-      <circle cx="14" cy="31" r="2" fill="var(--cream-light)" />
-      <circle cx="50" cy="31" r="5" fill="var(--ink)" />
-      <circle cx="50" cy="31" r="2" fill="var(--cream-light)" />
-      <circle cx="61" cy="25" r="1.6" fill="#ffd36b" className="tb-headlight" />
-    </svg>
+    <>
+      <span className="tb-badge-circle">
+        <span key={stage} className="tb-badge-icon">
+          <Icon strokeWidth={2.2} />
+        </span>
+      </span>
+      <span key={`l${stage}`} className="tb-badge-label font-display">
+        {label}
+      </span>
+    </>
+  );
+}
+
+/** Photos of one event with arrows to move between them. Swipes work too, since it scrolls. */
+function EventGallery({
+  photos,
+  label,
+  aspect = "aspect-[16/10]",
+}: {
+  photos: EventPhoto[];
+  label: string;
+  aspect?: string;
+}) {
+  const strip = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+
+  const go = (to: number) => {
+    const el = strip.current;
+    if (!el) return;
+    const next = (to + photos.length) % photos.length;
+    el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+  };
+
+  const onScroll = () => {
+    const el = strip.current;
+    if (el) setIndex(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
+  };
+
+  const current = photos[Math.min(index, photos.length - 1)] ?? photos[0]!;
+
+  return (
+    <div className="relative" role="group" aria-roledescription="gallery" aria-label={`Photos of ${label}`}>
+      <div ref={strip} onScroll={onScroll} className={`tb-gallery ${aspect}`}>
+        {photos.map((p, i) => (
+          <img
+            key={p.path}
+            src={photoSrc(p)}
+            alt={p.alt}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            aria-hidden={i === index ? undefined : true}
+            className="h-full w-full shrink-0 snap-center object-cover"
+          />
+        ))}
+      </div>
+      {photos.length > 1 && (
+        <>
+          <button type="button" onClick={() => go(index - 1)} aria-label="Previous photo" className="tb-arrow left-3">
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => go(index + 1)} aria-label="Next photo" className="tb-arrow right-3">
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+          <span className="absolute right-3 top-3 rounded-full bg-ink/70 px-2.5 py-0.5 text-xs font-semibold text-cream-light">
+            {index + 1} / {photos.length}
+          </span>
+        </>
+      )}
+      <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-3 pb-1.5 pt-6 text-[0.7rem] leading-tight text-cream-light/90">
+        {current.venue ? "Venue. " : ""}Photo:{" "}
+        <a href={photoPage(current)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          {current.author}
+        </a>
+        ,{" "}
+        <a href={licenseUrl(current)} target="_blank" rel="noopener noreferrer license" className="underline underline-offset-2">
+          {current.license}
+        </a>
+        , via Wikimedia Commons
+      </p>
+    </div>
   );
 }

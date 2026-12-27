@@ -1,6 +1,8 @@
 import { PAST_EVENTS, PRESS_LOGOS, type PastEvent } from "@/config/pastEvents";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { TRUSTED_COUNT } from "@/config/trustedBy";
 import reporterPhoto from "@/assets/media/enfes-festival-interview.webp.asset.json";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
@@ -117,16 +119,21 @@ export function PressAppearances() {
 
 export function RegularAppearances() {
   return (
-    <section aria-labelledby="regular-at" className="bg-cream-light px-6 py-16 md:py-20">
+    <section aria-labelledby="trusted-by" className="bg-cream-light px-6 py-16 md:py-20">
       <div className="mx-auto max-w-5xl">
-        <h2 id="regular-at" className="font-display text-center text-3xl text-ink md:text-4xl">
-          Regular at
+        <h2 id="trusted-by" className="font-display text-center text-3xl text-ink md:text-4xl">
+          Trusted by
         </h2>
         <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:grid-cols-4 md:gap-x-12">
           {PAST_EVENTS.map((item) => (
             <Appearance key={item.name} item={item} />
           ))}
         </ul>
+        <div className="mt-10 text-center">
+          <Link to="/trusted-by" className="pill bg-ink text-cream-light">
+            Read more: all {TRUSTED_COUNT} events <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );
