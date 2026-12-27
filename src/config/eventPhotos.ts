@@ -105,9 +105,9 @@ export const EVENT_PHOTOS: Record<string, EventPhoto[]> = {
     { path: "7/76/LIV_Adelaide_Banner.jpg", width: 2846, author: "Western Shadow", license: "CC BY-SA 4.0", alt: "The LIV Golf Adelaide banner" },
   ],
   "Adelaide 500": [
-    { path: "6/6f/2025_Adelaide_Grand_Final_-_01.jpg", width: 6960, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "Supercars racing at the Adelaide 500, 2025" },
-    { path: "3/3a/2025_Adelaide_Grand_Final_-_02.jpg", width: 6960, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "The Adelaide 500 street circuit, 2025" },
-    { path: "d/d8/2025_Adelaide_Grand_Final_-_03.jpg", width: 6960, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "Cars on track at the Adelaide 500" },
+    { path: "6/6f/2025_Adelaide_Grand_Final_-_01.jpg", width: 6960, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "The Adelaide 500 event area, 2025" },
+    { path: "3/3a/2025_Adelaide_Grand_Final_-_02.jpg", width: 6960, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "Crowds at the Adelaide 500, 2025" },
+    { path: "d/d8/2025_Adelaide_Grand_Final_-_03.jpg", width: 6960, author: "Yu Chu Chin", license: "CC BY-SA 4.0", alt: "The Adelaide 500, 2025" },
   ],
   "Spin Off": [
     showground("a/aa/Ridley_Centre_at_the_Adelaide_Showground%2C_June_2026_%28DSCF8218%29.jpg", 7467, "Ridley Centre at Adelaide Showground"),
