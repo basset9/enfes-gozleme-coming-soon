@@ -108,7 +108,6 @@ const PROOF = [
   "Lucky Dumpling Market 2019–2024",
   "Royal Adelaide Show",
   "20 to 300+ guests",
-  "100% halal",
 ];
 
 function LogoImg({ item, height }: { item: PastEvent; height: number }) {
@@ -450,7 +449,7 @@ export function CateringLanding({
       <section className="bg-coral px-6 py-16 text-center text-cream-light md:py-20">
         <p className="font-display text-3xl md:text-4xl">Ready when you are</p>
         <p className="mx-auto mt-3 max-w-lg leading-relaxed">
-          Hand-rolled gözleme, cooked fresh for your guests. 100% halal.
+          Hand-rolled gözleme, cooked fresh for your guests.
         </p>
         <div className="mt-7 flex justify-center">
           <QuoteButton light />

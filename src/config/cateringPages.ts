@@ -41,10 +41,6 @@ const GUESTS = "20 to 300+ guests";
 /** Answers shared by every page. Kept short so each page's own questions come first. */
 const SHARED_FAQS: LandingFaq[] = [
   {
-    q: "Is your food halal?",
-    a: "Yes. All our meat is halal, and we have vegetarian and vegan gözleme too.",
-  },
-  {
     q: "How many guests can you cater for?",
     a: `We cater for ${GUESTS}.`,
   },
@@ -63,7 +59,7 @@ export const CATERING_HUB: Omit<CateringPage, "related" | "cardText" | "navLabel
   navLabel: "Catering",
   title: "Catering Adelaide | Gözleme Food Truck Catering | Enfes",
   description:
-    "Halal gözleme catering for parties, weddings, staff days and festivals across Adelaide, cooked fresh on site. 20 to 300+ guests. Get a quote.",
+    "Gözleme catering for parties, weddings, staff days and festivals across Adelaide, cooked fresh on site. 20 to 300+ guests. Get a quote.",
   kicker: "catering",
   h1: "Catering in Adelaide, cooked fresh on site",
   lead: `Hand-rolled Turkish gözleme, filled and cooked on the sac in front of your guests. Mini gözleme platters or a live gözleme station, for ${GUESTS}.`,
@@ -105,9 +101,9 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     path: "/catering/finger-food-adelaide",
     navLabel: "Finger food & parties",
     cardText: "Mini gözleme platters for birthdays, home parties and get-togethers.",
-    title: "Finger Food Catering Adelaide | Halal Party Food | Enfes",
+    title: "Finger Food Catering Adelaide | Turkish Party Food | Enfes",
     description:
-      "Mini gözleme platters and Turkish finger food for birthdays, home parties and events across Adelaide. 100% halal, with vegetarian and vegan options.",
+      "Mini gözleme platters and Turkish finger food for birthdays, home parties and events across Adelaide, with vegetarian and vegan options.",
     kicker: "finger food",
     h1: "Finger food catering in Adelaide",
     lead: "Mini gözleme platters for birthdays, home parties, engagements and get-togethers. Hand-rolled, cooked fresh and easy to eat while your guests mingle.",
@@ -149,7 +145,7 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
       {
         heading: "Finger food ideas that work",
         paragraphs: [
-          "Good party finger food is easy to hold, tastes good warm or at room temperature and suits different diets. Gözleme ticks all three: one piece in one hand, a drink in the other, with vegetarian, vegan and halal options in the same platter.",
+          "Good party finger food is easy to hold, tastes good warm or at room temperature and suits different diets. Gözleme ticks all three: one piece in one hand, a drink in the other, with vegetarian and vegan options in the same platter.",
         ],
       },
     ],
@@ -173,10 +169,10 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     cardText: "A live gözleme station at your party, school fair or festival.",
     title: "Food Truck Hire Adelaide | Gözleme Food Truck | Enfes",
     description:
-      "Hire Enfes, Adelaide’s gözleme food truck, for private parties, weddings, school fairs and corporate events. Halal and cooked to order. Get a quote.",
+      "Hire Enfes, Adelaide’s gözleme food truck, for private parties, weddings, school fairs and corporate events. Cooked to order. Get a quote.",
     kicker: "food truck hire",
     h1: "Hire a gözleme food truck in Adelaide",
-    lead: "The same gözleme that draws queues at Gluttony and the Royal Adelaide Show, cooked live at your event. Hand-rolled, cooked to order and 100% halal.",
+    lead: "The same gözleme that draws queues at Gluttony and the Royal Adelaide Show, cooked live at your event. Hand-rolled and cooked to order.",
     photo: {
       slot: "landing-food-truck.jpg",
       alt: "Guests queueing at the Enfes Gözleme stall at a festival",
@@ -187,7 +183,7 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
       {
         heading: "Festival-tested",
         paragraphs: [
-          "We’ve cooked at Gluttony every year from 2020 to 2025, the Lucky Dumpling Market from 2019 to 2024, the Royal Adelaide Show, Groovin’ the Moo, Spin-Off, Harvest Rock and Adelaide Strikers games. Big crowds and long queues are our normal.",
+          "We’ve cooked at Gluttony every year from 2020 to 2025, the Lucky Dumpling Market from 2019 to 2024, the Royal Adelaide Show, Spin-Off, Harvest Rock and Adelaide Strikers games. Big crowds and long queues are our normal.",
         ],
       },
       {
@@ -234,10 +230,10 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     cardText: "A gözleme food truck for weddings and engagements.",
     title: "Wedding Food Truck & Catering Adelaide | Enfes Gözleme",
     description:
-      "A gözleme food truck for your wedding or engagement. Halal, vegetarian-friendly and cooked fresh in front of your guests across Adelaide.",
+      "A gözleme food truck for your wedding or engagement. Vegetarian-friendly and cooked fresh in front of your guests across Adelaide.",
     kicker: "weddings",
     h1: "Wedding catering with a gözleme food truck",
-    lead: "Something your guests will talk about: hand-rolled Turkish gözleme, cooked fresh at your wedding. Halal, with vegetarian and vegan options for every guest.",
+    lead: "Something your guests will talk about: hand-rolled Turkish gözleme, cooked fresh at your wedding, with vegetarian and vegan options for every guest.",
     photo: {
       slot: "landing-weddings.jpg",
       alt: "Four plates of Enfes gözleme and A.B. Kebab on a Turkish rug",
@@ -257,7 +253,7 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
       {
         heading: "Every guest looked after",
         paragraphs: [
-          "All our meat is halal, which makes us an easy choice for multicultural weddings and families. Vegetarian and vegan gözleme sit on the same menu, so nobody is left with a side salad.",
+          "Vegetarian and vegan gözleme sit on the same menu as our meat favourites, so nobody is left with a side salad.",
         ],
       },
       {
@@ -287,7 +283,7 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     cardText: "Staff days, end-of-year parties, launches and council events.",
     title: "Corporate Catering Adelaide | Food Truck Staff Events | Enfes",
     description:
-      "Feed your team fresh, halal gözleme at staff days, Christmas parties, launches and site events. On-site food truck catering across Adelaide.",
+      "Feed your team fresh gözleme at staff days, Christmas parties, launches and site events. On-site food truck catering across Adelaide.",
     kicker: "corporate",
     h1: "Corporate event catering in Adelaide",
     lead: "Hot food cooked on site for staff days, end-of-year parties, launches and community events. Trusted by the City of Adelaide, City of Onkaparinga, Royal Adelaide Hospital and SA Pathology.",
@@ -318,7 +314,7 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
       {
         heading: "Easy for mixed teams",
         paragraphs: [
-          "All our meat is halal and we have vegetarian and vegan gözleme, so one menu covers most dietary needs in a mixed workplace. Everything is cooked to order, so food stays hot from the first serve to the last.",
+          "We have vegetarian and vegan gözleme, so one menu covers most dietary needs in a mixed workplace. Everything is cooked to order, so food stays hot from the first serve to the last.",
         ],
       },
     ],
@@ -343,7 +339,7 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
     title: "Catering Northern Adelaide & Barossa | Food Truck | Enfes",
     // Mert to confirm: Parafield Gardens as the base, and travel to the Barossa.
     description:
-      "Based in Parafield Gardens, we bring our gözleme food truck to Salisbury, Mawson Lakes, Elizabeth, Gawler and Barossa Valley events. Halal. Get a quote.",
+      "Based in Parafield Gardens, we bring our gözleme food truck to Salisbury, Mawson Lakes, Elizabeth, Gawler and Barossa Valley events. Get a quote.",
     kicker: "northern adelaide",
     h1: "Catering across northern Adelaide and the Barossa",
     lead: "We’re based in Parafield Gardens, so the northern suburbs and the Barossa are close to home. Hand-rolled gözleme, cooked fresh at your party, wedding or community event.",
@@ -382,7 +378,7 @@ export const CATERING_PAGES: Record<CateringSlug, CateringPage> = {
       {
         heading: "What we can do",
         paragraphs: [
-          `Mini gözleme platters or a live gözleme station, for ${GUESTS}. All meat halal, with vegetarian and vegan options.`,
+          `Mini gözleme platters or a live gözleme station, for ${GUESTS}, with vegetarian and vegan options.`,
         ],
       },
     ],

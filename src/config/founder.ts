@@ -36,7 +36,7 @@ export const FOUNDER_STORY = {
       number: "04",
       title: "A bigger table",
       paragraphs: [
-        "The story kept travelling. Groovin’ the Moo, Spin-Off and Harvest Rock. Adelaide Strikers and SACA. Different crowds, different occasions, all part of the Enfes journey.",
+        "The story kept travelling. Spin-Off and Harvest Rock. Adelaide Strikers and SACA. Different crowds, different occasions, all part of the Enfes journey.",
         "Beyond the festival grounds, Enfes has catered for the City of Adelaide, City of Onkaparinga Council, Royal Adelaide Hospital and SA Pathology. From a public celebration to a gathering around a shared meal, there are plenty of ways to bring people together.",
         "Enfes has also appeared in 7NEWS and Glam Adelaide. Yet the heart of this story isn’t a list of names. It’s the distance between where something starts and where it can end up — a cooking hobby, rooted in family, becoming part of a city’s food story.",
       ],
