@@ -77,7 +77,7 @@ export function Navbar() {
           </a>
           <button
             type="button"
-            className="round-btn h-10 w-10 bg-white md:hidden"
+            className="round-btn h-10 w-10 bg-white md:hidden!"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
